@@ -9,28 +9,29 @@ import { TEXT_POSITIONS } from './constants';
 import { StyledTextProps, StyledTextWrapperProps, StyledToggleWrapperProps } from './types';
 import { fontSizeBig, fontSizeDefault } from '../../stylesheets/typography';
 import { spacingMedium, spacingSmall } from '../../stylesheets/sizing';
+import { getGridTemplateAreas, getTextAlignment, isStacked } from './utils';
 
+// Beside the text, a grid rather than a flex row keeps the switch centered on the label
+// however many lines it wraps to, while the helper text sits below the label.
 export const ToggleWrapper = styled.div<StyledToggleWrapperProps>`
-  display: flex;
-  ${({ $textPosition }) => {
-    if ($textPosition === TEXT_POSITIONS.TOP || $textPosition === TEXT_POSITIONS.BOTTOM) {
+  ${(props) => {
+    if (isStacked(props.$textPosition)) {
       return css`
+        display: flex;
         flex-direction: column;
         align-items: center;
         gap: ${spacingMedium};
       `;
     }
-    const horizontalStyles = css`
-      flex-direction: row;
-      gap: ${spacingMedium};
+    return css`
+      display: grid;
+      grid-template-areas: ${getGridTemplateAreas(props)};
+      column-gap: ${spacingMedium};
+      row-gap: ${spacingSmall};
+      align-items: center;
+      justify-content: ${props.$textPosition === TEXT_POSITIONS.LEFT ? 'end' : 'start'};
+      ${getTextAlignment(props)}
     `;
-    if ($textPosition === TEXT_POSITIONS.LEFT) {
-      return css`
-        ${horizontalStyles}
-        justify-content: end; 
-      `;
-    }
-    return horizontalStyles;
   }};
   ${({ $fullWidth }) => $fullWidth && css`
     width: 100%;
@@ -42,6 +43,7 @@ export const ToggleWrapper = styled.div<StyledToggleWrapperProps>`
 // disabled opacity would fade it. MUI never sets `Mui-focusVisible` while disabled, so a
 // focusable disabled input (one with a tooltip) is matched through `:focus-visible`.
 export const ToggleSwitchWrapper = styled.div`
+  grid-area: switch;
   display: flex;
   width: fit-content;
   height: fit-content;
@@ -53,53 +55,38 @@ export const ToggleSwitchWrapper = styled.div`
   }
 `;
 
-export const TextWrapper = styled.label<StyledTextWrapperProps>`
-  display: flex;
-  flex-direction: column;
-  gap: ${spacingSmall};
-  order: ${({ $textPosition }) => {
-    if ($textPosition === TEXT_POSITIONS.LEFT || $textPosition === TEXT_POSITIONS.TOP) {
-      return -1;
-    }
-    return 1;
-  }};
-  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
-  ${({ $hasLabel, $hasHelperText }) => (!$hasLabel || !$hasHelperText) && `justify-content: center;`}
-  ${({ $textPosition, $fullWidth }) => {
-    if ($textPosition === TEXT_POSITIONS.TOP || $textPosition === TEXT_POSITIONS.BOTTOM) {
-      return css`
-        align-items: center;
-      `;
-    }
-    // A full-width row aligns the text to the container's edge; otherwise it hugs the switch.
-    if ($fullWidth && $textPosition === TEXT_POSITIONS.RIGHT) {
-      return css`
-        align-items: end;
-        text-align: end;
-      `;
-    }
-    if ($textPosition === TEXT_POSITIONS.LEFT && !$fullWidth) return css`align-items: end;`;
-
+// Beside the switch, the label and the helper text are placed on the parent's grid.
+export const TextWrapper = styled.div<StyledTextWrapperProps>`
+  ${({ $textPosition }) => {
+    if (!isStacked($textPosition)) return css`display: contents;`;
     return css`
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: ${spacingSmall};
+      order: ${$textPosition === TEXT_POSITIONS.TOP ? -1 : 1};
     `;
   }};
 `;
 
-export const Title = styled.span<StyledTextProps>`
+export const Title = styled.label<StyledTextProps>`
+  grid-area: label;
   color: ${({ $disabled }) => ($disabled ? colorNeutral3 : colorTextDefault)};
   font-size: ${fontSizeBig};
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
 `;
 
-export const HelperText = styled.span<StyledTextProps>`
+export const HelperText = styled.label<StyledTextProps>`
+  grid-area: helper;
   color: ${({ $disabled }) => ($disabled ? colorNeutral3 : colorTextLight)};
   font-size: ${fontSizeDefault};
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
 `;
 
 // A disabled switch fades as a whole, so the track and the thumb keep their enabled colors
