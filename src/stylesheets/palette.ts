@@ -54,7 +54,9 @@ export const colorBorderFocusRing = 'var(--color-border-focus-ring, rgba(29, 101
 
 // Text colors
 export const colorTextDefault = `var(--color-text-default, ${colorDarkGray})`;
-export const colorTextLight = `var(--color-text-light, ${colorNeutral2})`;
+export const colorTextSecondary = `var(--color-text-secondary, ${colorNeutral2})`;
+/** @deprecated Use colorTextSecondary. */
+export const colorTextLight = colorTextSecondary;
 
 //Icon colors
 export const colorIconDefault = `var(--color-icon-default, ${colorNeutral2})`;
