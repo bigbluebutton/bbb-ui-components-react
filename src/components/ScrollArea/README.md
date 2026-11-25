@@ -64,4 +64,5 @@ import { BBBScrollArea } from '@bigbluebutton/bbb-ui-components-react';
 
 - Without `maxHeight`/`maxWidth`, the area grows with its content — scrolling only kicks in once a parent container or one of these props constrains its size, same as native `overflow: auto`.
 - `fadeColor` must match the background behind `BBBScrollArea` (e.g. the surrounding panel color) so the fade blends in seamlessly instead of showing a mismatched edge.
-- The fade mask overlays directly on top of the content near each active edge; set the matching `padding*` prop (e.g. `paddingTop`/`paddingBottom` for a vertical area) so the first/last item isn't partially covered by it.
+- The fade is drawn behind the content, so items with their own background cover it and it only shows in the gaps between them.
+- The `padding*` props add space before the first item and after the last one. The space scrolls with the content, and there is no fade at an edge that is scrolled all the way, so padding is not needed to keep those items clear of it.
