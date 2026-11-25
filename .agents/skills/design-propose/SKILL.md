@@ -14,7 +14,7 @@ The person is usually a designer: explain each step in plain words, and ask befo
 ## Check the change
 
 1. Keep it to the design system: tokens, components, stories, docs pages, decision records. Anything else (an app screen, tooling) is a separate conversation with the developers.
-2. A token change is an edit to `tokens/tokens.json` followed by `npm run tokens`; never edit `src/stylesheets` by hand.
+2. A token change is an edit to `tokens/tokens.json` followed by `npm run tokens`; never edit `src/stylesheets` or the token lists in `src/docs` by hand.
 3. If the change makes or reverses a design decision, record it (see `docs/decisions/README.md`).
 4. Run `npm run lint` and `npm run build`, and the story tests the way the `test-stories` skill says. Fix what fails before going on.
 5. Show the result with the `ui-review` skill, and get the designer's ok on what they see.
