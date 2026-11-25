@@ -183,13 +183,14 @@ const ModalBody = () => (
 export const Default: Story = {
   args: {
     title: 'Modal Title',
+    contentLabel: 'Modal Title',
     isOpen: false,
     onRequestClose: () => {},
     showDividers: false,
     allowScroll: true,
     noFooter: false,
     stickyFooter: true,
-    shouldCloseOnOverlayClick: true,
+    shouldCloseOnOverlayClick: false,
     shouldCloseOnEsc: true,
     children: null,
   },
@@ -201,6 +202,7 @@ export const LongTitle: Story = {
   args: {
     ...Default.args,
     title: 'Averyveryveryveryveryveryveryveryveryverylongwordwithoutspaces',
+    contentLabel: 'Averyveryveryveryveryveryveryveryveryverylongwordwithoutspaces',
   },
   render: (args) => <ModalStory {...args}><ModalBody /></ModalStory>,
 };

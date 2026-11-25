@@ -17,7 +17,9 @@ import { BBBModal } from '@bigbluebutton/bbb-ui-components-react';
 <BBBModal
   isOpen={isOpen}
   onRequestClose={handleClose}
+  appElement={document.getElementById('root')!}
   title="Example Modal"
+  contentLabel="Example Modal"
   showDividers
   footerContent={<button onClick={handleClose}>Close</button>}
 >
