@@ -21,4 +21,4 @@ AI agents build screens with the design system. They read the source of a docs p
 ## Consequences
 
 - A token change also changes a docs page, in the same commit.
-- The rows say what a token is, not when to use it. That still has to be decided and written.
+- The rows say what a token is, not when to use it. 0006 adds that.
