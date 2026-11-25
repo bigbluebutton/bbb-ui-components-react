@@ -25,7 +25,7 @@ const meta = {
     },
     children: {
       control: false,
-      description: 'Optional children (e.g., sub-menus) rendered within the button.',
+      description: 'Optional extra content (e.g., an icon or a count) rendered at the end of the button; not for buttons or links, since the whole component is a button.',
     },
     ariaLabel: {
       control: 'text',
@@ -52,7 +52,7 @@ type Story = StoryObj<typeof meta>;
 /** Renders a basic navigation button with a label, default icon, and a click handler. */
 export const Default: Story = {
   args: {
-    label: 'Navigate',
+    label: 'Settings',
     onClick: () => {},
   },
 };

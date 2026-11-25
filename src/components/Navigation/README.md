@@ -7,10 +7,12 @@ The `BBBNavigation` component provides a customizable button with an icon and a 
 ## Usage Example
 
 ### Basic BBBNavigation Button
+The default icon is an arrow that points back, for returning to a view. Pass `icon` when the button leads anywhere else.
+
 ```jsx
 import { BBBNavigation } from '@bigbluebutton/bbb-ui-components-react';
 
-<BBBNavigation label="Home" onClick={() => console.log('Navigate to Home')} />
+<BBBNavigation label="Home" onClick={() => console.log('Go back to Home')} />
 ```
 
 ### BBBNavigation Button with Custom Icon
@@ -39,7 +41,7 @@ import { MdFavorite } from 'react-icons/fa';
 | `onClick`         | `React.MouseEventHandler<HTMLButtonElement>` |         | The function to be called when the navigation button is clicked.                                           |
 | `onKeyDown`       | `React.KeyboardEventHandler<HTMLButtonElement>` |         | The function to be called when a key is pressed down on the navigation button.                             |
 | `icon`            | `React.ReactNode`                        |         | A custom icon to be displayed. If not provided, a default icon is used.                                    |
-| `children`        | `React.ReactNode`                        |         | The children to be rendered inside the navigation button, typically used for sub-menus or other content.   |
+| `children`        | `React.ReactNode`                        |         | Extra content (e.g., an icon or a count) rendered at the end of the button. Not for buttons or links, since the whole component is a button. |
 | `ariaLabel`       | `string`                                 |         | The accessible name for the navigation button.                                                             |
 | `ariaLabelledBy`  | `string`                                 |         | The ID of the element that labels the navigation button.                                                   |
 | `ariaDescribedBy` | `string`                                 |         | The ID of the element that describes the navigation button.                                                |

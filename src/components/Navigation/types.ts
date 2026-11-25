@@ -17,7 +17,7 @@ export interface NavigationProps {
   /** Optional custom icon node. If omitted, a default icon is displayed. */
   icon?: React.ReactNode;
 
-  /** Optional children (e.g., sub-menus) rendered within the button. */
+  /** Optional extra content (e.g., an icon or a count) rendered at the end of the button; not for buttons or links, since the whole component is a button. */
   children?: React.ReactNode;
 
   /** Accessible name for the navigation button. */
