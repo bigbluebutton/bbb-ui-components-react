@@ -120,13 +120,24 @@ function Button(props: ButtonProps): JSX.Element {
   // would point at a non-existent id.
   const hasRenderedLabelElement = layout === LAYOUTS.STACKED
     || (layout === LAYOUTS.DEFAULT && (Boolean(label) || isFeedbackVisible));
+  // With no other name source (an icon-only button), the tooltip text names the button
+  // instead of describing it, as in BBBCheckbox and BBBToggle.
+  const hasNameSource = Boolean(
+    ariaLabelledBy || ariaLabel || label || (layout === LAYOUTS.DEFAULT && children),
+  );
+  const tooltipNamesButton = Boolean(tooltipLabel && !hasNameSource);
   accessibilityProps['aria-label'] = ariaLabel || label;
   if (ariaLabelledBy) {
     accessibilityProps['aria-labelledby'] = ariaLabelledBy;
+  } else if (tooltipNamesButton) {
+    accessibilityProps['aria-labelledby'] = tooltipDescriptionId;
   } else if (hasRenderedLabelElement) {
     accessibilityProps['aria-labelledby'] = defaultLabelId;
   }
-  const describedBy = [ariaDescribedBy, tooltipLabel && tooltipDescriptionId].filter(Boolean).join(' ');
+  const describedBy = [
+    ariaDescribedBy,
+    tooltipLabel && !tooltipNamesButton && tooltipDescriptionId,
+  ].filter(Boolean).join(' ');
   if (describedBy) accessibilityProps['aria-describedby'] = describedBy;
   if (pressed !== undefined) accessibilityProps['aria-pressed'] = pressed;
 
@@ -135,7 +146,8 @@ function Button(props: ButtonProps): JSX.Element {
     'aria-disabled': focusableWhileDisabled || undefined,
   };
 
-  // aria-describedby needs the text at all times; Tippy mounts it only while shown.
+  // aria-describedby and aria-labelledby need the text at all times; Tippy mounts it only
+  // while shown.
   const tooltipDescription = tooltipLabel && (
     <span id={tooltipDescriptionId} hidden>{tooltipLabel}</span>
   );
@@ -296,8 +308,9 @@ function Button(props: ButtonProps): JSX.Element {
           plugins={TOOLTIP_PLUGINS}
           disabled={showsTruncatedLabelTooltip && !isLabelTruncated}
           trigger="mouseenter focusin"
-          // The button is already described by `tooltipDescription`, and the truncated-label
-          // tooltip repeats its accessible name, so Tippy must not add aria-describedby.
+          // The button is already named or described by `tooltipDescription`, and the
+          // truncated-label tooltip repeats its accessible name, so Tippy must not add
+          // aria-describedby.
           aria={{ content: null }}
         />
       )}
