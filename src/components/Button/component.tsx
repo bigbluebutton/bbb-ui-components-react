@@ -85,6 +85,8 @@ function Button(props: ButtonProps): JSX.Element {
     }
   }, [focusableWhileDisabled, onClick, showFeedback, feedbackDuration]);
 
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const [isLabelTruncated, setLabelTruncated] = useState(false);
 
@@ -145,6 +147,7 @@ function Button(props: ButtonProps): JSX.Element {
 
       return (
         <Styled.Button
+          ref={buttonRef}
           id={id}
           className={className}
           type={type}
@@ -180,6 +183,7 @@ function Button(props: ButtonProps): JSX.Element {
 
       return (
         <Styled.ButtonWrapper
+          ref={wrapperRef}
           className={className}
           data-test={testId}
           $layout={layout}
@@ -237,6 +241,7 @@ function Button(props: ButtonProps): JSX.Element {
 
     return (
       <Styled.Button
+        ref={buttonRef}
         id={id}
         className={className}
         type={type}
@@ -276,26 +281,28 @@ function Button(props: ButtonProps): JSX.Element {
 
   const showsTruncatedLabelTooltip = !tooltipLabel && truncatesLabel && Boolean(label);
 
-  if (tooltipLabel || showsTruncatedLabelTooltip) {
-    return (
-      <Tippy
-        content={tooltipLabel || label}
-        placement={tooltipPlacement}
-        plugins={TOOLTIP_PLUGINS}
-        disabled={showsTruncatedLabelTooltip && !isLabelTruncated}
-        // In the 'stacked' layout the reference is the wrapper, which focus never lands on;
-        // `focusin` bubbles up from the button, Tippy's `focus` would not.
-        trigger="mouseenter focusin"
-        // The button is already described by `tooltipDescription`, and the truncated-label
-        // tooltip repeats its accessible name, so Tippy must not add aria-describedby.
-        aria={{ content: null }}
-      >
-        {buttonElement}
-      </Tippy>
-    );
-  }
-
-  return buttonElement;
+  // Tippy sits beside the button instead of wrapping it, so toggling `tooltipLabel` (e.g. only
+  // while disabled) keeps the same root and doesn't remount the button, which would drop focus.
+  // In the 'stacked' layout the reference is the wrapper, which focus never lands on;
+  // `focusin` bubbles up from the button, Tippy's `focus` would not.
+  return (
+    <>
+      {buttonElement}
+      {(tooltipLabel || showsTruncatedLabelTooltip) && (
+        <Tippy
+          reference={layout === LAYOUTS.STACKED ? wrapperRef : buttonRef}
+          content={tooltipLabel || label}
+          placement={tooltipPlacement}
+          plugins={TOOLTIP_PLUGINS}
+          disabled={showsTruncatedLabelTooltip && !isLabelTruncated}
+          trigger="mouseenter focusin"
+          // The button is already described by `tooltipDescription`, and the truncated-label
+          // tooltip repeats its accessible name, so Tippy must not add aria-describedby.
+          aria={{ content: null }}
+        />
+      )}
+    </>
+  );
 }
 
 export default Button;
