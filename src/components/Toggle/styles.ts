@@ -2,33 +2,36 @@ import { Switch } from '@mui/material';
 import { styled as materialStyled } from '@mui/material/styles';
 import styled, { css } from 'styled-components';
 import {
-  colorBrand1, colorIconDefault, colorTextDefault, colorTextLight, colorWhite,
+  colorBrand1, colorIconDefault, colorTextDefault, colorTextSecondary, colorWhite,
   colorShadowDefault, colorIconDefaultDark, colorNeutral3,
 } from '../../stylesheets/palette';
 import { TEXT_POSITIONS } from './constants';
 import { StyledTextProps, StyledTextWrapperProps, StyledToggleWrapperProps } from './types';
 import { fontSizeBig, fontSizeDefault } from '../../stylesheets/typography';
+import { spacingMedium, spacingSmall } from '../../stylesheets/sizing';
+import { getGridTemplateAreas, getTextAlignment, isStacked } from './utils';
 
+// Beside the text, a grid rather than a flex row keeps the switch centered on the label
+// however many lines it wraps to, while the helper text sits below the label.
 export const ToggleWrapper = styled.div<StyledToggleWrapperProps>`
-  display: flex;
-  ${({ $textPosition }) => {
-    if ($textPosition === TEXT_POSITIONS.TOP || $textPosition === TEXT_POSITIONS.BOTTOM) {
+  ${(props) => {
+    if (isStacked(props.$textPosition)) {
       return css`
+        display: flex;
         flex-direction: column;
-        gap: .1rem;
+        align-items: center;
+        gap: ${spacingMedium};
       `;
     }
-    const horizontalStyles = css`
-      flex-direction: row;
-      gap: 1rem;
+    return css`
+      display: grid;
+      grid-template-areas: ${getGridTemplateAreas(props)};
+      column-gap: ${spacingMedium};
+      row-gap: ${spacingSmall};
+      align-items: center;
+      justify-content: ${props.$textPosition === TEXT_POSITIONS.LEFT ? 'end' : 'start'};
+      ${getTextAlignment(props)}
     `;
-    if ($textPosition === TEXT_POSITIONS.LEFT) {
-      return css`
-        ${horizontalStyles}
-        justify-content: end; 
-      `;
-    }
-    return horizontalStyles;
   }};
   ${({ $fullWidth }) => $fullWidth && css`
     width: 100%;
@@ -36,88 +39,73 @@ export const ToggleWrapper = styled.div<StyledToggleWrapperProps>`
   `}
 `;
 
+// The focus outline goes here, sized to the switch, instead of on the switch root, whose
+// disabled opacity would fade it. MUI never sets `Mui-focusVisible` while disabled, so a
+// focusable disabled input (one with a tooltip) is matched through `:focus-visible`.
 export const ToggleSwitchWrapper = styled.div`
+  grid-area: switch;
   display: flex;
-  flex-direction: row;
-  align-items: start;
-  justify-content: center;
-  padding: 0.3rem 0px;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 0.6rem;
+
+  &:has(.Mui-focusVisible), &:has(.Mui-disabled input:focus-visible) {
+    outline: 2px solid ${colorBrand1};
+    outline-offset: 2px;
+  }
 `;
 
-export const TextWrapper = styled.label<StyledTextWrapperProps>`
-  display: flex;
-  flex-direction: column;
-  order: ${({ $textPosition }) => {
-    if ($textPosition === TEXT_POSITIONS.LEFT || $textPosition === TEXT_POSITIONS.TOP) {
-      return -1;
-    }
-    return 1;
-  }};
-  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
-  ${({ $hasLabel, $hasHelperText }) => (!$hasLabel || !$hasHelperText) && `justify-content: center;`}
-  ${({ $textPosition, $fullWidth }) => {
-    if ($textPosition === TEXT_POSITIONS.TOP || $textPosition === TEXT_POSITIONS.BOTTOM) {
-      return css`
-        align-items: center;
-      `;
-    }
-    // A full-width row aligns the text to the container's edge; otherwise it hugs the switch.
-    if ($fullWidth && $textPosition === TEXT_POSITIONS.RIGHT) {
-      return css`
-        align-items: end;
-        text-align: end;
-      `;
-    }
-    if ($textPosition === TEXT_POSITIONS.LEFT && !$fullWidth) return css`align-items: end;`;
-
+// Beside the switch, the label and the helper text are placed on the parent's grid.
+export const TextWrapper = styled.div<StyledTextWrapperProps>`
+  ${({ $textPosition }) => {
+    if (!isStacked($textPosition)) return css`display: contents;`;
     return css`
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: ${spacingSmall};
+      order: ${$textPosition === TEXT_POSITIONS.TOP ? -1 : 1};
     `;
   }};
 `;
 
-export const Title = styled.span<StyledTextProps>`
+export const Title = styled.label<StyledTextProps>`
+  grid-area: label;
   color: ${({ $disabled }) => ($disabled ? colorNeutral3 : colorTextDefault)};
   font-size: ${fontSizeBig};
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
 `;
 
-export const HelperText = styled.span<StyledTextProps>`
-  color: ${({ $disabled }) => ($disabled ? colorNeutral3 : colorTextLight)};
+export const HelperText = styled.label<StyledTextProps>`
+  grid-area: helper;
+  color: ${({ $disabled }) => ($disabled ? colorNeutral3 : colorTextSecondary)};
   font-size: ${fontSizeDefault};
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
 `;
 
-// The checked track's `opacity: 1` outranks MUI's disabled track opacity, so the disabled
-// opacity (MUI's light/dark values) is restated for a checked, disabled switch.
-//
-// MUI's focus ripple only tints the small thumb, so the outline is what makes keyboard
-// focus visible. It goes on the root: the track is clipped by the root's overflow. MUI
-// never sets `Mui-focusVisible` while disabled, so a focusable disabled input (one with
-// a tooltip) is matched through `:focus-visible` instead.
+// A disabled switch fades as a whole, so the track and the thumb keep their enabled colors
+// instead of MUI's disabled track opacity and thumb colors.
 export const MaterialToggle = materialStyled(Switch)(({ theme }) => ({
   width: '2.3rem',
   height: '1.2rem',
   padding: 0,
   display: 'flex',
-  '&:has(.Mui-focusVisible), &:has(.Mui-disabled input:focus-visible)': {
-    borderRadius: '0.6rem',
-    outline: `2px solid ${colorBrand1}`,
-    outlineOffset: '2px',
-  },
-  '&:active': {
-    '& .MuiSwitch-switchBase.Mui-checked': {
-      transform: 'translateX(1.2rem)',
-    },
+  '&:has(.Mui-disabled)': {
+    opacity: 0.4,
   },
   '& .MuiSwitch-switchBase': {
-    padding: '0.2rem',
+    padding: '0.3rem',
+    '&:hover, &.Mui-checked:hover': {
+      backgroundColor: 'transparent',
+    },
     '&.Mui-checked': {
-      transform: 'translateX(1.2rem)',
+      transform: 'translateX(1.1rem)',
       color: colorWhite,
       '& + .MuiSwitch-track': {
         opacity: 1,
@@ -126,11 +114,11 @@ export const MaterialToggle = materialStyled(Switch)(({ theme }) => ({
           backgroundColor: colorBrand1,
         }),
       },
-      '&.Mui-disabled + .MuiSwitch-track': {
-        opacity: 0.12,
-        ...theme.applyStyles('dark', {
-          opacity: 0.2,
-        }),
+    },
+    '&.Mui-disabled, &.Mui-checked.Mui-disabled': {
+      color: colorWhite,
+      '& + .MuiSwitch-track': {
+        opacity: 1,
       },
     },
   },
@@ -142,7 +130,6 @@ export const MaterialToggle = materialStyled(Switch)(({ theme }) => ({
     transition: theme.transitions.create(['width'], {
       duration: 200,
     }),
-    transform: 'translateY(1px)',
   },
   '& .MuiSwitch-track': {
     borderRadius: '0.6rem',

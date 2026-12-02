@@ -9,6 +9,7 @@ Below is a list of the components available in this library. Each component has 
 - [BBBAccordion](./src/components/Accordion/README.md)
 - [BBBAvatar](./src/components/Avatar/README.md)
 - [BBButton](./src/components/Button/README.md)
+- [BBBButtonGroup](./src/components/ButtonGroup/README.md)
 - [BBBCheckbox](./src/components/Checkbox/README.md)
 - [BBBDivider](./src/components/Divider/README.md)
 - [BBBHint](./src/components/Hint/README.md)
@@ -17,6 +18,7 @@ Below is a list of the components available in this library. Each component has 
 - [BBBNavigation](./src/components/Navigation/README.md)
 - [BBBScrollArea](./src/components/ScrollArea/README.md)
 - [BBBSearch](./src/components/Search/README.md)
+- [BBBSegmentedControl](./src/components/SegmentedControl/README.md)
 - [BBBSelect](./src/components/Select/README.md)
 - [BBBSlider](./src/components/Slider/README.md)
 - [BBBSpinner](./src/components/Spinner//README.md)
@@ -69,6 +71,7 @@ The following table lists the supported CSS variables for color overriding, extr
 
 | Variable Name              | Maps to BBB Core Variable  | Default Value |
 |----------------------------|----------------------------|---------------|
+| `--color-neutral-1`        | No                         | #616C80      |
 | `--color-neutral-2`        | No                         | #717C91      |
 | `--color-neutral-3`        | No                         | #B0BDC9      |
 | `--color-neutral-4`        | No                         | #DCE4EC      |
@@ -93,7 +96,7 @@ The following table lists the supported CSS variables for color overriding, extr
 | `--color-border-error`     | No                         | #DF2721      |
 | `--color-border-default`   | Yes (`--default-border`)   | #B0BDC9      |
 | `--color-text-default`     | No                         | #393C48      |
-| `--color-text-light`       | No                         | #717C91      |
+| `--color-text-secondary`   | Yes (`--color-text-secondary`, BBB 4.1+) | #616C80 |
 | `--color-icon-default`     | No                         | #717C91      |
 | `--color-icon-blue`        | No                         | #0F70D7      |
 | `--color-icon-white`       | No                         | #FFFFFF      |

@@ -10,12 +10,12 @@ export type LabelPlacement = 'top' | 'bottom' | 'start' | 'end';
 export interface StyledToggleWrapperProps {
   $textPosition: LayoutType;
   $fullWidth: boolean;
-}
-
-export interface StyledTextWrapperProps extends StyledToggleWrapperProps{
   $hasLabel: boolean;
   $hasHelperText: boolean;
-  $disabled?: boolean;
+}
+
+export interface StyledTextWrapperProps {
+  $textPosition: LayoutType;
 }
 
 export interface StyledTextProps {

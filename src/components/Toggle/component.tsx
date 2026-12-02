@@ -53,8 +53,8 @@ function Toggle ({
   ...rest
 }: ToggleProps): JSX.Element {
   const generatedUniqueId = useId();
-  const titleRef = useRef<HTMLSpanElement>(null);
-  const helperTextRef = useRef<HTMLSpanElement>(null);
+  const titleRef = useRef<HTMLLabelElement>(null);
+  const helperTextRef = useRef<HTMLLabelElement>(null);
   const switchWrapperRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [tooltipTriggers, setTooltipTriggers] = useState<HTMLElement[]>([]);
@@ -85,7 +85,7 @@ function Toggle ({
   const isFullWidth = fullWidth && (textPosition === TEXT_POSITIONS.LEFT || textPosition === TEXT_POSITIONS.RIGHT);
 
   const explicitLabelledBy = ariaLabel ? undefined : ariaLabelledBy || labelId;
-  // Without a name source, the <label htmlFor> names the input from the helper text,
+  // Without a name source, the helper text's <label htmlFor> names the input,
   // so it can't also be the description. The tooltip text follows the same rule when
   // neither a label nor the helper text names the toggle.
   const hasNameSource = !!ariaLabel || !!explicitLabelledBy;
@@ -128,19 +128,22 @@ function Toggle ({
   // input; Tippy's `focus` would not.
   return (
     <>
-      <Styled.ToggleWrapper ref={wrapperRef} $textPosition={textPosition} $fullWidth={isFullWidth}>
+      <Styled.ToggleWrapper
+        ref={wrapperRef}
+        $textPosition={textPosition}
+        $fullWidth={isFullWidth}
+        $hasLabel={!!label}
+        $hasHelperText={!!helperText}
+      >
         {(label || helperText) && (
-          <Styled.TextWrapper
-            $textPosition={textPosition}
-            $fullWidth={isFullWidth}
-            htmlFor={id}
-            $hasLabel={!!label}
-            $hasHelperText={!!helperText}
-            $disabled={disabled}
-          >
-            {label && <Styled.Title ref={titleRef} id={labelId} $disabled={disabled}>{label}</Styled.Title>}
+          <Styled.TextWrapper $textPosition={textPosition}>
+            {label && (
+              <Styled.Title ref={titleRef} id={labelId} htmlFor={id} $disabled={disabled}>{label}</Styled.Title>
+            )}
             {helperText && (
-              <Styled.HelperText ref={helperTextRef} id={helperTextId} $disabled={disabled}>{helperText}</Styled.HelperText>
+              <Styled.HelperText ref={helperTextRef} id={helperTextId} htmlFor={id} $disabled={disabled}>
+                {helperText}
+              </Styled.HelperText>
             )}
           </Styled.TextWrapper>
         )}
