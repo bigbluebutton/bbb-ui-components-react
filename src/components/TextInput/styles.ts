@@ -36,6 +36,11 @@ export const StyledTextField = styled(TextField)<StyledTextProps>`
   .MuiInputBase-input {
     padding: 0;
     height: auto;
+
+    &::placeholder {
+      color: ${colorTextSecondary};
+      opacity: 1;
+    }
   }
 
   .MuiOutlinedInput-notchedOutline {
