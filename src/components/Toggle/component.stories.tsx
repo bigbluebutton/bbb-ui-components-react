@@ -6,6 +6,8 @@ import {
   DEFAULT_TEXT_POSITION,
   TOOLTIP_PLACEMENT_VALUES,
   DEFAULT_TOOLTIP_PLACEMENT,
+  SIZE_VALUES,
+  DEFAULT_SIZE,
 } from './constants';
 
 const meta = {
@@ -19,6 +21,12 @@ const meta = {
       description: 'Position of label/helper relative to the toggle.',
       table: { defaultValue: { summary: `${DEFAULT_TEXT_POSITION}` } },
     },
+    size: {
+      control: 'radio',
+      options: SIZE_VALUES,
+      description: "Size of the switch: 'medium' (2.3rem x 1.2rem) or 'small' (1.5rem x 0.875rem, for compact rows and panels).",
+      table: { defaultValue: { summary: `${DEFAULT_SIZE}` } },
+    },
     fullWidth: {
       control: 'boolean',
       description: `Stretches the row to its container, putting the text and the switch at opposite ends. Only used with textPosition 'left' or 'right'.`,
@@ -27,6 +35,10 @@ const meta = {
     label: {
       control: 'text',
       description: 'Main label text displayed next to the toggle.',
+    },
+    dataTest: {
+      control: 'text',
+      description: 'Value for the data-test attribute on the root; the switch input gets `${dataTest}-input`.',
     },
     helperText: {
       control: 'text',
@@ -65,6 +77,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = { args: { label: 'Enable feature' } };
 /** Adds helper text below the label, with the label/helper positioned to the right of the toggle. */
 export const WithHelper: Story = { args: { label: 'Enable', helperText: 'Recommended', textPosition: 'right' } };
+/** Small switch for compact rows and panels, next to a label. */
+export const Small: Story = { args: { label: 'Play music', size: 'small' } };
 /** Shows a `fullWidth` toggle in a settings row: label and helper text at the start, switch at the end. */
 export const FullWidth: Story = {
   args: {

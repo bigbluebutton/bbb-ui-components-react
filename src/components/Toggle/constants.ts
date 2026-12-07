@@ -16,3 +16,10 @@ export const TOOLTIP_PLACEMENTS = {
 } as const;
 export const TOOLTIP_PLACEMENT_VALUES = Object.values(TOOLTIP_PLACEMENTS);
 export const DEFAULT_TOOLTIP_PLACEMENT = TOOLTIP_PLACEMENTS.TOP;
+
+export const SIZES = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+} as const;
+export const SIZE_VALUES = Object.values(SIZES);
+export const DEFAULT_SIZE = SIZES.MEDIUM;

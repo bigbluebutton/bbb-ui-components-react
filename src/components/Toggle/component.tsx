@@ -4,7 +4,9 @@ import React, {
 import { SwitchOwnerState, switchClasses } from '@mui/material';
 import { ToggleProps } from './types';
 import * as Styled from './styles';
-import { DEFAULT_TEXT_POSITION, DEFAULT_TOOLTIP_PLACEMENT, TEXT_POSITIONS } from './constants';
+import {
+  DEFAULT_SIZE, DEFAULT_TEXT_POSITION, DEFAULT_TOOLTIP_PLACEMENT, TEXT_POSITIONS,
+} from './constants';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 import { TOOLTIP_PLUGINS } from '../../utils/tooltip';
@@ -41,8 +43,10 @@ function Toggle ({
   helperText,
   textPosition =  DEFAULT_TEXT_POSITION, 
   fullWidth = false,
+  size = DEFAULT_SIZE,
   disabled,
   onChange,
+  dataTest,
   ariaLabel,
   ariaLabelledBy,
   ariaDescribedBy,
@@ -91,6 +95,7 @@ function Toggle ({
   const hasNameSource = !!ariaLabel || !!explicitLabelledBy;
   const tooltipNamesToggle = Boolean(tooltipLabel && !hasNameSource && !helperText);
   const a11yInputProps = {
+    ...(dataTest ? { 'data-test': `${dataTest}-input` } : {}),
     role: 'switch',
     'aria-label': ariaLabel,
     'aria-labelledby': tooltipNamesToggle ? tooltipDescriptionId : explicitLabelledBy,
@@ -130,6 +135,7 @@ function Toggle ({
     <>
       <Styled.ToggleWrapper
         ref={wrapperRef}
+        data-test={dataTest}
         $textPosition={textPosition}
         $fullWidth={isFullWidth}
         $hasLabel={!!label}
@@ -147,10 +153,11 @@ function Toggle ({
             )}
           </Styled.TextWrapper>
         )}
-        <Styled.ToggleSwitchWrapper ref={switchWrapperRef}>
+        <Styled.ToggleSwitchWrapper ref={switchWrapperRef} $size={size}>
           <Styled.MaterialToggle
             {...rest}
             id={id}
+            $size={size}
             disabled={disabled}
             {...(focusableWhileDisabled && { onClick: preventToggle })}
             onChange={onChange}

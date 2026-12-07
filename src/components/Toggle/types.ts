@@ -1,9 +1,11 @@
 import { SwitchProps } from '@mui/material';
-import { TEXT_POSITIONS_VALUES, TOOLTIP_PLACEMENT_VALUES } from './constants';
+import { SIZE_VALUES, TEXT_POSITIONS_VALUES, TOOLTIP_PLACEMENT_VALUES } from './constants';
 
 export type LayoutType = typeof TEXT_POSITIONS_VALUES[number];
 
 type TooltipPlacement = typeof TOOLTIP_PLACEMENT_VALUES[number];
+
+export type ToggleSize = typeof SIZE_VALUES[number];
 
 export type LabelPlacement = 'top' | 'bottom' | 'start' | 'end';
 
@@ -14,6 +16,10 @@ export interface StyledToggleWrapperProps {
   $hasHelperText: boolean;
 }
 
+export interface StyledSwitchProps {
+  $size: ToggleSize;
+}
+
 export interface StyledTextWrapperProps {
   $textPosition: LayoutType;
 }
@@ -22,7 +28,7 @@ export interface StyledTextProps {
   $disabled?: boolean;
 }
 
-export interface ToggleProps extends Omit<SwitchProps, 'inputProps'> {
+export interface ToggleProps extends Omit<SwitchProps, 'inputProps' | 'size'> {
   /** Main label text displayed next to the toggle. */
   label?: string;
 
@@ -32,8 +38,14 @@ export interface ToggleProps extends Omit<SwitchProps, 'inputProps'> {
   /** Position of the label/helper text relative to the toggle. @default 'right' */
   textPosition?: LayoutType;
 
+  /** Size of the switch: 'medium' (2.3rem x 1.2rem) or 'small' (1.5rem x 0.875rem, for compact rows and panels). @default 'medium' */
+  size?: ToggleSize;
+
   /** Stretches the row to its container, putting the text and the switch at opposite ends; only used with `textPosition` 'left' or 'right'. @default false */
   fullWidth?: boolean;
+
+  /** Value for the `data-test` attribute on the root; the switch input gets `${dataTest}-input`. */
+  dataTest?: string;
 
   /** Accessible name for the toggle. */
   ariaLabel?: string;
