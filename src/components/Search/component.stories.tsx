@@ -31,6 +31,10 @@ const meta = {
       control: 'boolean',
       description: 'Focuses the input on mount.',
     },
+    dataTest: {
+      control: 'text',
+      description: 'Value for the data-test attribute on the root; the search input gets `${dataTest}-input`.',
+    },
     clearButtonAriaLabel: {
       control: 'text',
       description: 'Accessible name of the clear button; pass a translated string.',

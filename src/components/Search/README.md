@@ -63,6 +63,7 @@ const [query, setQuery] = useState('');
 | `disabled` | `boolean` | `false` | Disables the input |
 | `autoFocus` | `boolean` | `false` | Focuses the input on mount |
 | `inputRef` | `React.Ref<HTMLInputElement>` | — | Ref forwarded to the `<input>` element |
+| `dataTest` | `string` | — | `data-test` attribute for the root; the search input gets `${dataTest}-input` |
 | `aria-label` | `string` | `placeholder` | Accessible label (falls back to `placeholder`) |
 | `clearButtonAriaLabel` | `string` | `'Clear search'` | Accessible name of the clear button; pass a translated string |
 

@@ -19,6 +19,7 @@ function BBBSearch({
   disabled = false,
   autoFocus = false,
   inputRef,
+  dataTest,
   'aria-label': ariaLabel,
   clearButtonAriaLabel = 'Clear search',
 }: BBBSearchProps): JSX.Element {
@@ -85,7 +86,7 @@ function BBBSearch({
   );
 
   return (
-    <Styled.Container $disabled={disabled} onClick={handleContainerClick}>
+    <Styled.Container $disabled={disabled} onClick={handleContainerClick} data-test={dataTest}>
       <Styled.SearchIconWrapper aria-hidden="true">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -114,6 +115,7 @@ function BBBSearch({
         onChange={handleChange}
         disabled={disabled}
         aria-label={ariaLabel ?? placeholder}
+        data-test={dataTest ? `${dataTest}-input` : undefined}
       />
 
       {isLoading && hasValue && (

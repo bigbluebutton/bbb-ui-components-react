@@ -32,6 +32,9 @@ export interface BBBSearchProps {
   /** Ref forwarded to the underlying `<input>` element. */
   inputRef?: React.Ref<HTMLInputElement>;
 
+  /** Value for the `data-test` attribute on the root; the search input gets `${dataTest}-input`. */
+  dataTest?: string;
+
   /** Accessible label for the search input (used as `aria-label`). */
   'aria-label'?: string;
 
