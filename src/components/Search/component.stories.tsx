@@ -27,6 +27,11 @@ const meta = {
       control: 'boolean',
       description: 'Focuses the input on mount.',
     },
+    clearButtonAriaLabel: {
+      control: 'text',
+      description: 'Accessible name of the clear button; pass a translated string.',
+      table: { defaultValue: { summary: 'Clear search' } },
+    },
   },
 } satisfies Meta<typeof BBBSearch>;
 

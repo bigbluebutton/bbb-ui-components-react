@@ -19,6 +19,7 @@ function BBBSearch({
   autoFocus = false,
   inputRef,
   'aria-label': ariaLabel,
+  clearButtonAriaLabel = 'Clear search',
 }: BBBSearchProps): JSX.Element {
   const isControlled = value !== undefined;
 
@@ -123,7 +124,7 @@ function BBBSearch({
         <Styled.ClearButton
           type="button"
           onClick={handleClear}
-          aria-label="Clear search"
+          aria-label={clearButtonAriaLabel}
           tabIndex={0}
         >
           <svg

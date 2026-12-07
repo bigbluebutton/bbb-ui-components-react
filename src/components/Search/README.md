@@ -63,6 +63,7 @@ const [query, setQuery] = useState('');
 | `autoFocus` | `boolean` | `false` | Focuses the input on mount |
 | `inputRef` | `React.Ref<HTMLInputElement>` | — | Ref forwarded to the `<input>` element |
 | `aria-label` | `string` | `placeholder` | Accessible label (falls back to `placeholder`) |
+| `clearButtonAriaLabel` | `string` | `'Clear search'` | Accessible name of the clear button; pass a translated string |
 
 ## Behavior Notes
 

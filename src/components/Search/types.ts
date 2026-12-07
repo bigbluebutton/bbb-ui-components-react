@@ -31,4 +31,7 @@ export interface BBBSearchProps {
 
   /** Accessible label for the search input (used as `aria-label`). */
   'aria-label'?: string;
+
+  /** Accessible name of the clear button; pass a translated string. @default 'Clear search' */
+  clearButtonAriaLabel?: string;
 }
