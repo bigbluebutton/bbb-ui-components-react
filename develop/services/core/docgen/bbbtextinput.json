@@ -1,0 +1,469 @@
+{
+  "components": {
+    "bbbtextinput": {
+      "id": "bbbtextinput",
+      "name": "BBBTextInput",
+      "path": "./src/components/TextInput/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable text input component.\n\nThis component provides a styled, single-line text input field that supports\nicons, custom validation, and all standard input attributes.",
+      "reactComponentMeta": {
+        "displayName": "TextInput",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/TextInput/component.tsx",
+        "description": "A customizable text input component.\n\nThis component provides a styled, single-line text input field that supports\nicons, custom validation, and all standard input attributes.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label displayed above the input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/components/TextInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "src/components/TextInput/types.ts"
+              }
+            ]
+          },
+          "helperText": {
+            "name": "helperText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text shown below the input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/components/TextInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "src/components/TextInput/types.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, renders the input in an error state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/components/TextInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "src/components/TextInput/types.ts"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "slots": {
+            "name": "slots",
+            "required": false,
+            "type": {
+              "name": "Partial<TextFieldSlots>"
+            },
+            "description": "The components used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              }
+            ]
+          },
+          "slotProps": {
+            "name": "slotProps",
+            "required": false,
+            "type": {
+              "name": "{ root?: SlotProps<ElementType<FormControlProps, keyof IntrinsicElements>, {}, BaseTextFieldProps> | undefined; ... 4 more ...; select?: SlotProps<...> | undefined; } | { ...; } | { ...; } | undefined"
+            },
+            "description": "The props used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              }
+            ]
+          },
+          "focused": {
+            "name": "focused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is displayed in focused state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlOwnProps",
+              "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormControlOwnProps",
+                "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+              }
+            ]
+          },
+          "hiddenLabel": {
+            "name": "hiddenLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the label is hidden.\nThis is used to increase density for a `FilledInput`.\nBe sure to add `aria-label` to the `input` element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FormControlOwnProps",
+              "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormControlOwnProps",
+                "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+              }
+            ]
+          },
+          "margin": {
+            "name": "margin",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dense\" | \"normal\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"dense\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "If `dense` or `normal`, will adjust vertical spacing of this and contained components.",
+            "defaultValue": {
+              "value": "'none'"
+            },
+            "parent": {
+              "name": "FormControlOwnProps",
+              "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormControlOwnProps",
+                "fileName": "node_modules/@mui/material/FormControl/FormControl.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label displayed above the input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "helperText": {
+          "name": "helperText",
+          "description": "Helper text shown below the input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "When true, renders the input in an error state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "slots": {
+          "name": "slots",
+          "description": "The components used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TextFieldSlots>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TextFieldSlots>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "slotProps": {
+          "name": "slotProps",
+          "description": "The props used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: SlotProps<ElementType<FormControlProps, keyof IntrinsicElements>, {}, BaseTextFieldProps> | undefined; ... 4 more ...; select?: SlotProps<...> | undefined; } | { ...; } | { ...; } | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: SlotProps<ElementType<FormControlProps, keyof IntrinsicElements>, {}, BaseTextFieldProps> | undefined; ... 4 more ...; select?: SlotProps<...> | undefined; } | { ...; } | { ...; } | undefined"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "focused": {
+          "name": "focused",
+          "description": "If `true`, the component is displayed in focused state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hiddenLabel": {
+          "name": "hiddenLabel",
+          "description": "If `true`, the label is hidden.\nThis is used to increase density for a `FilledInput`.\nBe sure to add `aria-label` to the `input` element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "margin": {
+          "name": "margin",
+          "description": "If `dense` or `normal`, will adjust vertical spacing of this and contained components.",
+          "type": {
+            "required": false,
+            "raw": "\"dense\" | \"normal\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "dense",
+              "normal",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dense\" | \"normal\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "'none'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

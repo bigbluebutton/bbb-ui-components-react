@@ -1,0 +1,20 @@
+{
+  "components": {
+    "bbbdivider": {
+      "id": "bbbdivider",
+      "name": "BBBDivider",
+      "path": "./src/components/Divider/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable divider used to separate content areas.\n\nThis component provides a styled divider that supports horizontal/vertical orientation and spacing via styles.",
+      "reactComponentMeta": {
+        "displayName": "Divider",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Divider/component.tsx",
+        "description": "A customizable divider used to separate content areas.\n\nThis component provides a styled divider that supports horizontal/vertical orientation and spacing via styles.",
+        "jsDocTags": {},
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "components": {
+    "bbbbuttongroup": {
+      "id": "bbbbuttongroup",
+      "name": "BBBButtonGroup",
+      "path": "./src/components/ButtonGroup/component.stories.tsx",
+      "import": "import { BBBButtonGroup, BBButton } from '@bigbluebutton/bbb-ui-components-react';\nimport { BBButton } from '../Button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "bbbbuttongroup--default": {
+          "id": "bbbbuttongroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Panel width=\"24rem\">\n  <BBBButtonGroup>{[\n    <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n    <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n  ]}</BBBButtonGroup>\n</Panel>;",
+          "template": [
+            "const Default = () => <Panel width=\"24rem\">\n  <BBBButtonGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{[\n    <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n    <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n  ]}"
+            },
+            "</BBBButtonGroup>\n</Panel>;"
+          ],
+          "description": "Two buttons sharing one row at equal width; drag the panel's corner to resize it."
+        },
+        "bbbbuttongroup--footer": {
+          "id": "bbbbuttongroup--footer",
+          "name": "Footer",
+          "snippet": "const Footer = () => <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>\n  <Panel width=\"24rem\">\n    <BBBButtonGroup footer>{[\n      <BBButton key=\"message\" variant=\"secondary\" label=\"Send message\" onClick={fn()} />,\n      <BBButton key=\"finish\" color=\"danger\" label=\"Finish\" onClick={fn()} />,\n    ]}</BBBButtonGroup>\n  </Panel>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup footer>{[\n      <BBButton key=\"message\" variant=\"secondary\" label=\"Send message\" onClick={fn()} />,\n      <BBButton key=\"finish\" color=\"danger\" label=\"Finish\" onClick={fn()} />,\n    ]}</BBBButtonGroup>\n  </Panel>\n</div>;",
+          "template": [
+            "const Footer = () => <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>\n  <Panel width=\"24rem\">\n    <BBBButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": " footer",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "footer",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{[\n      <BBButton key=\"message\" variant=\"secondary\" label=\"Send message\" onClick={fn()} />,\n      <BBButton key=\"finish\" color=\"danger\" label=\"Finish\" onClick={fn()} />,\n    ]}"
+            },
+            "</BBBButtonGroup>\n  </Panel>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": " footer",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "footer",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{[\n      <BBButton key=\"message\" variant=\"secondary\" label=\"Send message\" onClick={fn()} />,\n      <BBButton key=\"finish\" color=\"danger\" label=\"Finish\" onClick={fn()} />,\n    ]}"
+            },
+            "</BBBButtonGroup>\n  </Panel>\n</div>;"
+          ],
+          "description": "A side panel footer: a divider above the buttons, which stack once the panel is narrower than `stackBelow`."
+        },
+        "bbbbuttongroup--stack-on-overflow": {
+          "id": "bbbbuttongroup--stack-on-overflow",
+          "name": "Stack on Overflow",
+          "snippet": "const StackOnOverflow = () => <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup stack=\"overflow\">{[\n      <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n      <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n    ]}</BBBButtonGroup>\n  </Panel>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup stack=\"overflow\">\n      <BBButton variant=\"secondary\" label=\"Cancel\" onClick={fn()} />\n      <BBButton label=\"Finish all breakout rooms\" onClick={fn()} />\n    </BBBButtonGroup>\n  </Panel>\n</div>;",
+          "template": [
+            "const StackOnOverflow = () => <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "stack",
+              "text": " stack=\"overflow\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stack",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{[\n      <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n      <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n    ]}"
+            },
+            "</BBBButtonGroup>\n  </Panel>\n  <Panel width=\"18rem\">\n    <BBBButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "stack",
+              "text": " stack=\"overflow\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stack",
+                "children"
+              ],
+              "text": ""
+            },
+            ">\n      <BBButton variant=\"secondary\" label=\"Cancel\" onClick={fn()} />\n      <BBButton label=\"Finish all breakout rooms\" onClick={fn()} />\n    </BBBButtonGroup>\n  </Panel>\n</div>;"
+          ],
+          "description": "`stack=\"overflow\"` stacks the buttons only when a label doesn't fit its share of the row, whatever the panel width."
+        },
+        "bbbbuttongroup--always-stacked": {
+          "id": "bbbbuttongroup--always-stacked",
+          "name": "Always Stacked",
+          "snippet": "const AlwaysStacked = () => <Panel width=\"24rem\">\n  <BBBButtonGroup stack=\"always\">{[\n    <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n    <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n  ]}</BBBButtonGroup>\n</Panel>;",
+          "template": [
+            "const AlwaysStacked = () => <Panel width=\"24rem\">\n  <BBBButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "stack",
+              "text": " stack=\"always\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stack",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{[\n    <BBButton key=\"cancel\" variant=\"secondary\" label=\"Cancel\" onClick={fn()} />,\n    <BBButton key=\"start\" label=\"Start poll\" onClick={fn()} />,\n  ]}"
+            },
+            "</BBBButtonGroup>\n</Panel>;"
+          ],
+          "description": "`stack=\"always\"` keeps the buttons stacked at full width."
+        }
+      }
+    }
+  }
+}

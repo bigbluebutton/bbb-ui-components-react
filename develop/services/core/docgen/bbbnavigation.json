@@ -1,0 +1,314 @@
+{
+  "components": {
+    "bbbnavigation": {
+      "id": "bbbnavigation",
+      "name": "BBBNavigation",
+      "path": "./src/components/Navigation/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable Navigation component that acts as a button with an icon and a label.\nIt can be used for navigation actions within an application.",
+      "reactComponentMeta": {
+        "displayName": "Navigation",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Navigation/component.tsx",
+        "description": "A customizable Navigation component that acts as a button with an icon and a label.\nIt can be used for navigation actions within an application.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label displayed inside the navigation button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": true,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Click handler fired when the navigation button is activated.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "KeyboardEventHandler<HTMLButtonElement>"
+            },
+            "description": "Keyboard keydown handler for the navigation button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional custom icon node. If omitted, a default icon is displayed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional children (e.g., sub-menus) rendered within the button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the navigation button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "ariaLabelledBy": {
+            "name": "ariaLabelledBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the navigation button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "ariaDescribedBy": {
+            "name": "ariaDescribedBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the navigation button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test id used for automated tests.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationProps",
+              "fileName": "src/components/Navigation/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationProps",
+                "fileName": "src/components/Navigation/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Text label displayed inside the navigation button.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click handler fired when the navigation button is activated.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Keyboard keydown handler for the navigation button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional custom icon node. If omitted, a default icon is displayed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Optional children (e.g., sub-menus) rendered within the button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the navigation button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabelledBy": {
+          "name": "ariaLabelledBy",
+          "description": "ID of the element that labels the navigation button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaDescribedBy": {
+          "name": "ariaDescribedBy",
+          "description": "ID of the element that describes the navigation button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Test id used for automated tests.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

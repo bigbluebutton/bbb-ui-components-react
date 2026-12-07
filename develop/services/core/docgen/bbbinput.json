@@ -1,0 +1,997 @@
+{
+  "components": {
+    "bbbinput": {
+      "id": "bbbinput",
+      "name": "BBBInput",
+      "path": "./src/components/Input/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A labeled, auto-growing text field with an inline action button.\n\nModeled after the core chat text input: unifies the recurring \"text field +\nsubmit button\" pattern used across chat, guest messages and breakouts.\nIt supports both uncontrolled (default) and controlled usage, matching BBBSearch.",
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Input/component.tsx",
+        "description": "A labeled, auto-growing text field with an inline action button.\n\nModeled after the core chat text input: unifies the recurring \"text field +\nsubmit button\" pattern used across chat, guest messages and breakouts.\nIt supports both uncontrolled (default) and controlled usage, matching BBBSearch.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label displayed above the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text displayed inside the field when it's empty.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled value. When provided together with `onChange`, the component is fully controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called on every keystroke. Required when using controlled mode (`value` prop).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the trimmed, non-empty value when the field is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "buttonIcon": {
+            "name": "buttonIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon rendered inside the action button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "buttonLabel": {
+            "name": "buttonLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label rendered by the action button, instead of (or alongside) `buttonIcon`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "buttonAriaLabel": {
+            "name": "buttonAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the action button. Falls back to `buttonLabel` when set. Required for the button to be accessible when only `buttonIcon` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "buttonVariant": {
+            "name": "buttonVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"tertiary\""
+                }
+              ]
+            },
+            "description": "Visual variant of the action button (same variants as the shared `Button`).",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`data-test` attribute on the underlying `<textarea>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "buttonDataTest": {
+            "name": "buttonDataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`data-test` attribute on the action button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "beforeButton": {
+            "name": "beforeButton",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra content (icon, button, or any other element) rendered to the left of the action button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "afterButton": {
+            "name": "afterButton",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra content (icon, button, or any other element) rendered to the right of the action button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "submitOnEnter": {
+            "name": "submitOnEnter",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true`, pressing Enter submits the field (Shift+Enter still inserts a newline). When `false`, Enter always inserts a newline and only the button submits.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "showSentFeedback": {
+            "name": "showSentFeedback",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true`, shows `sentFeedbackContent` in place of `helperText` for `sentFeedbackDuration` after a successful submit.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "sentFeedbackContent": {
+            "name": "sentFeedbackContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content rendered while the sent feedback is visible.",
+            "defaultValue": {
+              "value": "'Message sent'"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "sentFeedbackDuration": {
+            "name": "sentFeedbackDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How long, in milliseconds, the sent feedback stays visible.",
+            "defaultValue": {
+              "value": "2000"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the field and the action button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Puts the field in an error state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "helperText": {
+            "name": "helperText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text displayed below the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "minRows": {
+            "name": "minRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum number of visible rows.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "maxRows": {
+            "name": "maxRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of rows before the field scrolls internally.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum character length, enforced natively by the underlying `<textarea>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Focuses the field when the component mounts.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLTextAreaElement> | undefined"
+            },
+            "description": "Ref forwarded to the underlying `<textarea>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "HTML `id` for the underlying `<textarea>`. Auto-generated when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name set as `aria-label` on the underlying `<textarea>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional `aria-describedby` id(s), merged with the helper text's id when it's visible.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBInputProps",
+              "fileName": "src/components/Input/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBInputProps",
+                "fileName": "src/components/Input/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label displayed above the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text displayed inside the field when it's empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controlled value. When provided together with `onChange`, the component is fully controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called on every keystroke. Required when using controlled mode (`value` prop).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Called with the trimmed, non-empty value when the field is submitted.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "buttonIcon": {
+          "name": "buttonIcon",
+          "description": "Icon rendered inside the action button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "buttonLabel": {
+          "name": "buttonLabel",
+          "description": "Text label rendered by the action button, instead of (or alongside) `buttonIcon`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonAriaLabel": {
+          "name": "buttonAriaLabel",
+          "description": "Accessible name for the action button. Falls back to `buttonLabel` when set. Required for the button to be accessible when only `buttonIcon` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonVariant": {
+          "name": "buttonVariant",
+          "description": "Visual variant of the action button (same variants as the shared `Button`).",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "subtle",
+              "tertiary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "`data-test` attribute on the underlying `<textarea>` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonDataTest": {
+          "name": "buttonDataTest",
+          "description": "`data-test` attribute on the action button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "beforeButton": {
+          "name": "beforeButton",
+          "description": "Extra content (icon, button, or any other element) rendered to the left of the action button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "afterButton": {
+          "name": "afterButton",
+          "description": "Extra content (icon, button, or any other element) rendered to the right of the action button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "submitOnEnter": {
+          "name": "submitOnEnter",
+          "description": "When `true`, pressing Enter submits the field (Shift+Enter still inserts a newline). When `false`, Enter always inserts a newline and only the button submits.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showSentFeedback": {
+          "name": "showSentFeedback",
+          "description": "When `true`, shows `sentFeedbackContent` in place of `helperText` for `sentFeedbackDuration` after a successful submit.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sentFeedbackContent": {
+          "name": "sentFeedbackContent",
+          "description": "Content rendered while the sent feedback is visible.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'Message sent'"
+            }
+          }
+        },
+        "sentFeedbackDuration": {
+          "name": "sentFeedbackDuration",
+          "description": "How long, in milliseconds, the sent feedback stays visible.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2000"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the field and the action button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Puts the field in an error state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "helperText": {
+          "name": "helperText",
+          "description": "Helper text displayed below the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "minRows": {
+          "name": "minRows",
+          "description": "Minimum number of visible rows.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "maxRows": {
+          "name": "maxRows",
+          "description": "Maximum number of rows before the field scrolls internally.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Maximum character length, enforced natively by the underlying `<textarea>`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Focuses the field when the component mounts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "Ref forwarded to the underlying `<textarea>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLTextAreaElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLTextAreaElement> | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "HTML `id` for the underlying `<textarea>`. Auto-generated when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name set as `aria-label` on the underlying `<textarea>`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Additional `aria-describedby` id(s), merged with the helper text's id when it's visible.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

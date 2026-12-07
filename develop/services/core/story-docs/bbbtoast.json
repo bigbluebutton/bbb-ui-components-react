@@ -1,0 +1,602 @@
+{
+  "components": {
+    "bbbtoast": {
+      "id": "bbbtoast",
+      "name": "BBBToast",
+      "path": "./src/components/Toast/component.stories.tsx",
+      "import": "import { BBBToast, BBButton } from '@bigbluebutton/bbb-ui-components-react';\nimport { MdCampaign } from 'react-icons/md';\nimport { BBButton } from '../Button';",
+      "stories": {
+        "bbbtoast--default": {
+          "id": "bbbtoast--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBToast message=\"You are muted\" />;",
+          "template": [
+            "const Default = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"You are muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic toast with only a message, the default variant and its matching icon."
+        },
+        "bbbtoast--with-content": {
+          "id": "bbbtoast--with-content",
+          "name": "With Content",
+          "snippet": "const WithContent = () => <BBBToast message=\"Recording started\" content=\"This session is being recorded and will be available after the meeting ends.\" />;",
+          "template": [
+            "const WithContent = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Recording started\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"This session is being recorded and will be available after the meeting ends.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with secondary `content` below the message, separated by the default divider."
+        },
+        "bbbtoast--variants": {
+          "id": "bbbtoast--variants",
+          "name": "Variants",
+          "snippet": "const Variants = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>\n    {TOAST_VARIANT_VALUES.map((variant) => (\n      <BBBToast\n        {...args}\n        key={variant}\n        variant={variant}\n        message={`This is a ${variant} notification`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Variants = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>\n    {TOAST_VARIANT_VALUES.map((variant) => (\n      <BBBToast\n        {...args}\n        key={variant}\n        variant={variant}\n        message={`This is a ${variant} notification`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Every `variant`, showing the icon and badge color each one applies."
+        },
+        "bbbtoast--small": {
+          "id": "bbbtoast--small",
+          "name": "Small",
+          "snippet": "const Small = () => <BBBToast message=\"New message from Arthur\" content=\"Are we still on for the 3pm call?\" small />;",
+          "template": [
+            "const Small = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"New message from Arthur\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Are we still on for the 3pm call?\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "small",
+              "text": " small",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "small"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "The compact `small` variant, for space-constrained placements like chat push alerts."
+        },
+        "bbbtoast--without-icon": {
+          "id": "bbbtoast--without-icon",
+          "name": "Without Icon",
+          "snippet": "const WithoutIcon = () => <BBBToast message=\"Start recording?\" content=\"Participants will be notified that the session is being recorded.\" icon={false} />;",
+          "template": [
+            "const WithoutIcon = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Start recording?\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Participants will be notified that the session is being recorded.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "icon"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with `icon={false}`, dropping the badge for messages that carry their own visual."
+        },
+        "bbbtoast--custom-icon": {
+          "id": "bbbtoast--custom-icon",
+          "name": "Custom Icon",
+          "snippet": "const CustomIcon = () => <BBBToast message=\"Presenter changed\" content=\"Arthur is now presenting.\" icon={<MdCampaign />} />;",
+          "template": [
+            "const CustomIcon = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Presenter changed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Arthur is now presenting.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<MdCampaign />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "icon"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with a custom `icon` node replacing the one matched to `variant`."
+        },
+        "bbbtoast--without-separator": {
+          "id": "bbbtoast--without-separator",
+          "name": "Without Separator",
+          "snippet": "const WithoutSeparator = () => <BBBToast message=\"Connection unstable\" content=\"Your audio may be affected.\" variant=\"warning\" showSeparator={false} />;",
+          "template": [
+            "const WithoutSeparator = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Connection unstable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Your audio may be affected.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSeparator",
+              "text": " showSeparator={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "variant",
+                "showSeparator"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with `showSeparator={false}`, for content that reads as one block with the message."
+        },
+        "bbbtoast--with-action": {
+          "id": "bbbtoast--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => <BBBToast message=\"Screenshare failed\" content=\"Your browser blocked the screen sharing request.\" variant=\"error\" actionLabel=\"Learn more\" onActionClick={() => window.alert('Action clicked')} />;",
+          "template": [
+            "const WithAction = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Screenshare failed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Your browser blocked the screen sharing request.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": " actionLabel=\"Learn more\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onActionClick",
+              "text": " onActionClick={() => window.alert('Action clicked')}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "variant",
+                "actionLabel",
+                "onActionClick"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with an action button, rendered from `actionLabel` and wired to `onActionClick`."
+        },
+        "bbbtoast--with-data-test": {
+          "id": "bbbtoast--with-data-test",
+          "name": "With Data Test",
+          "snippet": "const WithDataTest = () => <BBBToast message=\"Reload required\" content=\"Inspect the DOM to see the derived data-test attributes.\" actionLabel=\"Reload\" onActionClick={() => {}} dataTest=\"notificationBanner\" actionButtonDataTest=\"notificationBannerReloadButton\" />;",
+          "template": [
+            "const WithDataTest = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Reload required\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Inspect the DOM to see the derived data-test attributes.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": " actionLabel=\"Reload\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onActionClick",
+              "text": " onActionClick={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dataTest",
+              "text": " dataTest=\"notificationBanner\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionButtonDataTest",
+              "text": " actionButtonDataTest=\"notificationBannerReloadButton\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "actionLabel",
+                "onActionClick",
+                "dataTest",
+                "actionButtonDataTest"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Test identifiers: `dataTest` seeds the container and derives the message, close and action ids."
+        },
+        "bbbtoast--without-message": {
+          "id": "bbbtoast--without-message",
+          "name": "Without Message",
+          "snippet": "const WithoutMessage = () => <BBBToast content=\"presentation.pdf — upload complete\" />;",
+          "template": [
+            "const WithoutMessage = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"presentation.pdf — upload complete\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Titleless card: with no `message`, the content carries the notification on its own."
+        },
+        "bbbtoast--scrolling-content": {
+          "id": "bbbtoast--scrolling-content",
+          "name": "Scrolling Content",
+          "snippet": "const ScrollingContent = () => <BBBToast message=\"Uploading presentations\" maxHeight=\"12rem\" autoClose={false} content={<>\n  {Array.from({ length: 12 }, (_, i) => (\n    <p key={i} style={{ margin: '0 0 0.5rem' }}>{`slide-deck-${i + 1}.pdf — processing`}</p>\n  ))}\n</>} />;",
+          "template": [
+            "const ScrollingContent = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Uploading presentations\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"12rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoClose",
+              "text": " autoClose={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content={<>\n  {Array.from({ length: 12 }, (_, i) => (\n    <p key={i} style={{ margin: '0 0 0.5rem' }}>{`slide-deck-${i + 1}.pdf — processing`}</p>\n  ))}\n</>}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "maxHeight",
+                "autoClose",
+                "content"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Tall content scrolls inside the card instead of being clipped, capped by `maxHeight`."
+        },
+        "bbbtoast--clickable": {
+          "id": "bbbtoast--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => <BBBToast message=\"New message in Public Chat\" content=\"Click to open the chat panel.\" variant=\"info\" small onClick={() => window.alert('Toast clicked')} />;",
+          "template": [
+            "const Clickable = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"New message in Public Chat\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Click to open the chat panel.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "small",
+              "text": " small",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={() => window.alert('Toast clicked')}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "variant",
+                "small",
+                "onClick"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Clickable toast: `onClick` on the whole card, announced as a button and shown with a pointer cursor."
+        },
+        "bbbtoast--persistent": {
+          "id": "bbbtoast--persistent",
+          "name": "Persistent",
+          "snippet": "const Persistent = () => <BBBToast message=\"You are listening to a breakout room\" variant=\"info\" autoClose={false} hideCloseButton />;",
+          "template": [
+            "const Persistent = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"You are listening to a breakout room\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoClose",
+              "text": " autoClose={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideCloseButton",
+              "text": " hideCloseButton",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "variant",
+                "autoClose",
+                "hideCloseButton"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Toast with `autoClose={false}` and `hideCloseButton`, persisting until its owner removes it."
+        },
+        "bbbtoast--rich-content": {
+          "id": "bbbtoast--rich-content",
+          "name": "Rich Content",
+          "snippet": "const RichContent = () => <BBBToast message=\"Start recording?\" icon={false} autoClose={false} showSeparator={false} content={<>\n  <p style={{ margin: 0 }}>\n    Participants will be notified. See the{' '}\n    <a href=\"https://docs.bigbluebutton.org\" target=\"_blank\" rel=\"noreferrer\">\n      recording docs\n    </a>{' '}\n    for details.\n  </p>\n  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>\n    <BBButton label=\"Cancel\" variant=\"secondary\" size=\"sm\" onClick={() => {}} />\n    <BBButton label=\"Start\" variant=\"primary\" size=\"sm\" onClick={() => {}} />\n  </div>\n</>} />;",
+          "template": [
+            "const RichContent = () => <BBBToast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Start recording?\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoClose",
+              "text": " autoClose={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSeparator",
+              "text": " showSeparator={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content={<>\n  <p style={{ margin: 0 }}>\n    Participants will be notified. See the{' '}\n    <a href=\"https://docs.bigbluebutton.org\" target=\"_blank\" rel=\"noreferrer\">\n      recording docs\n    </a>{' '}\n    for details.\n  </p>\n  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>\n    <BBButton label=\"Cancel\" variant=\"secondary\" size=\"sm\" onClick={() => {}} />\n    <BBButton label=\"Start\" variant=\"primary\" size=\"sm\" onClick={() => {}} />\n  </div>\n</>}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "icon",
+                "autoClose",
+                "showSeparator",
+                "content"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Rich `content` (links, buttons, inline media), as in BBB's two-button confirmation toasts."
+        },
+        "bbbtoast--dismissible": {
+          "id": "bbbtoast--dismissible",
+          "name": "Dismissible",
+          "snippet": "const Dismissible = () => <DismissibleToastStory message=\"This toast asks to be closed after 4 seconds\" content=\"Its owner is what actually removes it.\" autoClose={4000} />;",
+          "template": [
+            "const Dismissible = () => <DismissibleToastStory",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"This toast asks to be closed after 4 seconds\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Its owner is what actually removes it.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoClose",
+              "text": " autoClose={4000}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "content",
+                "autoClose"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Dismissal in practice: the close button and the `autoClose` timer (paused on hover) both ask the owner to remove the card."
+        }
+      }
+    }
+  }
+}

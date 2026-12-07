@@ -1,0 +1,240 @@
+{
+  "v": 1,
+  "components": {
+    "bbbaccordion": {
+      "id": "bbbaccordion",
+      "name": "BBBAccordion",
+      "description": "A customizable Accordion component that allows expanding and collapsing content.\n\nThis component provides a clickable header to toggle the visibility of its children content\nwith a smooth animation. It also supports an optional tooltip on the header.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbaccordion.json#/components/bbbaccordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbaccordion.json#/components/bbbaccordion"
+      }
+    },
+    "bbbavatar": {
+      "id": "bbbavatar",
+      "name": "BBBAvatar",
+      "description": "A user avatar component.\n\nRenders the user's avatar image when available, falling back to their initials on a\ndeterministically-colored background when no image is provided or it fails to load.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbavatar.json#/components/bbbavatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbavatar.json#/components/bbbavatar"
+      }
+    },
+    "bbbutton": {
+      "id": "bbbutton",
+      "name": "BBButton",
+      "description": "A versatile Button component.\n\nThis component provides a configurable button that can be rendered as a default inline\nbutton, a circular icon button, or a stacked button with an icon and label. It is designed\nto be highly customizable and accessible, integrating with Tippy.js for tooltips.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbutton.json#/components/bbbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbutton.json#/components/bbbutton"
+      }
+    },
+    "bbbbuttongroup": {
+      "id": "bbbbuttongroup",
+      "name": "BBBButtonGroup",
+      "description": "Lays out a set of buttons in one row of equal-width buttons, stacking them at\nfull width when the group gets too narrow.\n\nWith `footer`, it renders a divider above the buttons for a side panel footer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbbuttongroup.json#/components/bbbbuttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbbuttongroup.json#/components/bbbbuttongroup"
+      }
+    },
+    "bbbcheckbox": {
+      "id": "bbbcheckbox",
+      "name": "BBBCheckbox",
+      "description": "A customizable Checkbox component.\n\nThis component provides a wrapper around the Material-UI Checkbox with additional features,\nsuch as custom layouts and a round variant. It can be used with a label,\nand clicking the label will toggle the checkbox state.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbcheckbox.json#/components/bbbcheckbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbcheckbox.json#/components/bbbcheckbox"
+      }
+    },
+    "bbbdivider": {
+      "id": "bbbdivider",
+      "name": "BBBDivider",
+      "description": "A customizable divider used to separate content areas.\n\nThis component provides a styled divider that supports horizontal/vertical orientation and spacing via styles.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbdivider.json#/components/bbbdivider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbdivider.json#/components/bbbdivider"
+      }
+    },
+    "bbbhint": {
+      "id": "bbbhint",
+      "name": "BBBHint",
+      "description": "A customizable hint component for displaying informational messages.\n\nThis component provides a small contextual hint used to surface tips, short help text or dismissible messages.\nIt can be displayed with a title, an icon, and a close button.\n\nVisibility is uncontrolled by default (the hint closes itself when its close button is clicked); pass `open` to control it externally instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbhint.json#/components/bbbhint"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbhint.json#/components/bbbhint"
+      }
+    },
+    "bbbinput": {
+      "id": "bbbinput",
+      "name": "BBBInput",
+      "description": "A labeled, auto-growing text field with an inline action button.\n\nModeled after the core chat text input: unifies the recurring \"text field +\nsubmit button\" pattern used across chat, guest messages and breakouts.\nIt supports both uncontrolled (default) and controlled usage, matching BBBSearch.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbinput.json#/components/bbbinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbinput.json#/components/bbbinput"
+      }
+    },
+    "bbbmodal": {
+      "id": "bbbmodal",
+      "name": "BBBModal",
+      "description": "A versatile BBBModal component\n\nThis component provides a customizable modal with optional title, body, and footer.\nIt supports accessibility, dividers, scrollable body, and sticky footer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbmodal.json#/components/bbbmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbmodal.json#/components/bbbmodal"
+      }
+    },
+    "bbbnavigation": {
+      "id": "bbbnavigation",
+      "name": "BBBNavigation",
+      "description": "A customizable Navigation component that acts as a button with an icon and a label.\nIt can be used for navigation actions within an application.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbnavigation.json#/components/bbbnavigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbnavigation.json#/components/bbbnavigation"
+      }
+    },
+    "bbbscrollarea": {
+      "id": "bbbscrollarea",
+      "name": "BBBScrollArea",
+      "description": "A wrapper that applies standardized scrollbar styling to its content.\n\nUse it around any scrollable area (chat, lists, side panels) to get a consistent\nscrollbar look, with optional axis control, size capping, and edge fading.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbscrollarea.json#/components/bbbscrollarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbscrollarea.json#/components/bbbscrollarea"
+      }
+    },
+    "bbbsearch": {
+      "id": "bbbsearch",
+      "name": "BBBSearch",
+      "description": "Search input with debounce, clear action, and optional loading state.\nIt supports both uncontrolled usage and controlled mode via `value` + `onChange`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbsearch.json#/components/bbbsearch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbsearch.json#/components/bbbsearch"
+      }
+    },
+    "bbbsegmentedcontrol": {
+      "id": "bbbsegmentedcontrol",
+      "name": "BBBSegmentedControl",
+      "description": "A group of buttons where exactly one option is selected at a time.\n\nEach option is a `BBButton`; the selected one is rendered with `pressed`, so the\ngroup is exposed to assistive technology as a set of toggle buttons. The options\nare laid out by `BBBButtonGroup`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbsegmentedcontrol.json#/components/bbbsegmentedcontrol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbsegmentedcontrol.json#/components/bbbsegmentedcontrol"
+      }
+    },
+    "bbbselect": {
+      "id": "bbbselect",
+      "name": "BBBSelect",
+      "description": "A customizable Select component.\n\nThis component provides a styled wrapper around the Material-UI Select and additional styling,\nsuch as a title and an optional icon.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbselect.json#/components/bbbselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbselect.json#/components/bbbselect"
+      }
+    },
+    "bbbslider": {
+      "id": "bbbslider",
+      "name": "BBBSlider",
+      "description": "A horizontal, single-thumb slider for picking a value inside a range.\n\nIt supports labels (label and helperText), decorative end icons, marks and a value tooltip,\nand keeps its accessible name and description on the underlying range input.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbslider.json#/components/bbbslider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbslider.json#/components/bbbslider"
+      }
+    },
+    "bbbspinner": {
+      "id": "bbbspinner",
+      "name": "BBBSpinner",
+      "description": "A customizable spinner component.\n\nThis component provides a small, configurable loading indicator for background activity or loading states.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbspinner.json#/components/bbbspinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbspinner.json#/components/bbbspinner"
+      }
+    },
+    "bbbtextareainput": {
+      "id": "bbbtextareainput",
+      "name": "BBBTextAreaInput",
+      "description": "A customizable text area input component.\n\nThis component provides a styled, multi-line text input field that automatically\nfocuses on render and supports all standard textarea attributes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtextareainput.json#/components/bbbtextareainput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtextareainput.json#/components/bbbtextareainput"
+      }
+    },
+    "bbbtextinput": {
+      "id": "bbbtextinput",
+      "name": "BBBTextInput",
+      "description": "A customizable text input component.\n\nThis component provides a styled, single-line text input field that supports\nicons, custom validation, and all standard input attributes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtextinput.json#/components/bbbtextinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtextinput.json#/components/bbbtextinput"
+      }
+    },
+    "bbbtoast": {
+      "id": "bbbtoast",
+      "name": "BBBToast",
+      "description": "A notification card for transient messages.\n\nThis component renders the presentational part of a toast notification: an icon badge\nmatched to `variant`, the message, optional secondary content and an optional action button.\n\nIt never hides itself. Both the close button and the `autoClose` timer call `onRequestClose`,\nleaving removal to whoever owns the toast stack, so the card can live inside an external\ntoast engine without leaving an empty slot behind.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtoast.json#/components/bbbtoast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtoast.json#/components/bbbtoast"
+      }
+    },
+    "bbbtoggle": {
+      "id": "bbbtoggle",
+      "name": "BBBToggle",
+      "description": "A customizable Toggle switch component.\n\nThis component provides a flexible toggle switch that can be used for binary state changes.\nIt supports labels (label and helperText) and various textPosition configurations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtoggle.json#/components/bbbtoggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtoggle.json#/components/bbbtoggle"
+      }
+    },
+    "bbbtypography": {
+      "id": "bbbtypography",
+      "name": "BBBTypography",
+      "description": "A typography component that standardizes text styles across the app.\n\nThis component provides multiple semantic variants (header, default, label, helper)\nand allows overriding the rendered HTML element via the `as` prop.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtypography.json#/components/bbbtypography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtypography.json#/components/bbbtypography"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

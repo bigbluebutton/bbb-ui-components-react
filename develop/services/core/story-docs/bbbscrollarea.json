@@ -1,0 +1,196 @@
+{
+  "components": {
+    "bbbscrollarea": {
+      "id": "bbbscrollarea",
+      "name": "BBBScrollArea",
+      "path": "./src/components/ScrollArea/component.stories.tsx",
+      "import": "import { BBBScrollArea } from '@bigbluebutton/bbb-ui-components-react';\nimport { colorWhite } from '../../stylesheets/palette';",
+      "stories": {
+        "bbbscrollarea--default": {
+          "id": "bbbscrollarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBScrollArea maxHeight=\"250px\" fadeColor={colorWhite}><VerticalList /></BBBScrollArea>;",
+          "template": [
+            "const Default = () => <BBBScrollArea",
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"250px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeColor",
+              "text": " fadeColor={colorWhite}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxHeight",
+                "fadeColor",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<VerticalList />"
+            },
+            "</BBBScrollArea>;"
+          ],
+          "description": "Default vertical scroll area with the chat-style scrollbar and top/bottom edge fade.",
+          "warning": "Incomplete snippet: `VerticalList` could not be resolved statically."
+        },
+        "bbbscrollarea--with-edge-padding": {
+          "id": "bbbscrollarea--with-edge-padding",
+          "name": "With Edge Padding",
+          "snippet": "const WithEdgePadding = () => <BBBScrollArea maxHeight=\"250px\" fadeColor={colorWhite} paddingTop=\"1rem\" paddingBottom=\"1rem\"><VerticalList /></BBBScrollArea>;",
+          "template": [
+            "const WithEdgePadding = () => <BBBScrollArea",
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"250px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeColor",
+              "text": " fadeColor={colorWhite}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "paddingTop",
+              "text": " paddingTop=\"1rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "paddingBottom",
+              "text": " paddingBottom=\"1rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxHeight",
+                "fadeColor",
+                "paddingTop",
+                "paddingBottom",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<VerticalList />"
+            },
+            "</BBBScrollArea>;"
+          ],
+          "description": "Vertical list with top/bottom padding, so the fade blends over empty space instead of the first/last item.",
+          "warning": "Incomplete snippet: `VerticalList` could not be resolved statically."
+        },
+        "bbbscrollarea--no-fade": {
+          "id": "bbbscrollarea--no-fade",
+          "name": "No Fade",
+          "snippet": "const NoFade = () => <BBBScrollArea maxHeight=\"250px\" fadeEdges={false}><VerticalList /></BBBScrollArea>;",
+          "template": [
+            "const NoFade = () => <BBBScrollArea",
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"250px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeEdges",
+              "text": " fadeEdges={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxHeight",
+                "fadeEdges",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<VerticalList />"
+            },
+            "</BBBScrollArea>;"
+          ],
+          "description": "Same vertical list with `fadeEdges` off — only the scrollbar styling remains.",
+          "warning": "Incomplete snippet: `VerticalList` could not be resolved statically."
+        },
+        "bbbscrollarea--horizontal": {
+          "id": "bbbscrollarea--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <BBBScrollArea verticalScroll={false} horizontalScroll maxWidth=\"400px\" fadeColor={colorWhite}><HorizontalList /></BBBScrollArea>;",
+          "template": [
+            "const Horizontal = () => <BBBScrollArea",
+            {
+              "kind": "attr",
+              "arg": "verticalScroll",
+              "text": " verticalScroll={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "horizontalScroll",
+              "text": " horizontalScroll",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth=\"400px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeColor",
+              "text": " fadeColor={colorWhite}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "verticalScroll",
+                "horizontalScroll",
+                "maxWidth",
+                "fadeColor",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<HorizontalList />"
+            },
+            "</BBBScrollArea>;"
+          ],
+          "description": "Horizontal scroll area with left/right edge fade instead of top/bottom.",
+          "warning": "Incomplete snippet: `HorizontalList` could not be resolved statically."
+        }
+      }
+    }
+  }
+}

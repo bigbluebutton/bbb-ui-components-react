@@ -1,0 +1,74 @@
+{
+  "components": {
+    "bbbtextareainput": {
+      "id": "bbbtextareainput",
+      "name": "BBBTextAreaInput",
+      "path": "./src/components/TextAreaInput/component.stories.tsx",
+      "import": "import { BBBTextAreaInput } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbtextareainput--default": {
+          "id": "bbbtextareainput--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBTextAreaInput placeholder=\"Write something...\" rows={3} />;",
+          "template": [
+            "const Default = () => <BBBTextAreaInput",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Write something...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "rows"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders the textarea with a custom placeholder and a taller initial row count."
+        },
+        "bbbtextareainput--max-length": {
+          "id": "bbbtextareainput--max-length",
+          "name": "Max Length",
+          "snippet": "const MaxLength = () => <BBBTextAreaInput placeholder=\"Max 100 chars\" maxLength={100} />;",
+          "template": [
+            "const MaxLength = () => <BBBTextAreaInput",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Max 100 chars\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": " maxLength={100}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "maxLength"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Demonstrates capping input length via the `maxLength` prop."
+        }
+      }
+    }
+  }
+}

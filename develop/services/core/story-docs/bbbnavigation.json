@@ -1,0 +1,43 @@
+{
+  "components": {
+    "bbbnavigation": {
+      "id": "bbbnavigation",
+      "name": "BBBNavigation",
+      "path": "./src/components/Navigation/component.stories.tsx",
+      "import": "import { BBBNavigation } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbnavigation--default": {
+          "id": "bbbnavigation--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBNavigation label=\"Navigate\" onClick={() => {}} />;",
+          "template": [
+            "const Default = () => <BBBNavigation",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Navigate\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders a basic navigation button with a label, default icon, and a click handler."
+        }
+      }
+    }
+  }
+}

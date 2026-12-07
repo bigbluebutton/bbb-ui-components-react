@@ -1,0 +1,155 @@
+{
+  "components": {
+    "bbbtypography": {
+      "id": "bbbtypography",
+      "name": "BBBTypography",
+      "path": "./src/components/Typography/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A typography component that standardizes text styles across the app.\n\nThis component provides multiple semantic variants (header, default, label, helper)\nand allows overriding the rendered HTML element via the `as` prop.",
+      "reactComponentMeta": {
+        "displayName": "Typography",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Typography/component.tsx",
+        "description": "A typography component that standardizes text styles across the app.\n\nThis component provides multiple semantic variants (header, default, label, helper)\nand allows overriding the rendered HTML element via the `as` prop.",
+        "jsDocTags": {},
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text content to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypographyProps",
+              "fileName": "src/components/Typography/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypographyProps",
+                "fileName": "src/components/Typography/types.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\" | \"default\" | \"header\" | \"selected\" | \"text2\" | \"text3\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                },
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"header\""
+                },
+                {
+                  "value": "\"selected\""
+                },
+                {
+                  "value": "\"text2\""
+                },
+                {
+                  "value": "\"text3\""
+                }
+              ]
+            },
+            "description": "Typography variant (e.g., header, default) controlling the applied text style.",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TypographyProps",
+              "fileName": "src/components/Typography/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypographyProps",
+                "fileName": "src/components/Typography/types.ts"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "HTML element to render as (e.g., h1, p, span), overriding the variant's default element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypographyProps",
+              "fileName": "src/components/Typography/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypographyProps",
+                "fileName": "src/components/Typography/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Text content to render.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Typography variant (e.g., header, default) controlling the applied text style.",
+          "type": {
+            "required": false,
+            "raw": "\"button\" | \"default\" | \"header\" | \"selected\" | \"text2\" | \"text3\"",
+            "name": "enum",
+            "value": [
+              "button",
+              "default",
+              "header",
+              "selected",
+              "text2",
+              "text3"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"default\" | \"header\" | \"selected\" | \"text2\" | \"text3\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "HTML element to render as (e.g., h1, p, span), overriding the variant's default element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

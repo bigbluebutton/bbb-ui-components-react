@@ -1,0 +1,1580 @@
+{
+  "components": {
+    "bbbslider": {
+      "id": "bbbslider",
+      "name": "BBBSlider",
+      "path": "./src/components/Slider/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A horizontal, single-thumb slider for picking a value inside a range.\n\nIt supports labels (label and helperText), decorative end icons, marks and a value tooltip,\nand keeps its accessible name and description on the underlying range input.",
+      "reactComponentMeta": {
+        "displayName": "Slider",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Slider/component.tsx",
+        "description": "A horizontal, single-thumb slider for picking a value inside a range.\n\nIt supports labels (label and helperText), decorative end icons, marks and a value tooltip,\nand keeps its accessible name and description on the underlying range input.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Main label text displayed above the slider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "helperText": {
+            "name": "helperText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text displayed below the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current value; providing it makes the slider controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Initial value used while the slider is uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(event: Event, value: number) => void"
+            },
+            "description": "Change handler fired continuously while the user drags or presses a key.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "onChangeCommitted": {
+            "name": "onChangeCommitted",
+            "required": false,
+            "type": {
+              "name": "(event: Event | SyntheticEvent<Element, Event>, value: number) => void"
+            },
+            "description": "Change handler fired once, when the interaction ends; prefer it for expensive updates.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "iconStart": {
+            "name": "iconStart",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Decorative node rendered at the minimum end of the track.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Decorative node rendered at the maximum end of the track.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "valueLabelDisplay": {
+            "name": "valueLabelDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"off\" | \"on\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"off\""
+                },
+                {
+                  "value": "\"on\""
+                }
+              ]
+            },
+            "description": "Controls when the value tooltip is shown.",
+            "defaultValue": {
+              "value": "'auto'"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "showMarkTicks": {
+            "name": "showMarkTicks",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders the tick dots of `marks`; set to false to keep the mark labels only.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "animate": {
+            "name": "animate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables transitions and hover/drag visual effects; set to false for instant state changes.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "HTML `id` applied to the underlying range input; auto-generated via `useId` when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value for the `data-test` attribute on the root; the range input gets `${dataTest}-input`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the slider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "ariaLabelledBy": {
+            "name": "ariaLabelledBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the slider; ignored when `ariaLabel` is set, and falls back to the rendered label's id when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "ariaDescribedBy": {
+            "name": "ariaDescribedBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the slider; falls back to the rendered helper text's id when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/types.ts"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The label of the slider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the element containing a label for the slider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "aria-valuetext": {
+            "name": "aria-valuetext",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A string value that provides a user-friendly name for the current value of the slider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "components": {
+            "name": "components",
+            "required": false,
+            "type": {
+              "name": "{ Root?: ElementType<any, keyof IntrinsicElements> | undefined; Track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; Input?: ElementType<...> | undefined; }"
+            },
+            "description": "The components used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "componentsProps": {
+            "name": "componentsProps",
+            "required": false,
+            "type": {
+              "name": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+            },
+            "description": "The extra props for the slot components.\nYou can override the existing props or add new ones.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<SliderClasses> & Partial<ClassNameMap<never>>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              },
+              {
+                "name": "StyledComponentProps",
+                "fileName": "node_modules/@mui/material/styles/index.d.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "disableSwap": {
+            "name": "disableSwap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the active thumb doesn't swap when moving pointer over a thumb while dragging another thumb.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "getAriaLabel": {
+            "name": "getAriaLabel",
+            "required": false,
+            "type": {
+              "name": "(index: number) => string"
+            },
+            "description": "Accepts a function which returns a string value that provides a user-friendly name for the thumb labels of the slider.\nThis is important for screen reader users.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "getAriaValueText": {
+            "name": "getAriaValueText",
+            "required": false,
+            "type": {
+              "name": "(value: number, index: number) => string"
+            },
+            "description": "Accepts a function which returns a string value that provides a user-friendly name for the current value of the slider.\nThis is important for screen reader users.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "marks": {
+            "name": "marks",
+            "required": false,
+            "type": {
+              "name": "boolean | Mark[] | undefined"
+            },
+            "description": "Marks indicate predetermined values to which the user can move the slider.\nIf `true` the marks are spaced according the value of the `step` prop.\nIf an array, it should contain objects with `value` and an optional `label` keys.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum allowed value of the slider.\nShould not be equal to min.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum allowed value of the slider.\nShould not be equal to max.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name attribute of the hidden `input` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "scale": {
+            "name": "scale",
+            "required": false,
+            "type": {
+              "name": "(value: number) => number"
+            },
+            "description": "A transformation function, to change the scale of the slider.",
+            "defaultValue": {
+              "value": "function Identity(x) {\nreturn x;\n}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "shiftStep": {
+            "name": "shiftStep",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The granularity with which the slider can step through values when using Page Up/Page Down or Shift + Arrow Up/Arrow Down.",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The size of the slider.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "slotProps": {
+            "name": "slotProps",
+            "required": false,
+            "type": {
+              "name": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+            },
+            "description": "The props used for each slot inside the Slider.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "slots": {
+            "name": "slots",
+            "required": false,
+            "type": {
+              "name": "{ root?: ElementType<any, keyof IntrinsicElements> | undefined; track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; input?: ElementType<...> | undefined; }"
+            },
+            "description": "The components used for each slot inside the Slider.\nEither a string to use a HTML element or a component.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "The granularity with which the slider can step through values. (A \"discrete\" slider.)\nThe `min` prop serves as the origin for the valid values.\nWe recommend (max - min) to be evenly divisible by the step.\n\nWhen step is `null`, the thumb can only be slid onto marks provided with the `marks` prop.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "tabIndex": {
+            "name": "tabIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tab index attribute of the hidden `input` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "track": {
+            "name": "track",
+            "required": false,
+            "type": {
+              "name": "false | \"normal\" | \"inverted\" | undefined"
+            },
+            "description": "The track presentation:\n\n- `normal` the track will render a bar representing the slider value.\n- `inverted` the track will render a bar representing the remaining slider value.\n- `false` the track will render without a bar.",
+            "defaultValue": {
+              "value": "'normal'"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "valueLabelFormat": {
+            "name": "valueLabelFormat",
+            "required": false,
+            "type": {
+              "name": "string | ((value: number, index: number) => ReactNode) | undefined"
+            },
+            "description": "The format function the value label's value.\n\nWhen a function is provided, it should have the following signature:\n\n- {number} value The value label's value to format\n- {number} index The value label's index to format",
+            "defaultValue": {
+              "value": "function Identity(x) {\nreturn x;\n}"
+            },
+            "parent": {
+              "name": "SliderOwnProps",
+              "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderOwnProps",
+                "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Main label text displayed above the slider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "helperText": {
+          "name": "helperText",
+          "description": "Helper text displayed below the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Current value; providing it makes the slider controlled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initial value used while the slider is uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Change handler fired continuously while the user drags or presses a key.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event, value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event, value: number) => void"
+            }
+          }
+        },
+        "onChangeCommitted": {
+          "name": "onChangeCommitted",
+          "description": "Change handler fired once, when the interaction ends; prefer it for expensive updates.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event | SyntheticEvent<Element, Event>, value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event | SyntheticEvent<Element, Event>, value: number) => void"
+            }
+          }
+        },
+        "iconStart": {
+          "name": "iconStart",
+          "description": "Decorative node rendered at the minimum end of the track.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "Decorative node rendered at the maximum end of the track.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "valueLabelDisplay": {
+          "name": "valueLabelDisplay",
+          "description": "Controls when the value tooltip is shown.",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"off\" | \"on\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "off",
+              "on"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"off\" | \"on\""
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            }
+          }
+        },
+        "showMarkTicks": {
+          "name": "showMarkTicks",
+          "description": "Renders the tick dots of `marks`; set to false to keep the mark labels only.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "animate": {
+          "name": "animate",
+          "description": "Enables transitions and hover/drag visual effects; set to false for instant state changes.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "HTML `id` applied to the underlying range input; auto-generated via `useId` when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Value for the `data-test` attribute on the root; the range input gets `${dataTest}-input`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the slider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabelledBy": {
+          "name": "ariaLabelledBy",
+          "description": "ID of the element that labels the slider; ignored when `ariaLabel` is set, and falls back to the rendered label's id when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaDescribedBy": {
+          "name": "ariaDescribedBy",
+          "description": "ID of the element that describes the slider; falls back to the rendered helper text's id when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "The label of the slider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "The id of the element containing a label for the slider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-valuetext": {
+          "name": "aria-valuetext",
+          "description": "A string value that provides a user-friendly name for the current value of the slider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "info",
+              "primary",
+              "secondary",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "components": {
+          "name": "components",
+          "description": "The components used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ Root?: ElementType<any, keyof IntrinsicElements> | undefined; Track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; Input?: ElementType<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ Root?: ElementType<any, keyof IntrinsicElements> | undefined; Track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; Input?: ElementType<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "componentsProps": {
+          "name": "componentsProps",
+          "description": "The extra props for the slot components.\nYou can override the existing props or add new ones.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<SliderClasses> & Partial<ClassNameMap<never>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<SliderClasses> & Partial<ClassNameMap<never>>"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If `true`, the component is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableSwap": {
+          "name": "disableSwap",
+          "description": "If `true`, the active thumb doesn't swap when moving pointer over a thumb while dragging another thumb.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "getAriaLabel": {
+          "name": "getAriaLabel",
+          "description": "Accepts a function which returns a string value that provides a user-friendly name for the thumb labels of the slider.\nThis is important for screen reader users.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => string"
+            }
+          }
+        },
+        "getAriaValueText": {
+          "name": "getAriaValueText",
+          "description": "Accepts a function which returns a string value that provides a user-friendly name for the current value of the slider.\nThis is important for screen reader users.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number, index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number, index: number) => string"
+            }
+          }
+        },
+        "marks": {
+          "name": "marks",
+          "description": "Marks indicate predetermined values to which the user can move the slider.\nIf `true` the marks are spaced according the value of the `step` prop.\nIf an array, it should contain objects with `value` and an optional `label` keys.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | Mark[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | Mark[] | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The maximum allowed value of the slider.\nShould not be equal to min.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The minimum allowed value of the slider.\nShould not be equal to max.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name attribute of the hidden `input` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "scale": {
+          "name": "scale",
+          "description": "A transformation function, to change the scale of the slider.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => number"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => number"
+            },
+            "defaultValue": {
+              "summary": "Identity( ... )",
+              "detail": "function Identity(x) {\n  return x\n}"
+            }
+          }
+        },
+        "shiftStep": {
+          "name": "shiftStep",
+          "description": "The granularity with which the slider can step through values when using Page Up/Page Down or Shift + Arrow Up/Arrow Down.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the slider.",
+          "type": {
+            "required": false,
+            "raw": "\"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "slotProps": {
+          "name": "slotProps",
+          "description": "The props used for each slot inside the Slider.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: SlotComponentProps<\"span\", SliderComponentsPropsOverrides, SliderOwnerState> | undefined; ... 6 more ...; input?: SlotComponentProps<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "slots": {
+          "name": "slots",
+          "description": "The components used for each slot inside the Slider.\nEither a string to use a HTML element or a component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: ElementType<any, keyof IntrinsicElements> | undefined; track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; input?: ElementType<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: ElementType<any, keyof IntrinsicElements> | undefined; track?: ElementType<any, keyof IntrinsicElements> | undefined; ... 5 more ...; input?: ElementType<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "The granularity with which the slider can step through values. (A \"discrete\" slider.)\nThe `min` prop serves as the origin for the valid values.\nWe recommend (max - min) to be evenly divisible by the step.\n\nWhen step is `null`, the thumb can only be slid onto marks provided with the `marks` prop.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "description": "Tab index attribute of the hidden `input` element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "track": {
+          "name": "track",
+          "description": "The track presentation:\n\n- `normal` the track will render a bar representing the slider value.\n- `inverted` the track will render a bar representing the remaining slider value.\n- `false` the track will render without a bar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "false | \"normal\" | \"inverted\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "false | \"normal\" | \"inverted\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "'normal'"
+            }
+          }
+        },
+        "valueLabelFormat": {
+          "name": "valueLabelFormat",
+          "description": "The format function the value label's value.\n\nWhen a function is provided, it should have the following signature:\n\n- {number} value The value label's value to format\n- {number} index The value label's index to format",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((value: number, index: number) => ReactNode) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((value: number, index: number) => ReactNode) | undefined"
+            },
+            "defaultValue": {
+              "summary": "Identity( ... )",
+              "detail": "function Identity(x) {\n  return x\n}"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

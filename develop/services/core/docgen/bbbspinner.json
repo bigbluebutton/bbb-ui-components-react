@@ -1,0 +1,134 @@
+{
+  "components": {
+    "bbbspinner": {
+      "id": "bbbspinner",
+      "name": "BBBSpinner",
+      "path": "./src/components/Spinner/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable spinner component.\n\nThis component provides a small, configurable loading indicator for background activity or loading states.",
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Spinner/component.tsx",
+        "description": "A customizable spinner component.\n\nThis component provides a small, configurable loading indicator for background activity or loading states.",
+        "jsDocTags": {},
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width/height of the spinner (number in px or CSS string, e.g. '2rem').",
+            "defaultValue": {
+              "value": "48"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/types.ts"
+              }
+            ]
+          },
+          "strokeWidth": {
+            "name": "strokeWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Thickness of the spinner stroke.",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/types.ts"
+              }
+            ]
+          },
+          "animate": {
+            "name": "animate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When false, disables the rotation animation.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Width/height of the spinner (number in px or CSS string, e.g. '2rem').",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "48"
+            }
+          }
+        },
+        "strokeWidth": {
+          "name": "strokeWidth",
+          "description": "Thickness of the spinner stroke.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "animate": {
+          "name": "animate",
+          "description": "When false, disables the rotation animation.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

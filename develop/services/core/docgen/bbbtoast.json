@@ -1,0 +1,804 @@
+{
+  "components": {
+    "bbbtoast": {
+      "id": "bbbtoast",
+      "name": "BBBToast",
+      "path": "./src/components/Toast/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A notification card for transient messages.\n\nThis component renders the presentational part of a toast notification: an icon badge\nmatched to `variant`, the message, optional secondary content and an optional action button.\n\nIt never hides itself. Both the close button and the `autoClose` timer call `onRequestClose`,\nleaving removal to whoever owns the toast stack, so the card can live inside an external\ntoast engine without leaving an empty slot behind.",
+      "reactComponentMeta": {
+        "displayName": "Toast",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Toast/component.tsx",
+        "description": "A notification card for transient messages.\n\nThis component renders the presentational part of a toast notification: an icon badge\nmatched to `variant`, the message, optional secondary content and an optional action button.\n\nIt never hides itself. Both the close button and the `autoClose` timer call `onRequestClose`,\nleaving removal to whoever owns the toast stack, so the card can live inside an external\ntoast engine without leaving an empty slot behind.",
+        "jsDocTags": {},
+        "props": {
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Title of the notification, rendered on its own line; usually plain text, but takes a node for inline i18n markup.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"error\" | \"info\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "Visual variant driving the default icon and the icon badge color.",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom icon replacing the one matched to `variant`, or `false` to hide the icon badge entirely.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description or secondary content (text, links, action buttons) rendered below the title, sharing its left edge.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "showSeparator": {
+            "name": "showSeparator",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the divider between the title and `content`; only rendered when both are present.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "small": {
+            "name": "small",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Compact variant for space-constrained placements.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "disablePointer": {
+            "name": "disablePointer",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the default cursor instead of showing a pointer one, so the toast doesn't read as clickable; defaults to `false` when `onClick` is set and `true` otherwise.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLDivElement>"
+            },
+            "description": "Click handler for the whole toast (e.g. open a related chat or panel); exposed to assistive technology as a button wrapping `message`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "clickAriaLabel": {
+            "name": "clickAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the `onClick` action, overriding the `message` text; needed when `onClick` is set without a `message`, else the `content` text is used.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for an optional action button rendered below the content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "onActionClick": {
+            "name": "onActionClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Handler for the action button; only used when `actionLabel` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "autoClose": {
+            "name": "autoClose",
+            "required": false,
+            "type": {
+              "name": "number | false | undefined"
+            },
+            "description": "Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually.",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Pauses the `autoClose` countdown from outside, on top of the card's own pause on hover and focus (e.g. while a toast engine's stack is hovered).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "hideProgressBar": {
+            "name": "hideProgressBar",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the bar at the bottom of the card that counts down `autoClose`; never shown when `autoClose` is `false`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "hideCloseButton": {
+            "name": "hideCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the close (X) button, for toasts that shouldn't be manually dismissed.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "closeButtonAriaLabel": {
+            "name": "closeButtonAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the close button; pass a translated string in localized apps.",
+            "defaultValue": {
+              "value": "'Close'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "onRequestClose": {
+            "name": "onRequestClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback fired when the toast is dismissed, by the close button or by `autoClose`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Caps the card's height, scrolling its body past that point; any CSS length.",
+            "defaultValue": {
+              "value": "'70vh'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value for the `data-test` attribute on the container; also the base for the derived test ids below.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "messageDataTest": {
+            "name": "messageDataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test identifier applied to the message. Defaults to `${dataTest}-message` when `dataTest` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "closeButtonDataTest": {
+            "name": "closeButtonDataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test identifier applied to the close button. Defaults to `${dataTest}-close-button` when `dataTest` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          },
+          "actionButtonDataTest": {
+            "name": "actionButtonDataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test identifier applied to the action button. Defaults to `${dataTest}-action-button` when `dataTest` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/components/Toast/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/components/Toast/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "message": {
+          "name": "message",
+          "description": "Title of the notification, rendered on its own line; usually plain text, but takes a node for inline i18n markup.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual variant driving the default icon and the icon badge color.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"error\" | \"info\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "error",
+              "info",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"error\" | \"info\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Custom icon replacing the one matched to `variant`, or `false` to hide the icon badge entirely.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Description or secondary content (text, links, action buttons) rendered below the title, sharing its left edge.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "showSeparator": {
+          "name": "showSeparator",
+          "description": "Shows the divider between the title and `content`; only rendered when both are present.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "small": {
+          "name": "small",
+          "description": "Compact variant for space-constrained placements.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disablePointer": {
+          "name": "disablePointer",
+          "description": "Keeps the default cursor instead of showing a pointer one, so the toast doesn't read as clickable; defaults to `false` when `onClick` is set and `true` otherwise.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click handler for the whole toast (e.g. open a related chat or panel); exposed to assistive technology as a button wrapping `message`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLDivElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLDivElement>"
+            }
+          }
+        },
+        "clickAriaLabel": {
+          "name": "clickAriaLabel",
+          "description": "Accessible name for the `onClick` action, overriding the `message` text; needed when `onClick` is set without a `message`, else the `content` text is used.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Label for an optional action button rendered below the content.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onActionClick": {
+          "name": "onActionClick",
+          "description": "Handler for the action button; only used when `actionLabel` is set.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "autoClose": {
+          "name": "autoClose",
+          "description": "Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | false | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | false | undefined"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Pauses the `autoClose` countdown from outside, on top of the card's own pause on hover and focus (e.g. while a toast engine's stack is hovered).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideProgressBar": {
+          "name": "hideProgressBar",
+          "description": "Hides the bar at the bottom of the card that counts down `autoClose`; never shown when `autoClose` is `false`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideCloseButton": {
+          "name": "hideCloseButton",
+          "description": "Hides the close (X) button, for toasts that shouldn't be manually dismissed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "closeButtonAriaLabel": {
+          "name": "closeButtonAriaLabel",
+          "description": "Accessible name for the close button; pass a translated string in localized apps.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Close'"
+            }
+          }
+        },
+        "onRequestClose": {
+          "name": "onRequestClose",
+          "description": "Callback fired when the toast is dismissed, by the close button or by `autoClose`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Caps the card's height, scrolling its body past that point; any CSS length.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'70vh'"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Value for the `data-test` attribute on the container; also the base for the derived test ids below.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "messageDataTest": {
+          "name": "messageDataTest",
+          "description": "Test identifier applied to the message. Defaults to `${dataTest}-message` when `dataTest` is set.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeButtonDataTest": {
+          "name": "closeButtonDataTest",
+          "description": "Test identifier applied to the close button. Defaults to `${dataTest}-close-button` when `dataTest` is set.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actionButtonDataTest": {
+          "name": "actionButtonDataTest",
+          "description": "Test identifier applied to the action button. Defaults to `${dataTest}-action-button` when `dataTest` is set.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

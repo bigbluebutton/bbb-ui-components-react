@@ -1,0 +1,271 @@
+{
+  "components": {
+    "bbbtextareainput": {
+      "id": "bbbtextareainput",
+      "name": "BBBTextAreaInput",
+      "path": "./src/components/TextAreaInput/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable text area input component.\n\nThis component provides a styled, multi-line text input field that automatically\nfocuses on render and supports all standard textarea attributes.",
+      "reactComponentMeta": {
+        "displayName": "TextAreaInput",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/TextAreaInput/component.tsx",
+        "description": "A customizable text area input component.\n\nThis component provides a styled, multi-line text input field that automatically\nfocuses on render and supports all standard textarea attributes.",
+        "jsDocTags": {},
+        "props": {
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Initial number of visible text lines.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of characters allowed.",
+            "defaultValue": {
+              "value": "250"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when the textarea is empty.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, the textarea is focused automatically on mount.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "MutableRefObject<HTMLTextAreaElement | null> | ((ref: HTMLTextAreaElement) => void) | undefined"
+            },
+            "description": "Ref to the underlying textarea element; accepts either a mutable ref object or a callback ref.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "ChangeEventHandler<HTMLTextAreaElement, Element>"
+            },
+            "description": "Change event handler for the textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "KeyboardEventHandler<HTMLTextAreaElement>"
+            },
+            "description": "Keyboard event handler for the textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "rows": {
+          "name": "rows",
+          "description": "Initial number of visible text lines.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Maximum number of characters allowed.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "250"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when the textarea is empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "When true, the textarea is focused automatically on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "Ref to the underlying textarea element; accepts either a mutable ref object or a callback ref.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MutableRefObject<HTMLTextAreaElement | null> | ((ref: HTMLTextAreaElement) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "MutableRefObject<HTMLTextAreaElement | null> | ((ref: HTMLTextAreaElement) => void) | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Change event handler for the textarea.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ChangeEventHandler<HTMLTextAreaElement, Element>"
+          },
+          "table": {
+            "type": {
+              "summary": "ChangeEventHandler<HTMLTextAreaElement, Element>"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Keyboard event handler for the textarea.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardEventHandler<HTMLTextAreaElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardEventHandler<HTMLTextAreaElement>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

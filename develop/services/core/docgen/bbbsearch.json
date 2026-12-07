@@ -1,0 +1,398 @@
+{
+  "components": {
+    "bbbsearch": {
+      "id": "bbbsearch",
+      "name": "BBBSearch",
+      "path": "./src/components/Search/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "Search input with debounce, clear action, and optional loading state.\nIt supports both uncontrolled usage and controlled mode via `value` + `onChange`.",
+      "reactComponentMeta": {
+        "displayName": "BBBSearch",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Search/component.tsx",
+        "description": "Search input with debounce, clear action, and optional loading state.\nIt supports both uncontrolled usage and controlled mode via `value` + `onChange`.",
+        "jsDocTags": {},
+        "props": {
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text displayed inside the input field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled value for the search input. When provided together with `onChange`, the component operates in controlled mode.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called on every keystroke with the current input value. Required when using controlled mode (`value` prop).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "onSearch": {
+            "name": "onSearch",
+            "required": false,
+            "type": {
+              "name": "(term: string) => void"
+            },
+            "description": "Debounced callback fired after the user stops typing. Receives the current search term as argument.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the clear button is clicked. If not provided, the component clears the internal state and calls `onSearch('')`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "debounce": {
+            "name": "debounce",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Debounce delay in milliseconds applied to `onSearch`.",
+            "defaultValue": {
+              "value": "500"
+            },
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true` and the input has a value, a loading spinner replaces the clear button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the search input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Focuses the input when the component mounts.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the underlying `<input>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the search input (used as `aria-label`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BBBSearchProps",
+              "fileName": "src/components/Search/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BBBSearchProps",
+                "fileName": "src/components/Search/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text displayed inside the input field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controlled value for the search input. When provided together with `onChange`, the component operates in controlled mode.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called on every keystroke with the current input value. Required when using controlled mode (`value` prop).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onSearch": {
+          "name": "onSearch",
+          "description": "Debounced callback fired after the user stops typing. Receives the current search term as argument.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(term: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(term: string) => void"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Called when the clear button is clicked. If not provided, the component clears the internal state and calls `onSearch('')`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "debounce": {
+          "name": "debounce",
+          "description": "Debounce delay in milliseconds applied to `onSearch`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "500"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When `true` and the input has a value, a loading spinner replaces the clear button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the search input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Focuses the input when the component mounts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "Ref forwarded to the underlying `<input>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the search input (used as `aria-label`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

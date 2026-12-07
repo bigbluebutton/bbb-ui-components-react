@@ -1,0 +1,52 @@
+{
+  "components": {
+    "bbbspinner": {
+      "id": "bbbspinner",
+      "name": "BBBSpinner",
+      "path": "./src/components/Spinner/component.stories.tsx",
+      "import": "import { BBBSpinner } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbspinner--default": {
+          "id": "bbbspinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBSpinner />;",
+          "template": [
+            "const Default = () => <BBBSpinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders the spinner with its default size, stroke width, and animation."
+        },
+        "bbbspinner--small": {
+          "id": "bbbspinner--small",
+          "name": "Small",
+          "snippet": "const Small = () => <BBBSpinner size={24} />;",
+          "template": [
+            "const Small = () => <BBBSpinner",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders the spinner at a smaller size by overriding the `size` prop."
+        }
+      }
+    }
+  }
+}

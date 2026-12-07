@@ -1,0 +1,284 @@
+{
+  "components": {
+    "bbbbuttongroup": {
+      "id": "bbbbuttongroup",
+      "name": "BBBButtonGroup",
+      "path": "./src/components/ButtonGroup/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "Lays out a set of buttons in one row of equal-width buttons, stacking them at\nfull width when the group gets too narrow.\n\nWith `footer`, it renders a divider above the buttons for a side panel footer.",
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/ButtonGroup/component.tsx",
+        "description": "Lays out a set of buttons in one row of equal-width buttons, stacking them at\nfull width when the group gets too narrow.\n\nWith `footer`, it renders a divider above the buttons for a side panel footer.",
+        "jsDocTags": {},
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Buttons to lay out, usually `BBButton`s; each one becomes a slot of the group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "stack": {
+            "name": "stack",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"never\" | \"overflow\" | \"width\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"never\""
+                },
+                {
+                  "value": "\"overflow\""
+                },
+                {
+                  "value": "\"width\""
+                }
+              ]
+            },
+            "description": "When the buttons leave their single row of equal-width buttons for a stack of full-width ones: `never`, `always`, `width` once the group is narrower than `stackBelow`, or `overflow` once any button no longer fits its share of the row.",
+            "defaultValue": {
+              "value": "footer ? DEFAULT_FOOTER_STACK : DEFAULT_STACK"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "stackBelow": {
+            "name": "stackBelow",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Group width, as a CSS length, below which `stack=\"width\"` stacks the buttons.",
+            "defaultValue": {
+              "value": "'20.75rem'"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders a divider above the buttons, for the footer of a side panel.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "HTML `id` for the group element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value for the group's `data-test` attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name forwarded to the group element, so `styled(BBBButtonGroup)` works.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Buttons to lay out, usually `BBButton`s; each one becomes a slot of the group.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "stack": {
+          "name": "stack",
+          "description": "When the buttons leave their single row of equal-width buttons for a stack of full-width ones: `never`, `always`, `width` once the group is narrower than `stackBelow`, or `overflow` once any button no longer fits its share of the row.",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"never\" | \"overflow\" | \"width\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "never",
+              "overflow",
+              "width"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"never\" | \"overflow\" | \"width\""
+            },
+            "defaultValue": {
+              "summary": "footer ? DEFAULT_FOOTER_STACK : DEFAULT_STACK"
+            }
+          }
+        },
+        "stackBelow": {
+          "name": "stackBelow",
+          "description": "Group width, as a CSS length, below which `stack=\"width\"` stacks the buttons.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'20.75rem'"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Renders a divider above the buttons, for the footer of a side panel.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "HTML `id` for the group element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Value for the group's `data-test` attribute.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class name forwarded to the group element, so `styled(BBBButtonGroup)` works.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

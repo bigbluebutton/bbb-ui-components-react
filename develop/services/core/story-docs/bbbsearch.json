@@ -1,0 +1,173 @@
+{
+  "components": {
+    "bbbsearch": {
+      "id": "bbbsearch",
+      "name": "BBBSearch",
+      "path": "./src/components/Search/component.stories.tsx",
+      "import": "import { BBBSearch } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbsearch--default": {
+          "id": "bbbsearch--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBSearch placeholder=\"Search participants...\" debounce={500} onSearch={(term: string) => console.log('onSearch:', term)} />;",
+          "template": [
+            "const Default = () => <BBBSearch",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Search participants...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "debounce",
+              "text": " debounce={500}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearch",
+              "text": " onSearch={(term: string) => console.log('onSearch:', term)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "debounce",
+                "onSearch"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic uncontrolled usage — simplest way to use BBBSearch."
+        },
+        "bbbsearch--with-loading": {
+          "id": "bbbsearch--with-loading",
+          "name": "With Loading",
+          "snippet": "const WithLoading = () => <BBBSearch placeholder=\"Search messages...\" isLoading value=\"hello\" />;",
+          "template": [
+            "const WithLoading = () => <BBBSearch",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Search messages...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"hello\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "isLoading",
+                "value"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows the loading spinner while a search is in progress."
+        },
+        "bbbsearch--controlled": {
+          "id": "bbbsearch--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledSearch />;",
+          "template": [
+            "const Controlled = () => <ControlledSearch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Controlled mode — parent manages the value."
+        },
+        "bbbsearch--disabled": {
+          "id": "bbbsearch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBSearch placeholder=\"Search disabled...\" disabled />;",
+          "template": [
+            "const Disabled = () => <BBBSearch",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Search disabled...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled state."
+        },
+        "bbbsearch--with-fast-debounce": {
+          "id": "bbbsearch--with-fast-debounce",
+          "name": "With Fast Debounce",
+          "snippet": "const WithFastDebounce = () => <BBBSearch placeholder=\"Search (100ms debounce)...\" debounce={100} onSearch={(term: string) => console.log('onSearch:', term)} />;",
+          "template": [
+            "const WithFastDebounce = () => <BBBSearch",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Search (100ms debounce)...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "debounce",
+              "text": " debounce={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearch",
+              "text": " onSearch={(term: string) => console.log('onSearch:', term)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "debounce",
+                "onSearch"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Fast debounce for instant-search scenarios."
+        }
+      }
+    }
+  }
+}

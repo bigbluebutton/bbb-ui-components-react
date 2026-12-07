@@ -1,0 +1,133 @@
+{
+  "components": {
+    "bbbaccordion": {
+      "id": "bbbaccordion",
+      "name": "BBBAccordion",
+      "path": "./src/components/Accordion/component.stories.tsx",
+      "import": "import { BBBAccordion, Typography } from '@bigbluebutton/bbb-ui-components-react';\nimport { MdEdit } from 'react-icons/md';\nimport Typography from '../Typography/component';\nimport { DEFAULT_TOOLTIP_PLACEMENT, BUTTON_HEADER_POSITIONS } from './constants';",
+      "stories": {
+        "bbbaccordion--default": {
+          "id": "bbbaccordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBAccordion title=\"Accordion Title\"><div style={{ padding: '1rem' }}>\n  <Typography>Accordion content goes here.</Typography>\n</div></BBBAccordion>;",
+          "template": [
+            "const Default = () => <BBBAccordion",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Accordion Title\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<div style={{ padding: '1rem' }}>\n  <Typography>Accordion content goes here.</Typography>\n</div>"
+            },
+            "</BBBAccordion>;"
+          ],
+          "description": "Basic accordion with a title and simple content, expanded/collapsed via the header."
+        },
+        "bbbaccordion--with-tooltip": {
+          "id": "bbbaccordion--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => <BBBAccordion title=\"With Tooltip\" tooltipLabel=\"Helpful info\" tooltipPlacement={DEFAULT_TOOLTIP_PLACEMENT}><div style={{ padding: '1rem' }}>\n  <Typography>Content with tooltip.</Typography>\n</div></BBBAccordion>;",
+          "template": [
+            "const WithTooltip = () => <BBBAccordion",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"With Tooltip\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Helpful info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipPlacement",
+              "text": " tooltipPlacement={DEFAULT_TOOLTIP_PLACEMENT}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tooltipLabel",
+                "tooltipPlacement",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<div style={{ padding: '1rem' }}>\n  <Typography>Content with tooltip.</Typography>\n</div>"
+            },
+            "</BBBAccordion>;"
+          ],
+          "description": "Shows the header tooltip enabled via `tooltipLabel` and `tooltipPlacement`."
+        },
+        "bbbaccordion--with-right-aligned-button-header": {
+          "id": "bbbaccordion--with-right-aligned-button-header",
+          "name": "With Right Aligned Button Header",
+          "snippet": "const WithRightAlignedButtonHeader = () => <BBBAccordion title=\"Right-aligned Button Header\" buttonHeader={<MdEdit aria-label=\"Edit\" />} buttonHeaderPosition={BUTTON_HEADER_POSITIONS.RIGHT}><div style={{ padding: '1rem' }}>\n  <Typography>Accordion content goes here.</Typography>\n</div></BBBAccordion>;",
+          "template": [
+            "const WithRightAlignedButtonHeader = () => <BBBAccordion",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Right-aligned Button Header\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonHeader",
+              "text": " buttonHeader={<MdEdit aria-label=\"Edit\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonHeaderPosition",
+              "text": " buttonHeaderPosition={BUTTON_HEADER_POSITIONS.RIGHT}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "buttonHeader",
+                "buttonHeaderPosition",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<div style={{ padding: '1rem' }}>\n  <Typography>Accordion content goes here.</Typography>\n</div>"
+            },
+            "</BBBAccordion>;"
+          ],
+          "description": "Shows `buttonHeaderPosition=\"right\"` pushing the button header to the far edge of the header row."
+        }
+      }
+    }
+  }
+}

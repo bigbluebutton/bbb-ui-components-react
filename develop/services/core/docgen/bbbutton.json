@@ -1,0 +1,1218 @@
+{
+  "components": {
+    "bbbutton": {
+      "id": "bbbutton",
+      "name": "BBButton",
+      "path": "./src/components/Button/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A versatile Button component.\n\nThis component provides a configurable button that can be rendered as a default inline\nbutton, a circular icon button, or a stacked button with an icon and label. It is designed\nto be highly customizable and accessible, integrating with Tippy.js for tooltips.",
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Button/component.tsx",
+        "description": "A versatile Button component.\n\nThis component provides a configurable button that can be rendered as a default inline\nbutton, a circular icon button, or a stacked button with an icon and label. It is designed\nto be highly customizable and accessible, integrating with Tippy.js for tooltips.",
+        "jsDocTags": {},
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "HTML `id` for the root element; auto-generated via `useId` when omitted, and used to derive the label's id and default `data-test` value.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value for the `data-test` attribute, used for test selectors; falls back to an auto-generated id based on `id`/`label` when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label for the button; rendered in layouts that display a label (e.g. `default`, `stacked`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "tooltipLabel": {
+            "name": "tooltipLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown in a tooltip on hover and keyboard focus; when set, a disabled button stays focusable (`aria-disabled`) so the tooltip can be reached.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "tooltipPlacement": {
+            "name": "tooltipPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"top\""
+                }
+              ]
+            },
+            "description": "Placement of the tooltip relative to the button; only used when `tooltipLabel` is set.",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": true,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Click handler for the button's primary action (required); for the `stacked` layout this is distinct from `helperOnClick`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "KeyboardEventHandler<HTMLButtonElement>"
+            },
+            "description": "Keydown handler for the button element, for custom keyboard interactions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "ariaLabelledBy": {
+            "name": "ariaLabelledBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the element that labels the button (`aria-labelledby`); when omitted, falls back to the id of the button's own rendered label element, if any.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "ariaDescribedBy": {
+            "name": "ariaDescribedBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the element that describes the button, wired to `aria-describedby`, when provided.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the button (`aria-label`); falls back to `label` when not provided.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"danger\" | \"default\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Color theme for the button (affects background/border/text depending on `variant`).",
+            "defaultValue": {
+              "value": "COLOR_VALUES[0]"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"tertiary\""
+                }
+              ]
+            },
+            "description": "Visual variant controlling emphasis and background/border styling.",
+            "defaultValue": {
+              "value": "VARIANT_VALUES[0]"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Button size; affects padding and, for the `circle`/`squared` layouts, the overall box size (both render at the same size).",
+            "defaultValue": {
+              "value": "SIZE_VALUES[0]"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\" | \"reset\" | \"submit\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                },
+                {
+                  "value": "\"reset\""
+                },
+                {
+                  "value": "\"submit\""
+                }
+              ]
+            },
+            "description": "Native `type` attribute of the `<button>`; defaults to `'button'` so it never submits an enclosing form unless `'submit'` is passed explicitly.",
+            "defaultValue": {
+              "value": "'button'"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables interaction and applies disabled styling.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the button a toggle: `true` or `false` renders `aria-pressed`, and `true` applies a selected fill, per `color`, that holds through hover and active and fades, rather than turning grey, when `disabled`. Leave it unset for a plain button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Additional content rendered inside the button, after the label (only used in the `default` layout).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "showFeedback": {
+            "name": "showFeedback",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true`, temporarily shows `feedbackContent` in place of the button's own\nlabel/icon for `feedbackDuration` after `onClick` fires.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "feedbackContent": {
+            "name": "feedbackContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content rendered while the click feedback is visible (e.g. a checkmark icon and \"Copied\").",
+            "defaultValue": {
+              "value": "<MdCheckCircle fontSize=\"small\" />"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "feedbackDuration": {
+            "name": "feedbackDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How long, in milliseconds, the click feedback stays visible.",
+            "defaultValue": {
+              "value": "2000"
+            },
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name forwarded to the root element (the `<button>`, or the wrapper `<div>` in the `stacked` layout), so `styled(BBButton)` works. Escape hatch while BBButton is being adopted; prefer native props and open an issue for recurring needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseButtonProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"circle\" | \"default\" | \"squared\" | \"stacked\"",
+              "value": [
+                {
+                  "value": "\"circle\""
+                },
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"squared\""
+                },
+                {
+                  "value": "\"stacked\""
+                }
+              ]
+            },
+            "description": "Layout mode for this variant — always `'default'`, the standard inline label/icon button; also the overall default.",
+            "defaultValue": {
+              "value": "LAYOUT_VALUES[0]"
+            },
+            "parent": {
+              "name": "DefaultLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "iconStart": {
+            "name": "iconStart",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon rendered before the label (left side); effective when a label is present.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DefaultLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon rendered after the label (right side); effective when a label is present.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DefaultLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the button fill the width of its container, keeping its content centered.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DefaultLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "labelOverflow": {
+            "name": "labelOverflow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ellipsis\" | \"nowrap\" | \"wrap\"",
+              "value": [
+                {
+                  "value": "\"ellipsis\""
+                },
+                {
+                  "value": "\"nowrap\""
+                },
+                {
+                  "value": "\"wrap\""
+                }
+              ]
+            },
+            "description": "What happens when the label doesn't fit the button's available width: `nowrap` keeps it on one line, widening the button or overflowing it, `wrap` breaks it onto more lines, `ellipsis` truncates it and shows the full label as a tooltip unless `tooltipLabel` is set.",
+            "defaultValue": {
+              "value": "'nowrap'"
+            },
+            "parent": {
+              "name": "DefaultLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Main icon for the button, shown above the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackedLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "helperIcon": {
+            "name": "helperIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Auxiliary icon for a secondary action, shown next to the main icon; clickable via `helperOnClick`.",
+            "defaultValue": {
+              "value": "MdSettings icon"
+            },
+            "parent": {
+              "name": "StackedLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "hideHelperIcon": {
+            "name": "hideHelperIcon",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the helper icon entirely when true.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StackedLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          },
+          "helperOnClick": {
+            "name": "helperOnClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLDivElement>"
+            },
+            "description": "Click handler for the helper icon, triggering a secondary action separate from `onClick`.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "StackedLayoutProps",
+              "fileName": "src/components/Button/type.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/type.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "HTML `id` for the root element; auto-generated via `useId` when omitted, and used to derive the label's id and default `data-test` value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Value for the `data-test` attribute, used for test selectors; falls back to an auto-generated id based on `id`/`label` when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text label for the button; rendered in layouts that display a label (e.g. `default`, `stacked`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipLabel": {
+          "name": "tooltipLabel",
+          "description": "Text shown in a tooltip on hover and keyboard focus; when set, a disabled button stays focusable (`aria-disabled`) so the tooltip can be reached.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipPlacement": {
+          "name": "tooltipPlacement",
+          "description": "Placement of the tooltip relative to the button; only used when `tooltipLabel` is set.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "left",
+              "right",
+              "top"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"left\" | \"right\" | \"top\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click handler for the button's primary action (required); for the `stacked` layout this is distinct from `helperOnClick`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Keydown handler for the button element, for custom keyboard interactions.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "ariaLabelledBy": {
+          "name": "ariaLabelledBy",
+          "description": "Id of the element that labels the button (`aria-labelledby`); when omitted, falls back to the id of the button's own rendered label element, if any.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "ariaDescribedBy": {
+          "name": "ariaDescribedBy",
+          "description": "Id of the element that describes the button, wired to `aria-describedby`, when provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the button (`aria-label`); falls back to `label` when not provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color theme for the button (affects background/border/text depending on `variant`).",
+          "type": {
+            "required": false,
+            "raw": "\"danger\" | \"default\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "danger",
+              "default",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"danger\" | \"default\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "COLOR_VALUES[0]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual variant controlling emphasis and background/border styling.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "subtle",
+              "tertiary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\""
+            },
+            "defaultValue": {
+              "summary": "VARIANT_VALUES[0]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Button size; affects padding and, for the `circle`/`squared` layouts, the overall box size (both render at the same size).",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "SIZE_VALUES[0]"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Native `type` attribute of the `<button>`; defaults to `'button'` so it never submits an enclosing form unless `'submit'` is passed explicitly.",
+          "type": {
+            "required": false,
+            "raw": "\"button\" | \"reset\" | \"submit\"",
+            "name": "enum",
+            "value": [
+              "button",
+              "reset",
+              "submit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"reset\" | \"submit\""
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables interaction and applies disabled styling.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "pressed": {
+          "name": "pressed",
+          "description": "Makes the button a toggle: `true` or `false` renders `aria-pressed`, and `true` applies a selected fill, per `color`, that holds through hover and active and fades, rather than turning grey, when `disabled`. Leave it unset for a plain button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Additional content rendered inside the button, after the label (only used in the `default` layout).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "showFeedback": {
+          "name": "showFeedback",
+          "description": "When `true`, temporarily shows `feedbackContent` in place of the button's own\nlabel/icon for `feedbackDuration` after `onClick` fires.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "feedbackContent": {
+          "name": "feedbackContent",
+          "description": "Content rendered while the click feedback is visible (e.g. a checkmark icon and \"Copied\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<MdCheckCircle />",
+              "detail": "<MdCheckCircle fontSize=\"small\" />"
+            }
+          }
+        },
+        "feedbackDuration": {
+          "name": "feedbackDuration",
+          "description": "How long, in milliseconds, the click feedback stays visible.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2000"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class name forwarded to the root element (the `<button>`, or the wrapper `<div>` in the `stacked` layout), so `styled(BBButton)` works. Escape hatch while BBButton is being adopted; prefer native props and open an issue for recurring needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout mode for this variant — always `'default'`, the standard inline label/icon button; also the overall default.",
+          "type": {
+            "required": false,
+            "raw": "\"circle\" | \"default\" | \"squared\" | \"stacked\"",
+            "name": "enum",
+            "value": [
+              "circle",
+              "default",
+              "squared",
+              "stacked"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"circle\" | \"default\" | \"squared\" | \"stacked\""
+            },
+            "defaultValue": {
+              "summary": "LAYOUT_VALUES[0]"
+            }
+          }
+        },
+        "iconStart": {
+          "name": "iconStart",
+          "description": "Icon rendered before the label (left side); effective when a label is present.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "Icon rendered after the label (right side); effective when a label is present.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Makes the button fill the width of its container, keeping its content centered.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labelOverflow": {
+          "name": "labelOverflow",
+          "description": "What happens when the label doesn't fit the button's available width: `nowrap` keeps it on one line, widening the button or overflowing it, `wrap` breaks it onto more lines, `ellipsis` truncates it and shows the full label as a tooltip unless `tooltipLabel` is set.",
+          "type": {
+            "required": false,
+            "raw": "\"ellipsis\" | \"nowrap\" | \"wrap\"",
+            "name": "enum",
+            "value": [
+              "ellipsis",
+              "nowrap",
+              "wrap"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ellipsis\" | \"nowrap\" | \"wrap\""
+            },
+            "defaultValue": {
+              "summary": "'nowrap'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Main icon for the button, shown above the label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "helperIcon": {
+          "name": "helperIcon",
+          "description": "Auxiliary icon for a secondary action, shown next to the main icon; clickable via `helperOnClick`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "MdSettings icon"
+            }
+          }
+        },
+        "hideHelperIcon": {
+          "name": "hideHelperIcon",
+          "description": "Hides the helper icon entirely when true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "helperOnClick": {
+          "name": "helperOnClick",
+          "description": "Click handler for the helper icon, triggering a secondary action separate from `onClick`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLDivElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLDivElement>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

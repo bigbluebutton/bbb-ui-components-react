@@ -1,0 +1,526 @@
+{
+  "components": {
+    "bbbsegmentedcontrol": {
+      "id": "bbbsegmentedcontrol",
+      "name": "BBBSegmentedControl",
+      "path": "./src/components/SegmentedControl/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A group of buttons where exactly one option is selected at a time.\n\nEach option is a `BBButton`; the selected one is rendered with `pressed`, so the\ngroup is exposed to assistive technology as a set of toggle buttons. The options\nare laid out by `BBBButtonGroup`.",
+      "reactComponentMeta": {
+        "displayName": "SegmentedControl",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/SegmentedControl/component.tsx",
+        "description": "A group of buttons where exactly one option is selected at a time.\n\nEach option is a `BBButton`; the selected one is rendered with `pressed`, so the\ngroup is exposed to assistive technology as a set of toggle buttons. The options\nare laid out by `BBBButtonGroup`.",
+        "jsDocTags": {},
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SegmentedControlOption<string>[]"
+            },
+            "description": "Options rendered as buttons, in order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Value of the selected option; `null` or a value missing from `options` leaves every option unselected.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the picked option's value; not called when the already selected option is clicked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the group; provide this or `ariaLabelledBy`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "ariaLabelledBy": {
+            "name": "ariaLabelledBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the element that labels the group; provide this or `ariaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "stack": {
+            "name": "stack",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"never\" | \"overflow\" | \"width\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"never\""
+                },
+                {
+                  "value": "\"overflow\""
+                },
+                {
+                  "value": "\"width\""
+                }
+              ]
+            },
+            "description": "When the options leave their single row of equal-width buttons for a stack of full-width ones; see `BBBButtonGroup`'s `stack`.",
+            "defaultValue": {
+              "value": "'never'"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "stackBelow": {
+            "name": "stackBelow",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Group width, as a CSS length, below which `stack=\"width\"` stacks the options.",
+            "defaultValue": {
+              "value": "'20.75rem'"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables every option; the selected one keeps a faded pressed fill, so the current choice stays visible.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the option buttons.",
+            "defaultValue": {
+              "value": "SIZE_VALUES[0]"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"tertiary\""
+                }
+              ]
+            },
+            "description": "Button variant of the unselected options; the selected one shows BBButton's pressed fill.",
+            "defaultValue": {
+              "value": "'secondary'"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "HTML `id` for the group element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value for the group's `data-test` attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name forwarded to the group element, so `styled(BBBSegmentedControl)` works.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "Options rendered as buttons, in order.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SegmentedControlOption<string>[]"
+          },
+          "table": {
+            "type": {
+              "summary": "SegmentedControlOption<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Value of the selected option; `null` or a value missing from `options` leaves every option unselected.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the picked option's value; not called when the already selected option is clicked.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the group; provide this or `ariaLabelledBy`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabelledBy": {
+          "name": "ariaLabelledBy",
+          "description": "Id of the element that labels the group; provide this or `ariaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "stack": {
+          "name": "stack",
+          "description": "When the options leave their single row of equal-width buttons for a stack of full-width ones; see `BBBButtonGroup`'s `stack`.",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"never\" | \"overflow\" | \"width\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "never",
+              "overflow",
+              "width"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"never\" | \"overflow\" | \"width\""
+            },
+            "defaultValue": {
+              "summary": "'never'"
+            }
+          }
+        },
+        "stackBelow": {
+          "name": "stackBelow",
+          "description": "Group width, as a CSS length, below which `stack=\"width\"` stacks the options.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'20.75rem'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables every option; the selected one keeps a faded pressed fill, so the current choice stays visible.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the option buttons.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "SIZE_VALUES[0]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Button variant of the unselected options; the selected one shows BBButton's pressed fill.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "subtle",
+              "tertiary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"subtle\" | \"tertiary\""
+            },
+            "defaultValue": {
+              "summary": "'secondary'"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "HTML `id` for the group element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "Value for the group's `data-test` attribute.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class name forwarded to the group element, so `styled(BBBSegmentedControl)` works.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

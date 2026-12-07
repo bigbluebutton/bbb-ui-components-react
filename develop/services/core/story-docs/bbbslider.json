@@ -1,0 +1,619 @@
+{
+  "components": {
+    "bbbslider": {
+      "id": "bbbslider",
+      "name": "BBBSlider",
+      "path": "./src/components/Slider/component.stories.tsx",
+      "import": "import { BBBSlider } from '@bigbluebutton/bbb-ui-components-react';\nimport { MdBrightnessHigh, MdBrightnessLow } from 'react-icons/md';",
+      "stories": {
+        "bbbslider--default": {
+          "id": "bbbslider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBSlider defaultValue={50} ariaLabel=\"Volume\" />;",
+          "template": [
+            "const Default = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Bare slider with no label, covering the default 0-100 range."
+        },
+        "bbbslider--with-label": {
+          "id": "bbbslider--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => <BBBSlider label=\"Brightness\" helperText=\"Applies to the whole image\" defaultValue={50} />;",
+          "template": [
+            "const WithLabel = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Applies to the whole image\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "defaultValue"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Visible label and helper text; clicking the label focuses the slider."
+        },
+        "bbbslider--disabled": {
+          "id": "bbbslider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBSlider label=\"Brightness\" defaultValue={50} disabled />;",
+          "template": [
+            "const Disabled = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled state, which keeps the label readable but blocks interaction."
+        },
+        "bbbslider--with-icons": {
+          "id": "bbbslider--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => <BBBSlider label=\"Brightness\" iconStart={<MdBrightnessLow />} iconEnd={<MdBrightnessHigh />} valueLabelDisplay=\"off\" min={-100} max={100} defaultValue={0} ariaLabel=\"Camera brightness\" />;",
+          "template": [
+            "const WithIcons = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconStart",
+              "text": " iconStart={<MdBrightnessLow />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconEnd",
+              "text": " iconEnd={<MdBrightnessHigh />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={-100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Camera brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconStart",
+                "iconEnd",
+                "valueLabelDisplay",
+                "min",
+                "max",
+                "defaultValue",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Decorative icons at both ends, the brightness pattern where the number itself is irrelevant."
+        },
+        "bbbslider--with-marks": {
+          "id": "bbbslider--with-marks",
+          "name": "With Marks",
+          "snippet": "const WithMarks = () => <BBBSlider label=\"Webcam grid size\" min={1} max={4} step={1} marks={[\n  { value: 1, label: '1x1' },\n  { value: 2, label: '2x2' },\n  { value: 3, label: '3x3' },\n  { value: 4, label: '4x4' },\n]} defaultValue={2} valueLabelDisplay=\"off\" ariaLabel=\"Webcam grid size\" />;",
+          "template": [
+            "const WithMarks = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Webcam grid size\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": " step={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "marks",
+              "text": " marks={[\n  { value: 1, label: '1x1' },\n  { value: 2, label: '2x2' },\n  { value: 3, label: '3x3' },\n  { value: 4, label: '4x4' },\n]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Webcam grid size\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "step",
+                "marks",
+                "defaultValue",
+                "valueLabelDisplay",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Discrete stages with labelled marks, snapping to each step."
+        },
+        "bbbslider--marks-without-ticks": {
+          "id": "bbbslider--marks-without-ticks",
+          "name": "Marks Without Ticks",
+          "snippet": "const MarksWithoutTicks = () => <BBBSlider label=\"Brightness\" min={-100} max={100} showMarkTicks={false} marks={[\n  { value: -100, label: '-100' },\n  { value: 0, label: '0' },\n  { value: 100, label: '100' },\n]} defaultValue={0} ariaLabel=\"Camera brightness\" />;",
+          "template": [
+            "const MarksWithoutTicks = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={-100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMarkTicks",
+              "text": " showMarkTicks={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "marks",
+              "text": " marks={[\n  { value: -100, label: '-100' },\n  { value: 0, label: '0' },\n  { value: 100, label: '100' },\n]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Camera brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "showMarkTicks",
+                "marks",
+                "defaultValue",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Mark labels without the tick dots, reproducing the camera modal's -100/0/100 scale."
+        },
+        "bbbslider--value-label-always-on": {
+          "id": "bbbslider--value-label-always-on",
+          "name": "Value Label Always On",
+          "snippet": "const ValueLabelAlwaysOn = () => <BBBSlider label=\"Volume\" defaultValue={70} valueLabelDisplay=\"on\" ariaLabel=\"Volume\" />;",
+          "template": [
+            "const ValueLabelAlwaysOn = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={70}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"on\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "valueLabelDisplay",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Tooltip pinned open, for cases where the number must stay visible while adjusting."
+        },
+        "bbbslider--percentage-format": {
+          "id": "bbbslider--percentage-format",
+          "name": "Percentage Format",
+          "snippet": "const PercentageFormat = () => <BBBSlider label=\"Volume\" defaultValue={70} valueLabelDisplay=\"on\" valueLabelFormat={(value: number) => `${value}%`} getAriaValueText={(value: number) => `${value} percent`} ariaLabel=\"Volume\" />;",
+          "template": [
+            "const PercentageFormat = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={70}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"on\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelFormat",
+              "text": " valueLabelFormat={(value: number) => `${value}%`}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "getAriaValueText",
+              "text": " getAriaValueText={(value: number) => `${value} percent`}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "valueLabelDisplay",
+                "valueLabelFormat",
+                "getAriaValueText",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Percentage formatting through valueLabelFormat, the volume pattern where the number matters."
+        },
+        "bbbslider--offset-format": {
+          "id": "bbbslider--offset-format",
+          "name": "Offset Format",
+          "snippet": "const OffsetFormat = () => <BBBSlider label=\"Brightness\" min={0} max={200} defaultValue={100} valueLabelDisplay=\"on\" valueLabelFormat={(value: number) => `${value - 100}`} getAriaValueText={(value: number) => `${value - 100}`} ariaLabel=\"Camera brightness\" />;",
+          "template": [
+            "const OffsetFormat = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"on\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelFormat",
+              "text": " valueLabelFormat={(value: number) => `${value - 100}`}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "getAriaValueText",
+              "text": " getAriaValueText={(value: number) => `${value - 100}`}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Camera brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "defaultValue",
+                "valueLabelDisplay",
+                "valueLabelFormat",
+                "getAriaValueText",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Stored value and displayed value differ: the range is 0-200 but the user sees -100 to 100."
+        },
+        "bbbslider--without-animation": {
+          "id": "bbbslider--without-animation",
+          "name": "Without Animation",
+          "snippet": "const WithoutAnimation = () => <BBBSlider label=\"Volume\" defaultValue={70} valueLabelDisplay=\"on\" animate={false} ariaLabel=\"Volume\" />;",
+          "template": [
+            "const WithoutAnimation = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={70}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"on\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "animate",
+              "text": " animate={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Volume\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "valueLabelDisplay",
+                "animate",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Animation disabled: dragging the thumb and viewing the tooltip show no transitions or hover glow."
+        },
+        "bbbslider--right-to-left": {
+          "id": "bbbslider--right-to-left",
+          "name": "Right To Left",
+          "snippet": "const RightToLeft = () => <BBBSlider label=\"Brightness\" min={-100} max={100} defaultValue={50} valueLabelDisplay=\"on\" ariaLabel=\"Camera brightness\" />;",
+          "template": [
+            "const RightToLeft = () => <BBBSlider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={-100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabelDisplay",
+              "text": " valueLabelDisplay=\"on\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Camera brightness\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "defaultValue",
+                "valueLabelDisplay",
+                "ariaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Same slider under a right-to-left ancestor: the track fills from the right."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "components": {
+    "bbbtoggle": {
+      "id": "bbbtoggle",
+      "name": "BBBToggle",
+      "path": "./src/components/Toggle/component.stories.tsx",
+      "import": "import { BBBToggle } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbtoggle--default": {
+          "id": "bbbtoggle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBToggle label=\"Enable feature\" />;",
+          "template": [
+            "const Default = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable feature\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic toggle with only a main label."
+        },
+        "bbbtoggle--with-helper": {
+          "id": "bbbtoggle--with-helper",
+          "name": "With Helper",
+          "snippet": "const WithHelper = () => <BBBToggle label=\"Enable\" helperText=\"Recommended\" textPosition=\"right\" />;",
+          "template": [
+            "const WithHelper = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Recommended\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "textPosition",
+              "text": " textPosition=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "textPosition"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Adds helper text below the label, with the label/helper positioned to the right of the toggle."
+        },
+        "bbbtoggle--full-width": {
+          "id": "bbbtoggle--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => <div style={{ width: '24rem' }}>\n  <BBBToggle label=\"Join muted\" helperText=\"Joining users are muted by default\" textPosition=\"left\" fullWidth />\n</div>;",
+          "template": [
+            "const FullWidth = () => <div style={{ width: '24rem' }}>\n  <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Join muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Joining users are muted by default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "textPosition",
+              "text": " textPosition=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "textPosition",
+                "fullWidth"
+              ],
+              "text": ""
+            },
+            " />\n</div>;"
+          ],
+          "description": "Shows a `fullWidth` toggle in a settings row: label and helper text at the start, switch at the end."
+        },
+        "bbbtoggle--full-width-text-right": {
+          "id": "bbbtoggle--full-width-text-right",
+          "name": "Full Width Text Right",
+          "snippet": "const FullWidthTextRight = () => <div style={{ width: '24rem' }}>\n  <BBBToggle label=\"Join muted\" helperText=\"Joining users are muted by default\" textPosition=\"right\" fullWidth />\n</div>;",
+          "template": [
+            "const FullWidthTextRight = () => <div style={{ width: '24rem' }}>\n  <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Join muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Joining users are muted by default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "textPosition",
+              "text": " textPosition=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "textPosition",
+                "fullWidth"
+              ],
+              "text": ""
+            },
+            " />\n</div>;"
+          ],
+          "description": "Shows a `fullWidth` toggle with the text on the right: switch at the start, label and helper text at the end."
+        },
+        "bbbtoggle--disabled": {
+          "id": "bbbtoggle--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBToggle label=\"Enable\" helperText=\"Recommended\" disabled />;",
+          "template": [
+            "const Disabled = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Recommended\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled toggle: the switch, label and helper text are dimmed and the text shows a not-allowed cursor."
+        },
+        "bbbtoggle--disabled-checked": {
+          "id": "bbbtoggle--disabled-checked",
+          "name": "Disabled Checked",
+          "snippet": "const DisabledChecked = () => <BBBToggle label=\"Enable\" helperText=\"Recommended\" disabled defaultChecked />;",
+          "template": [
+            "const DisabledChecked = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Recommended\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "disabled",
+                "defaultChecked"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled toggle in the on state: the checked track is dimmed like the unchecked one."
+        },
+        "bbbtoggle--with-tooltip": {
+          "id": "bbbtoggle--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => <BBBToggle label=\"Enable\" tooltipLabel=\"Extra information about this option\" />;",
+          "template": [
+            "const WithTooltip = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Extra information about this option\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "tooltipLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows a tooltip on hover and keyboard focus via `tooltipLabel`."
+        },
+        "bbbtoggle--disabled-with-tooltip": {
+          "id": "bbbtoggle--disabled-with-tooltip",
+          "name": "Disabled With Tooltip",
+          "snippet": "const DisabledWithTooltip = () => <BBBToggle label=\"Enable\" helperText=\"Recommended\" disabled tooltipLabel=\"Only moderators can change this option\" />;",
+          "template": [
+            "const DisabledWithTooltip = () => <BBBToggle",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Recommended\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Only moderators can change this option\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "disabled",
+                "tooltipLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled toggle that stays keyboard-focusable so its tooltip can explain why the option is unavailable."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "components": {
+    "bbbsegmentedcontrol": {
+      "id": "bbbsegmentedcontrol",
+      "name": "BBBSegmentedControl",
+      "path": "./src/components/SegmentedControl/component.stories.tsx",
+      "import": "import { BBBSegmentedControl } from '@bigbluebutton/bbb-ui-components-react';\nimport { MdAvTimer, MdTimer } from 'react-icons/md';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "bbbsegmentedcontrol--default": {
+          "id": "bbbsegmentedcontrol--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ControlledSegmentedControl onChange={fn()} ariaLabel=\"Timer mode\" options={[\n  { value: 'timer', label: 'Timer', iconStart: <MdAvTimer size=\"1.25rem\" /> },\n  { value: 'stopwatch', label: 'Stopwatch', iconStart: <MdTimer size=\"1.25rem\" /> },\n]} value=\"timer\" />;",
+          "template": [
+            "const Default = () => <ControlledSegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Timer mode\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[\n  { value: 'timer', label: 'Timer', iconStart: <MdAvTimer size=\"1.25rem\" /> },\n  { value: 'stopwatch', label: 'Stopwatch', iconStart: <MdTimer size=\"1.25rem\" /> },\n]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"timer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "ariaLabel",
+                "options",
+                "value"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Two options side by side, like the timer panel's Timer/Stopwatch switch; clicking an option selects it."
+        },
+        "bbbsegmentedcontrol--stacked": {
+          "id": "bbbsegmentedcontrol--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => <ControlledSegmentedControl onChange={fn()} ariaLabel=\"Response type\" stack=\"always\" options={[\n  { value: 'tf', label: 'True / False' },\n  { value: 'a4', label: 'A / B / C / D' },\n  { value: 'yna', label: 'Yes / No / Abstention' },\n  { value: 'response', label: 'User response' },\n]} value={null} />;",
+          "template": [
+            "const Stacked = () => <ControlledSegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Response type\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stack",
+              "text": " stack=\"always\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[\n  { value: 'tf', label: 'True / False' },\n  { value: 'a4', label: 'A / B / C / D' },\n  { value: 'yna', label: 'Yes / No / Abstention' },\n  { value: 'response', label: 'User response' },\n]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "ariaLabel",
+                "stack",
+                "options",
+                "value"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Options always stacked at full width with nothing selected yet, like the poll panel's response types."
+        },
+        "bbbsegmentedcontrol--disabled": {
+          "id": "bbbsegmentedcontrol--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ControlledSegmentedControl onChange={fn()} ariaLabel=\"Timer mode\" options={[\n  { value: 'timer', label: 'Timer', iconStart: <MdAvTimer size=\"1.25rem\" /> },\n  { value: 'stopwatch', label: 'Stopwatch', iconStart: <MdTimer size=\"1.25rem\" /> },\n]} value=\"timer\" disabled />;",
+          "template": [
+            "const Disabled = () => <ControlledSegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Timer mode\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[\n  { value: 'timer', label: 'Timer', iconStart: <MdAvTimer size=\"1.25rem\" /> },\n  { value: 'stopwatch', label: 'Stopwatch', iconStart: <MdTimer size=\"1.25rem\" /> },\n]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"timer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "ariaLabel",
+                "options",
+                "value",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "The whole group disabled, as when the timer is running; the selected option stays visible."
+        },
+        "bbbsegmentedcontrol--disabled-option": {
+          "id": "bbbsegmentedcontrol--disabled-option",
+          "name": "Disabled Option",
+          "snippet": "const DisabledOption = () => <ControlledSegmentedControl onChange={fn()} ariaLabel=\"Response type\" stack=\"always\" options={RESPONSE_TYPE_OPTIONS.map((option) => (\n  option.value === 'response' ? { ...option, disabled: true } : option\n))} value=\"tf\" />;",
+          "template": [
+            "const DisabledOption = () => <ControlledSegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ariaLabel",
+              "text": " ariaLabel=\"Response type\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stack",
+              "text": " stack=\"always\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={RESPONSE_TYPE_OPTIONS.map((option) => (\n  option.value === 'response' ? { ...option, disabled: true } : option\n))}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"tf\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "ariaLabel",
+                "stack",
+                "options",
+                "value"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "A single option disabled while the others stay selectable.",
+          "warning": "Incomplete snippet: `RESPONSE_TYPE_OPTIONS` could not be resolved statically."
+        }
+      }
+    }
+  }
+}

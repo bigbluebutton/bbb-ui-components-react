@@ -1,0 +1,1115 @@
+{
+  "components": {
+    "bbbselect": {
+      "id": "bbbselect",
+      "name": "BBBSelect",
+      "path": "./src/components/Select/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable Select component.\n\nThis component provides a styled wrapper around the Material-UI Select and additional styling,\nsuch as a title and an optional icon.",
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Select/component.tsx",
+        "description": "A customizable Select component.\n\nThis component provides a styled wrapper around the Material-UI Select and additional styling,\nsuch as a title and an optional icon.",
+        "jsDocTags": {},
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"filled\" | \"outlined\" | \"standard\"",
+              "value": [
+                {
+                  "value": "\"filled\""
+                },
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"standard\""
+                }
+              ]
+            },
+            "description": "The variant to use.",
+            "defaultValue": {
+              "value": "'outlined'"
+            },
+            "parent": {
+              "name": "FilledSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FilledSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              },
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label text displayed above the select input.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Select/types.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: unknown) => void | (() => VoidOrUndefinedOnly)) | RefObject<unknown> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InternalStandardProps",
+              "fileName": "node_modules/@mui/material/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "hiddenLabel": {
+            "name": "hiddenLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the label is hidden.\nThis is used to increase density for a `FilledInput`.\nBe sure to add `aria-label` to the `input` element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FilledInputProps",
+              "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FilledInputProps",
+                "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+              }
+            ]
+          },
+          "disableUnderline": {
+            "name": "disableUnderline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the input will not have an underline.\nIf `true`, the `input` will not have an underline.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FilledInputProps",
+              "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FilledInputProps",
+                "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+              },
+              {
+                "name": "InputProps",
+                "fileName": "node_modules/@mui/material/Input/Input.d.ts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilledInputProps",
+              "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FilledInputProps",
+                "fileName": "node_modules/@mui/material/FilledInput/FilledInput.d.ts"
+              },
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "autoWidth": {
+            "name": "autoWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the width of the popover will automatically be set according to the items inside the\nmenu, otherwise it will be at least the width of the select input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The option elements to populate the select with.\nCan be some `MenuItem` when `native` is false and `option` when `native` is true.\n\n⚠️The `MenuItem` elements **must** be direct descendants when `native` is false.\nOption elements rendered inside the select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Select/types.ts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<SelectClasses>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is initially open. Use when the component open state is not controlled (i.e. the `open` prop is not defined).\nYou can only use it when the `native` prop is `false` (default).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "displayEmpty": {
+            "name": "displayEmpty",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, a value is displayed even if no items are selected.\n\nIn order to display a meaningful value, a function can be passed to the `renderValue` prop which\nreturns the value to be displayed when no items are selected.\n\n⚠️ When using this prop, make sure the label doesn't overlap with the empty displayed value.\nThe label should either be hidden or forced to a shrunk state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "IconComponent": {
+            "name": "IconComponent",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The icon that displays the arrow.",
+            "defaultValue": {
+              "value": "ArrowDropDownIcon"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The `id` of the wrapper element or the `select` element when `native`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "input": {
+            "name": "input",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, any>"
+            },
+            "description": "An `Input` element; does not have to be a material-ui specific `Input`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "inputProps": {
+            "name": "inputProps",
+            "required": false,
+            "type": {
+              "name": "InputBaseComponentProps"
+            },
+            "description": "[Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#Attributes) applied to the `input` element.\nWhen `native` is `true`, the attributes are applied on the `select` element.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "See [OutlinedInput#label](https://mui.com/material-ui/api/outlined-input/#props)",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "labelId": {
+            "name": "labelId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The ID of an element that acts as an additional label. The Select will\nbe labelled by the additional label and the selected value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "MenuProps": {
+            "name": "MenuProps",
+            "required": false,
+            "type": {
+              "name": "Partial<MenuProps>"
+            },
+            "description": "Props applied to the [`Menu`](https://mui.com/material-ui/api/menu/) element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, `value` must be an array and the menu will support multiple selections.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "native": {
+            "name": "native",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component uses a native `select` element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(event: SelectChangeEvent<unknown>, child: ReactNode) => void"
+            },
+            "description": "Callback fired when a menu item is selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(event: SyntheticEvent<Element, Event>) => void"
+            },
+            "description": "Callback fired when the component requests to be closed.\nUse it in either controlled (see the `open` prop), or uncontrolled mode (to detect when the Select collapses).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "(event: SyntheticEvent<Element, Event>) => void"
+            },
+            "description": "Callback fired when the component requests to be opened.\nUse it in either controlled (see the `open` prop), or uncontrolled mode (to detect when the Select expands).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is shown.\nYou can only use it when the `native` prop is `false` (default).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "renderValue": {
+            "name": "renderValue",
+            "required": false,
+            "type": {
+              "name": "(value: unknown) => ReactNode"
+            },
+            "description": "Render the selected value.\nYou can only use it when the `native` prop is `false` (default).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "SelectDisplayProps": {
+            "name": "SelectDisplayProps",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributes<HTMLDivElement>"
+            },
+            "description": "Props applied to the clickable div element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The `input` value. Providing an empty string will select no options.\nSet to an empty string `''` if you don't want any of the available options to be selected.\n\nIf the value is an object it must have reference equality with the option in order to be selected.\nIf the value is not an object, the string representation must match with the string representation of the option in order to be selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseSelectProps",
+              "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseSelectProps",
+                "fileName": "node_modules/@mui/material/Select/Select.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional icon rendered inside the select wrapper.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Select/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the select when a visible title is not present.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Select/types.ts"
+              }
+            ]
+          },
+          "notched": {
+            "name": "notched",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the outline is notched to accommodate the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OutlinedInputProps",
+              "fileName": "node_modules/@mui/material/OutlinedInput/OutlinedInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OutlinedInputProps",
+                "fileName": "node_modules/@mui/material/OutlinedInput/OutlinedInput.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The variant to use.",
+          "type": {
+            "required": false,
+            "raw": "\"filled\" | \"outlined\" | \"standard\"",
+            "name": "enum",
+            "value": [
+              "filled",
+              "outlined",
+              "standard"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"filled\" | \"outlined\" | \"standard\""
+            },
+            "defaultValue": {
+              "summary": "'outlined'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Label text displayed above the select input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((instance: unknown) => void | (() => VoidOrUndefinedOnly)) | RefObject<unknown> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((instance: unknown) => void | (() => VoidOrUndefinedOnly)) | RefObject<unknown> | null | undefined"
+            }
+          }
+        },
+        "hiddenLabel": {
+          "name": "hiddenLabel",
+          "description": "If `true`, the label is hidden.\nThis is used to increase density for a `FilledInput`.\nBe sure to add `aria-label` to the `input` element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableUnderline": {
+          "name": "disableUnderline",
+          "description": "If `true`, the input will not have an underline.\nIf `true`, the `input` will not have an underline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "autoWidth": {
+          "name": "autoWidth",
+          "description": "If `true`, the width of the popover will automatically be set according to the items inside the\nmenu, otherwise it will be at least the width of the select input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The option elements to populate the select with.\nCan be some `MenuItem` when `native` is false and `option` when `native` is true.\n\n⚠️The `MenuItem` elements **must** be direct descendants when `native` is false.\nOption elements rendered inside the select.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<SelectClasses>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<SelectClasses>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "If `true`, the component is initially open. Use when the component open state is not controlled (i.e. the `open` prop is not defined).\nYou can only use it when the `native` prop is `false` (default).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "displayEmpty": {
+          "name": "displayEmpty",
+          "description": "If `true`, a value is displayed even if no items are selected.\n\nIn order to display a meaningful value, a function can be passed to the `renderValue` prop which\nreturns the value to be displayed when no items are selected.\n\n⚠️ When using this prop, make sure the label doesn't overlap with the empty displayed value.\nThe label should either be hidden or forced to a shrunk state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "IconComponent": {
+          "name": "IconComponent",
+          "description": "The icon that displays the arrow.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "ArrowDropDownIcon"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The `id` of the wrapper element or the `select` element when `native`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "input": {
+          "name": "input",
+          "description": "An `Input` element; does not have to be a material-ui specific `Input`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, any>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, any>"
+            }
+          }
+        },
+        "inputProps": {
+          "name": "inputProps",
+          "description": "[Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#Attributes) applied to the `input` element.\nWhen `native` is `true`, the attributes are applied on the `select` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "InputBaseComponentProps"
+          },
+          "table": {
+            "type": {
+              "summary": "InputBaseComponentProps"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "See [OutlinedInput#label](https://mui.com/material-ui/api/outlined-input/#props)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "labelId": {
+          "name": "labelId",
+          "description": "The ID of an element that acts as an additional label. The Select will\nbe labelled by the additional label and the selected value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "MenuProps": {
+          "name": "MenuProps",
+          "description": "Props applied to the [`Menu`](https://mui.com/material-ui/api/menu/) element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<MenuProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<MenuProps>"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "If `true`, `value` must be an array and the menu will support multiple selections.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "native": {
+          "name": "native",
+          "description": "If `true`, the component uses a native `select` element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when a menu item is selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: SelectChangeEvent<unknown>, child: ReactNode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: SelectChangeEvent<unknown>, child: ReactNode) => void"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Callback fired when the component requests to be closed.\nUse it in either controlled (see the `open` prop), or uncontrolled mode (to detect when the Select collapses).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: SyntheticEvent<Element, Event>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: SyntheticEvent<Element, Event>) => void"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Callback fired when the component requests to be opened.\nUse it in either controlled (see the `open` prop), or uncontrolled mode (to detect when the Select expands).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: SyntheticEvent<Element, Event>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: SyntheticEvent<Element, Event>) => void"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "If `true`, the component is shown.\nYou can only use it when the `native` prop is `false` (default).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "renderValue": {
+          "name": "renderValue",
+          "description": "Render the selected value.\nYou can only use it when the `native` prop is `false` (default).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: unknown) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: unknown) => ReactNode"
+            }
+          }
+        },
+        "SelectDisplayProps": {
+          "name": "SelectDisplayProps",
+          "description": "Props applied to the clickable div element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributes<HTMLDivElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributes<HTMLDivElement>"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The `input` value. Providing an empty string will select no options.\nSet to an empty string `''` if you don't want any of the available options to be selected.\n\nIf the value is an object it must have reference equality with the option in order to be selected.\nIf the value is not an object, the string representation must match with the string representation of the option in order to be selected.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional icon rendered inside the select wrapper.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the select when a visible title is not present.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "notched": {
+          "name": "notched",
+          "description": "If `true`, the outline is notched to accommodate the label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

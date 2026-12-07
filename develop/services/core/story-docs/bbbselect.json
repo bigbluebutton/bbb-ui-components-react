@@ -1,0 +1,43 @@
+{
+  "components": {
+    "bbbselect": {
+      "id": "bbbselect",
+      "name": "BBBSelect",
+      "path": "./src/components/Select/component.stories.tsx",
+      "import": "import { BBBSelect } from '@bigbluebutton/bbb-ui-components-react';\nimport MenuItem from '@mui/material/MenuItem';",
+      "stories": {
+        "bbbselect--default": {
+          "id": "bbbselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBSelect title=\"Choose an option\"><>\n  <MenuItem value=\"1\">Option 1</MenuItem>\n  <MenuItem value=\"2\">Option 2</MenuItem>\n</></BBBSelect>;",
+          "template": [
+            "const Default = () => <BBBSelect",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Choose an option\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<>\n  <MenuItem value=\"1\">Option 1</MenuItem>\n  <MenuItem value=\"2\">Option 2</MenuItem>\n</>"
+            },
+            "</BBBSelect>;"
+          ],
+          "description": "Renders a titled select populated with two selectable options."
+        }
+      }
+    }
+  }
+}

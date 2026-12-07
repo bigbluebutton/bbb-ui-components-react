@@ -1,0 +1,965 @@
+{
+  "components": {
+    "bbbutton": {
+      "id": "bbbutton",
+      "name": "BBButton",
+      "path": "./src/components/Button/component.stories.tsx",
+      "import": "import { BBButton } from '@bigbluebutton/bbb-ui-components-react';\nimport {\n  MdCheckCircle,\n  MdContentCopy,\n  MdFavorite,\n  MdMic,\n  MdMicOff,\n  MdMoreVert,\n  MdSettings,\n} from 'react-icons/md';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "bbbutton--default": {
+          "id": "bbbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Button\" />;",
+          "template": [
+            "const Default = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Button\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders a single button driven entirely by the controls."
+        },
+        "bbbutton--primary": {
+          "id": "bbbutton--primary",
+          "name": "Primary",
+          "snippet": "const Primary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Primary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Primary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Primary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the `primary` variant across all available colors."
+        },
+        "bbbutton--secondary": {
+          "id": "bbbutton--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Secondary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Secondary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Secondary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the `secondary` variant across all available colors."
+        },
+        "bbbutton--tertiary": {
+          "id": "bbbutton--tertiary",
+          "name": "Tertiary",
+          "snippet": "const Tertiary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Tertiary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Tertiary = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Tertiary ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the `tertiary` variant across all available colors."
+        },
+        "bbbutton--subtle": {
+          "id": "bbbutton--subtle",
+          "name": "Subtle",
+          "snippet": "const Subtle = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Subtle ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Subtle = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Subtle ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the `subtle` variant across all available colors."
+        },
+        "bbbutton--stacked": {
+          "id": "bbbutton--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Stacked ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Stacked = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        label={`Stacked ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the `stacked` layout with an icon and label across all available colors."
+        },
+        "bbbutton--stacked-with-helper-click": {
+          "id": "bbbutton--stacked-with-helper-click",
+          "name": "Stacked with Helper Click",
+          "snippet": "const StackedWithHelperClick = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdMoreVert fontSize=\"small\" />} layout=\"stacked\" variant=\"primary\" label=\"Main Action\" icon={<MdFavorite size=\"1.5rem\" />} />;",
+          "template": [
+            "const StackedWithHelperClick = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdMoreVert fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"stacked\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Main Action\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<MdFavorite size=\"1.5rem\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "layout",
+                "variant",
+                "label",
+                "icon"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Demonstrates the `stacked` layout with a clickable helper icon separate from the main action."
+        },
+        "bbbutton--circle": {
+          "id": "bbbutton--circle",
+          "name": "Circle",
+          "snippet": "const Circle = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        tooltipLabel={`Circle ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Circle = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        tooltipLabel={`Circle ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the icon-only `circle` layout across all available colors, each with a tooltip."
+        },
+        "bbbutton--squared": {
+          "id": "bbbutton--squared",
+          "name": "Squared",
+          "snippet": "const Squared = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        tooltipLabel={`Squared ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Squared = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {COLOR_VALUES.map((color) => (\n      <BBButton\n        {...args}\n        key={color}\n        color={color}\n        tooltipLabel={`Squared ${color.charAt(0).toUpperCase() + color.slice(1)}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the icon-only `squared` layout across all available colors, each with a tooltip."
+        },
+        "bbbutton--with-icon": {
+          "id": "bbbutton--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Like\" variant=\"primary\" iconStart={<MdFavorite size=\"1.5rem\" />} />;",
+          "template": [
+            "const WithIcon = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Like\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconStart",
+              "text": " iconStart={<MdFavorite size=\"1.5rem\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label",
+                "variant",
+                "iconStart"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows a labeled button with a leading icon via `iconStart`."
+        },
+        "bbbutton--all-sizes": {
+          "id": "bbbutton--all-sizes",
+          "name": "All Sizes",
+          "snippet": "const AllSizes = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {SIZE_VALUES.map((size) => (\n      <BBButton\n        {...args}\n        key={size}\n        size={size}\n        label={`Size ${size.toUpperCase()}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const AllSizes = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    {SIZE_VALUES.map((size) => (\n      <BBButton\n        {...args}\n        key={size}\n        size={size}\n        label={`Size ${size.toUpperCase()}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders every available `size` value side by side."
+        },
+        "bbbutton--icon-only-sizes": {
+          "id": "bbbutton--icon-only-sizes",
+          "name": "Icon-Only Layout Sizes",
+          "snippet": "const IconOnlySizes = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>\n    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      {SIZE_VALUES.map((size) => (\n        <BBButton\n          {...args}\n          key={`circle-${size}`}\n          layout=\"circle\"\n          size={size}\n          icon={<MdFavorite size=\"1.25rem\" />}\n          ariaLabel={`Circle ${size}`}\n          tooltipLabel={`Circle ${size}`}\n        />\n      ))}\n    </div>\n    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      {SIZE_VALUES.map((size) => (\n        <BBButton\n          {...args}\n          key={`squared-${size}`}\n          layout=\"squared\"\n          size={size}\n          icon={<MdFavorite size=\"1.25rem\" />}\n          ariaLabel={`Squared ${size}`}\n          tooltipLabel={`Squared ${size}`}\n        />\n      ))}\n    </div>\n  </div>\n);",
+          "template": [
+            "const IconOnlySizes = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>\n    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      {SIZE_VALUES.map((size) => (\n        <BBButton\n          {...args}\n          key={`circle-${size}`}\n          layout=\"circle\"\n          size={size}\n          icon={<MdFavorite size=\"1.25rem\" />}\n          ariaLabel={`Circle ${size}`}\n          tooltipLabel={`Circle ${size}`}\n        />\n      ))}\n    </div>\n    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      {SIZE_VALUES.map((size) => (\n        <BBButton\n          {...args}\n          key={`squared-${size}`}\n          layout=\"squared\"\n          size={size}\n          icon={<MdFavorite size=\"1.25rem\" />}\n          ariaLabel={`Squared ${size}`}\n          tooltipLabel={`Squared ${size}`}\n        />\n      ))}\n    </div>\n  </div>\n);"
+          ],
+          "description": "Renders the icon-only `circle` and `squared` layouts across every available `size`, showing that both render at the same box size for a given `size`."
+        },
+        "bbbutton--disabled": {
+          "id": "bbbutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Disabled Button\" variant=\"primary\" disabled />;",
+          "template": [
+            "const Disabled = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disabled Button\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label",
+                "variant",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows the button in its disabled state."
+        },
+        "bbbutton--disabled-with-tooltip": {
+          "id": "bbbutton--disabled-with-tooltip",
+          "name": "Disabled With Tooltip",
+          "snippet": "const DisabledWithTooltip = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Start\" variant=\"primary\" disabled tooltipLabel=\"Pick a response type first\" />;",
+          "template": [
+            "const DisabledWithTooltip = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Start\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Pick a response type first\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label",
+                "variant",
+                "disabled",
+                "tooltipLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled button that stays keyboard-focusable so its tooltip can explain why it is unavailable."
+        },
+        "bbbutton--pressed": {
+          "id": "bbbutton--pressed",
+          "name": "Pressed",
+          "snippet": "const Pressed = (args) => <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>\n  {COLOR_VALUES.map((color) => (\n    <div key={color} style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      <BBButton {...args} color={color} pressed={false} label={`${color} unpressed`} />\n      <BBButton {...args} color={color} pressed label={`${color} pressed`} />\n    </div>\n  ))}\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"secondary\" pressed={false} disabled label=\"disabled unpressed\" />\n    <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"secondary\" pressed disabled label=\"disabled pressed\" />\n  </div>\n</div>;",
+          "template": [
+            "const Pressed = (args) => <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>\n  {COLOR_VALUES.map((color) => (\n    <div key={color} style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n      <BBButton {...args} color={color} pressed={false} label={`${color} unpressed`} />\n      <BBButton {...args} color={color} pressed label={`${color} pressed`} />\n    </div>\n  ))}\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n    <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "disabled",
+                "label",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            " pressed={false} disabled label=\"disabled unpressed\" />\n    <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "disabled",
+                "label",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            " pressed disabled label=\"disabled pressed\" />\n  </div>\n</div>;"
+          ],
+          "description": "Compares each `color` unpressed and pressed, showing that the pressed fill holds on hover, plus a disabled pair where the pressed fill fades instead of turning grey."
+        },
+        "bbbutton--pressed-toggle": {
+          "id": "bbbutton--pressed-toggle",
+          "name": "Pressed Toggle",
+          "snippet": "const PressedToggle = () => <MuteToggle onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"secondary\" />;",
+          "template": [
+            "const PressedToggle = () => <MuteToggle",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "A standalone toggle: clicking flips `pressed`, and screen readers announce the button as pressed or not pressed."
+        },
+        "bbbutton--full-width": {
+          "id": "bbbutton--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => <div style={{ width: '20rem' }}>\n  <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Share\" fullWidth />\n</div>;",
+          "template": [
+            "const FullWidth = () => <div style={{ width: '20rem' }}>\n  <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Share\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label",
+                "fullWidth"
+              ],
+              "text": ""
+            },
+            " />\n</div>;"
+          ],
+          "description": "Shows a `fullWidth` button filling its container, with the label centered."
+        },
+        "bbbutton--label-overflow": {
+          "id": "bbbutton--label-overflow",
+          "name": "Label Overflow",
+          "snippet": "const LabelOverflow = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>\n    {LABEL_OVERFLOW_VALUES.map((labelOverflow) => (\n      <div key={labelOverflow}>\n        <code>{`labelOverflow=\"${labelOverflow}\"`}</code>\n        <div style={{ display: 'flex', gap: '0.5rem', width: '20rem', marginTop: '0.5rem' }}>\n          <RowActionButton {...args} labelOverflow={labelOverflow} label=\"Join room\" />\n          <RowActionButton {...args} labelOverflow={labelOverflow} />\n          <RowActionButton {...args} labelOverflow={labelOverflow} label=\"Finish all breakout rooms\" color=\"danger\" />\n        </div>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const LabelOverflow = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>\n    {LABEL_OVERFLOW_VALUES.map((labelOverflow) => (\n      <div key={labelOverflow}>\n        <code>{`labelOverflow=\"${labelOverflow}\"`}</code>\n        <div style={{ display: 'flex', gap: '0.5rem', width: '20rem', marginTop: '0.5rem' }}>\n          <RowActionButton {...args} labelOverflow={labelOverflow} label=\"Join room\" />\n          <RowActionButton {...args} labelOverflow={labelOverflow} />\n          <RowActionButton {...args} labelOverflow={labelOverflow} label=\"Finish all breakout rooms\" color=\"danger\" />\n        </div>\n      </div>\n    ))}\n  </div>\n);"
+          ],
+          "description": "Compares every `labelOverflow` value in the same row of equal-width buttons, where the longer labels don't fit; with `ellipsis`, hovering or focusing a truncated button shows its full label."
+        },
+        "bbbutton--styled-extension": {
+          "id": "bbbutton--styled-extension",
+          "name": "Extended with styled()",
+          "snippet": "const StyledExtension = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <StyledFooterButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Yes\" />\n  <StyledFixedWidthButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"A long translated label that wraps\" labelOverflow=\"wrap\" />\n</div>;",
+          "template": [
+            "const StyledExtension = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <StyledFooterButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon"
+              ],
+              "text": ""
+            },
+            " label=\"Yes\" />\n  <StyledFixedWidthButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "labelOverflow",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon"
+              ],
+              "text": ""
+            },
+            " label=\"A long translated label that wraps\" labelOverflow=\"wrap\" />\n</div>;"
+          ],
+          "description": "Customizes the button through `styled(BBButton)`: a minimum width for a short label, and a fixed width for a long label that wraps through `labelOverflow`."
+        },
+        "bbbutton--with-tooltip": {
+          "id": "bbbutton--with-tooltip",
+          "name": "With Tooltip (All Placements)",
+          "snippet": "const WithTooltip = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '4rem' }}>\n    {TOOLTIP_PLACEMENT_VALUES.map((placement) => (\n      <BBButton\n        {...args}\n        key={placement}\n        tooltipPlacement={placement}\n        tooltipLabel={`Tooltip on the ${placement}`}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const WithTooltip = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '4rem' }}>\n    {TOOLTIP_PLACEMENT_VALUES.map((placement) => (\n      <BBButton\n        {...args}\n        key={placement}\n        tooltipPlacement={placement}\n        tooltipLabel={`Tooltip on the ${placement}`}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Renders the same button with a tooltip in each of the available `tooltipPlacement` positions."
+        },
+        "bbbutton--with-start-and-end-icons": {
+          "id": "bbbutton--with-start-and-end-icons",
+          "name": "With Start and End Icons",
+          "snippet": "const WithStartAndEndIcons = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBButton\n    onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"primary\"\n    label=\"Icon Start\"\n    layout=\"default\"\n    iconStart={<MdFavorite size=\"1.5rem\" />}\n  />\n  <BBButton\n    onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"primary\"\n    label=\"Icon End\"\n    layout=\"default\"\n    iconEnd={<MdFavorite size=\"1.5rem\" />}\n  />\n  <BBButton\n    onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} variant=\"primary\"\n    label=\"Both Icons\"\n    layout=\"default\"\n    iconStart={<MdFavorite size=\"1.5rem\" />}\n    iconEnd={<MdFavorite size=\"1.5rem\" />}\n  />\n</div>;",
+          "template": [
+            "const WithStartAndEndIcons = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "layout",
+                "iconStart",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            "\n    label=\"Icon Start\"\n    layout=\"default\"\n    iconStart={<MdFavorite size=\"1.5rem\" />}\n  />\n  <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "layout",
+                "iconEnd",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            "\n    label=\"Icon End\"\n    layout=\"default\"\n    iconEnd={<MdFavorite size=\"1.5rem\" />}\n  />\n  <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "layout",
+                "iconStart",
+                "iconEnd",
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "variant"
+              ],
+              "text": ""
+            },
+            "\n    label=\"Both Icons\"\n    layout=\"default\"\n    iconStart={<MdFavorite size=\"1.5rem\" />}\n    iconEnd={<MdFavorite size=\"1.5rem\" />}\n  />\n</div>;"
+          ],
+          "description": "Compares buttons using `iconStart`, `iconEnd`, and both together."
+        },
+        "bbbutton--with-feedback": {
+          "id": "bbbutton--with-feedback",
+          "name": "With Click Feedback",
+          "snippet": "const WithFeedback = () => <BBButton onClick={fn()} onKeyDown={fn()} helperOnClick={fn()} helperIcon={<MdSettings fontSize=\"small\" />} label=\"Copy Link\" variant=\"primary\" iconStart={<MdContentCopy size=\"1.25rem\" />} showFeedback feedbackContent={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>\n  <MdCheckCircle /> Copied\n</span>} />;",
+          "template": [
+            "const WithFeedback = () => <BBButton",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onKeyDown",
+              "text": " onKeyDown={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperOnClick",
+              "text": " helperOnClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperIcon",
+              "text": " helperIcon={<MdSettings fontSize=\"small\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Copy Link\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconStart",
+              "text": " iconStart={<MdContentCopy size=\"1.25rem\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showFeedback",
+              "text": " showFeedback",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "feedbackContent",
+              "text": " feedbackContent={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>\n  <MdCheckCircle /> Copied\n</span>}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "onKeyDown",
+                "helperOnClick",
+                "helperIcon",
+                "label",
+                "variant",
+                "iconStart",
+                "showFeedback",
+                "feedbackContent"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows a transient \"Copied\" feedback in place of the label after clicking."
+        }
+      }
+    }
+  }
+}

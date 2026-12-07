@@ -1,0 +1,1689 @@
+{
+  "components": {
+    "bbbcheckbox": {
+      "id": "bbbcheckbox",
+      "name": "BBBCheckbox",
+      "path": "./src/components/Checkbox/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable Checkbox component.\n\nThis component provides a wrapper around the Material-UI Checkbox with additional features,\nsuch as custom layouts and a round variant. It can be used with a label,\nand clicking the label will toggle the checkbox state.",
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Checkbox/component.tsx",
+        "description": "A customizable Checkbox component.\n\nThis component provides a wrapper around the Material-UI Checkbox with additional features,\nsuch as custom layouts and a round variant. It can be used with a label,\nand clicking the label will toggle the checkbox state.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label displayed next to the checkbox.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Position of the label relative to the checkbox.",
+            "defaultValue": {
+              "value": "LAYOUT_VALUES[0]"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "helperText": {
+            "name": "helperText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Secondary text displayed below the label; it is also exposed as the checkbox's accessible description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "round": {
+            "name": "round",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, renders the checkbox as a round radio-style control.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the checkbox.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "dataTest": {
+            "name": "dataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`data-test` attribute on the underlying `<input>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "tooltipLabel": {
+            "name": "tooltipLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown in a tooltip on hover and keyboard focus; when set, a disabled checkbox stays focusable (`aria-disabled`) so the tooltip can be reached.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "tooltipPlacement": {
+            "name": "tooltipPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"top\""
+                }
+              ]
+            },
+            "description": "Placement of the tooltip when `tooltipLabel` is provided.",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/types.ts"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is checked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "checkedIcon": {
+            "name": "checkedIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon to display when the component is checked.",
+            "defaultValue": {
+              "value": "<CheckBoxIcon />"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<CheckboxClasses>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "disableRipple": {
+            "name": "disableRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the ripple effect is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon to display when the component is unchecked.",
+            "defaultValue": {
+              "value": "<CheckBoxOutlineBlankIcon />"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the `input` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component appears indeterminate.\nThis does not set the native input element to indeterminate due\nto inconsistent behavior across browsers.\nHowever, we set a `data-indeterminate` attribute on the `input`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "indeterminateIcon": {
+            "name": "indeterminateIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon to display when the component is indeterminate.",
+            "defaultValue": {
+              "value": "<IndeterminateCheckBoxIcon />"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(event: ChangeEvent<HTMLInputElement, Element>, checked: boolean) => void"
+            },
+            "description": "Callback fired when the state is changed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the `input` element is required.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"large\" | \"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The size of the component.\n`small` is equivalent to the dense checkbox styling.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "node_modules/@mui/material/Checkbox/Checkbox.d.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The default checked state. Use when the component is not controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "disableFocusRipple": {
+            "name": "disableFocusRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the  keyboard focus ripple is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "edge": {
+            "name": "edge",
+            "required": false,
+            "type": {
+              "name": "false | \"end\" | \"start\" | undefined"
+            },
+            "description": "If given, uses a negative margin to counteract the padding on one\nside (this is often helpful for aligning the left or right\nside of the icon with content above or below, without ruining the border\nsize and shape).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<any> | undefined"
+            },
+            "description": "Pass a ref to the `input` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name attribute of the `input` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "tabIndex": {
+            "name": "tabIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SwitchBaseProps",
+              "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchBaseProps",
+                "fileName": "node_modules/@mui/material/internal/SwitchBase.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "slots": {
+            "name": "slots",
+            "required": false,
+            "type": {
+              "name": "Partial<CheckboxSlots>"
+            },
+            "description": "The components used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              }
+            ]
+          },
+          "slotProps": {
+            "name": "slotProps",
+            "required": false,
+            "type": {
+              "name": "{ root?: SlotProps<ElementType<SwitchBaseProps, keyof IntrinsicElements>, CheckboxRootSlotPropsOverrides, CheckboxOwnerState> | undefined; input?: SlotProps<...> | undefined; }"
+            },
+            "description": "The props used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.ts"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "Ref<ButtonBaseActions> | undefined"
+            },
+            "description": "A ref for imperative actions.\nIt currently only supports `focusVisible()` action.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "centerRipple": {
+            "name": "centerRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "disableTouchRipple": {
+            "name": "disableTouchRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the touch ripple effect is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "focusRipple": {
+            "name": "focusRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the base button will have a keyboard focus ripple.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "focusVisibleClassName": {
+            "name": "focusVisibleClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "LinkComponent": {
+            "name": "LinkComponent",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The component used to render a link when the `href` prop is provided.",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "onFocusVisible": {
+            "name": "onFocusVisible",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<any>"
+            },
+            "description": "Callback fired when the component is focused with a keyboard.\nWe trigger a `onFocus` callback too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "TouchRippleProps": {
+            "name": "TouchRippleProps",
+            "required": false,
+            "type": {
+              "name": "Partial<TouchRippleProps>"
+            },
+            "description": "Props applied to the `TouchRipple` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          },
+          "touchRippleRef": {
+            "name": "touchRippleRef",
+            "required": false,
+            "type": {
+              "name": "Ref<TouchRippleActions> | undefined"
+            },
+            "description": "A ref that points to the `TouchRipple` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Text label displayed next to the checkbox.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Position of the label relative to the checkbox.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "LAYOUT_VALUES[0]"
+            }
+          }
+        },
+        "helperText": {
+          "name": "helperText",
+          "description": "Secondary text displayed below the label; it is also exposed as the checkbox's accessible description.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "round": {
+          "name": "round",
+          "description": "When true, renders the checkbox as a round radio-style control.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the checkbox.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dataTest": {
+          "name": "dataTest",
+          "description": "`data-test` attribute on the underlying `<input>` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipLabel": {
+          "name": "tooltipLabel",
+          "description": "Text shown in a tooltip on hover and keyboard focus; when set, a disabled checkbox stays focusable (`aria-disabled`) so the tooltip can be reached.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipPlacement": {
+          "name": "tooltipPlacement",
+          "description": "Placement of the tooltip when `tooltipLabel` is provided.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "left",
+              "right",
+              "top"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"left\" | \"right\" | \"top\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "If `true`, the component is checked.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "checkedIcon": {
+          "name": "checkedIcon",
+          "description": "The icon to display when the component is checked.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<CheckBoxIcon />"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<CheckboxClasses>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<CheckboxClasses>"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "error",
+              "info",
+              "primary",
+              "secondary",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If `true`, the component is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableRipple": {
+          "name": "disableRipple",
+          "description": "If `true`, the ripple effect is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "The icon to display when the component is unchecked.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<CheckBoxOutlineBlankIcon />"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The id of the `input` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "If `true`, the component appears indeterminate.\nThis does not set the native input element to indeterminate due\nto inconsistent behavior across browsers.\nHowever, we set a `data-indeterminate` attribute on the `input`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "indeterminateIcon": {
+          "name": "indeterminateIcon",
+          "description": "The icon to display when the component is indeterminate.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<IndeterminateCheckBoxIcon />"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when the state is changed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: ChangeEvent<HTMLInputElement, Element>, checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: ChangeEvent<HTMLInputElement, Element>, checked: boolean) => void"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "If `true`, the `input` element is required.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the component.\n`small` is equivalent to the dense checkbox styling.",
+          "type": {
+            "required": false,
+            "raw": "\"large\" | \"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "large",
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"large\" | \"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "The default checked state. Use when the component is not controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disableFocusRipple": {
+          "name": "disableFocusRipple",
+          "description": "If `true`, the  keyboard focus ripple is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "edge": {
+          "name": "edge",
+          "description": "If given, uses a negative margin to counteract the padding on one\nside (this is often helpful for aligning the left or right\nside of the icon with content above or below, without ruining the border\nsize and shape).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "false | \"end\" | \"start\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "false | \"end\" | \"start\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "Pass a ref to the `input` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<any> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<any> | undefined"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name attribute of the `input` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "slots": {
+          "name": "slots",
+          "description": "The components used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<CheckboxSlots>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<CheckboxSlots>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "slotProps": {
+          "name": "slotProps",
+          "description": "The props used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: SlotProps<ElementType<SwitchBaseProps, keyof IntrinsicElements>, CheckboxRootSlotPropsOverrides, CheckboxOwnerState> | undefined; input?: SlotProps<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: SlotProps<ElementType<SwitchBaseProps, keyof IntrinsicElements>, CheckboxRootSlotPropsOverrides, CheckboxOwnerState> | undefined; input?: SlotProps<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "A ref for imperative actions.\nIt currently only supports `focusVisible()` action.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<ButtonBaseActions> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<ButtonBaseActions> | undefined"
+            }
+          }
+        },
+        "centerRipple": {
+          "name": "centerRipple",
+          "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableTouchRipple": {
+          "name": "disableTouchRipple",
+          "description": "If `true`, the touch ripple effect is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "focusRipple": {
+          "name": "focusRipple",
+          "description": "If `true`, the base button will have a keyboard focus ripple.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "focusVisibleClassName": {
+          "name": "focusVisibleClassName",
+          "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "LinkComponent": {
+          "name": "LinkComponent",
+          "description": "The component used to render a link when the `href` prop is provided.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "onFocusVisible": {
+          "name": "onFocusVisible",
+          "description": "Callback fired when the component is focused with a keyboard.\nWe trigger a `onFocus` callback too.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FocusEventHandler<any>"
+          },
+          "table": {
+            "type": {
+              "summary": "FocusEventHandler<any>"
+            }
+          }
+        },
+        "TouchRippleProps": {
+          "name": "TouchRippleProps",
+          "description": "Props applied to the `TouchRipple` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TouchRippleProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TouchRippleProps>"
+            }
+          }
+        },
+        "touchRippleRef": {
+          "name": "touchRippleRef",
+          "description": "A ref that points to the `TouchRipple` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<TouchRippleActions> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<TouchRippleActions> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

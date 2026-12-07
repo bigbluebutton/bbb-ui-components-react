@@ -1,0 +1,362 @@
+{
+  "components": {
+    "bbbaccordion": {
+      "id": "bbbaccordion",
+      "name": "BBBAccordion",
+      "path": "./src/components/Accordion/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable Accordion component that allows expanding and collapsing content.\n\nThis component provides a clickable header to toggle the visibility of its children content\nwith a smooth animation. It also supports an optional tooltip on the header.",
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Accordion/component.tsx",
+        "description": "A customizable Accordion component that allows expanding and collapsing content.\n\nThis component provides a clickable header to toggle the visibility of its children content\nwith a smooth animation. It also supports an optional tooltip on the header.",
+        "jsDocTags": {},
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text to be displayed in the accordion header.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "tooltipLabel": {
+            "name": "tooltipLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional label for a tooltip that appears when hovering the header; no tooltip is shown when omitted.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "tooltipPlacement": {
+            "name": "tooltipPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"top\""
+                }
+              ]
+            },
+            "description": "Placement of the tooltip when `tooltipLabel` is provided.",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the expand button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "ariaLabelledBy": {
+            "name": "ariaLabelledBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the expand button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "ariaDescribedBy": {
+            "name": "ariaDescribedBy",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the expand button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "buttonHeader": {
+            "name": "buttonHeader",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional React node rendered inside the button header, alongside the title.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "buttonHeaderPosition": {
+            "name": "buttonHeaderPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Position of `buttonHeader` within the header row.",
+            "defaultValue": {
+              "value": "'left'"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when the accordion is expanded.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The text to be displayed in the accordion header.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipLabel": {
+          "name": "tooltipLabel",
+          "description": "Optional label for a tooltip that appears when hovering the header; no tooltip is shown when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipPlacement": {
+          "name": "tooltipPlacement",
+          "description": "Placement of the tooltip when `tooltipLabel` is provided.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "left",
+              "right",
+              "top"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"left\" | \"right\" | \"top\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name for the expand button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabelledBy": {
+          "name": "ariaLabelledBy",
+          "description": "ID of the element that labels the expand button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaDescribedBy": {
+          "name": "ariaDescribedBy",
+          "description": "ID of the element that describes the expand button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonHeader": {
+          "name": "buttonHeader",
+          "description": "Optional React node rendered inside the button header, alongside the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "buttonHeaderPosition": {
+          "name": "buttonHeaderPosition",
+          "description": "Position of `buttonHeader` within the header row.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "'left'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content shown when the accordion is expanded.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

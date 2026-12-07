@@ -1,0 +1,262 @@
+{
+  "components": {
+    "bbbmodal": {
+      "id": "bbbmodal",
+      "name": "BBBModal",
+      "path": "./src/components/Modal/component.stories.tsx",
+      "import": "import {\n  BBBAccordion,\n  BBBCheckbox,\n  BBBHint,\n  BBBModal,\n  BBBSelect,\n  BBBTextInput,\n  BBBTypography,\n  BBButton,\n} from '@bigbluebutton/bbb-ui-components-react';\nimport MenuItem from '@mui/material/MenuItem';",
+      "stories": {
+        "bbbmodal--default": {
+          "id": "bbbmodal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ModalStory title=\"Modal Title\" isOpen={false} onRequestClose={() => {}} showDividers={false} allowScroll noFooter={false} stickyFooter shouldCloseOnOverlayClick shouldCloseOnEsc><ModalBody /></ModalStory>;",
+          "template": [
+            "const Default = () => <ModalStory",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Modal Title\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRequestClose",
+              "text": " onRequestClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDividers",
+              "text": " showDividers={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowScroll",
+              "text": " allowScroll",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noFooter",
+              "text": " noFooter={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyFooter",
+              "text": " stickyFooter",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnOverlayClick",
+              "text": " shouldCloseOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnEsc",
+              "text": " shouldCloseOnEsc",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "isOpen",
+                "onRequestClose",
+                "showDividers",
+                "allowScroll",
+                "noFooter",
+                "stickyFooter",
+                "shouldCloseOnOverlayClick",
+                "shouldCloseOnEsc",
+                "children"
+              ],
+              "text": ""
+            },
+            "><ModalBody /></ModalStory>;"
+          ],
+          "description": "Default modal setup with a title, dividers off, scrollable body, and a sticky footer."
+        },
+        "bbbmodal--long-title": {
+          "id": "bbbmodal--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = () => <ModalStory title=\"Averyveryveryveryveryveryveryveryveryverylongwordwithoutspaces\" isOpen={false} onRequestClose={() => {}} showDividers={false} allowScroll noFooter={false} stickyFooter shouldCloseOnOverlayClick shouldCloseOnEsc><ModalBody /></ModalStory>;",
+          "template": [
+            "const LongTitle = () => <ModalStory",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Averyveryveryveryveryveryveryveryveryverylongwordwithoutspaces\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRequestClose",
+              "text": " onRequestClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDividers",
+              "text": " showDividers={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowScroll",
+              "text": " allowScroll",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noFooter",
+              "text": " noFooter={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyFooter",
+              "text": " stickyFooter",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnOverlayClick",
+              "text": " shouldCloseOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnEsc",
+              "text": " shouldCloseOnEsc",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "isOpen",
+                "onRequestClose",
+                "showDividers",
+                "allowScroll",
+                "noFooter",
+                "stickyFooter",
+                "shouldCloseOnOverlayClick",
+                "shouldCloseOnEsc",
+                "children"
+              ],
+              "text": ""
+            },
+            "><ModalBody /></ModalStory>;"
+          ],
+          "description": "Long unbroken title that wraps while the close button stays inside the modal."
+        },
+        "bbbmodal--hide-close-button": {
+          "id": "bbbmodal--hide-close-button",
+          "name": "Hide Close Button",
+          "snippet": "const HideCloseButton = () => <ModalStory title=\"Modal Title\" isOpen={false} onRequestClose={() => {}} showDividers={false} allowScroll noFooter={false} stickyFooter shouldCloseOnOverlayClick shouldCloseOnEsc hideCloseButton><ModalBody /></ModalStory>;",
+          "template": [
+            "const HideCloseButton = () => <ModalStory",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Modal Title\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRequestClose",
+              "text": " onRequestClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDividers",
+              "text": " showDividers={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowScroll",
+              "text": " allowScroll",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noFooter",
+              "text": " noFooter={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyFooter",
+              "text": " stickyFooter",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnOverlayClick",
+              "text": " shouldCloseOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shouldCloseOnEsc",
+              "text": " shouldCloseOnEsc",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideCloseButton",
+              "text": " hideCloseButton",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "isOpen",
+                "onRequestClose",
+                "showDividers",
+                "allowScroll",
+                "noFooter",
+                "stickyFooter",
+                "shouldCloseOnOverlayClick",
+                "shouldCloseOnEsc",
+                "hideCloseButton",
+                "children"
+              ],
+              "text": ""
+            },
+            "><ModalBody /></ModalStory>;"
+          ],
+          "description": "Modal without a header close button, for mandatory-action or externally-controlled flows."
+        }
+      }
+    }
+  }
+}

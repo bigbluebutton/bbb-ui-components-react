@@ -1,0 +1,1266 @@
+{
+  "components": {
+    "bbbmodal": {
+      "id": "bbbmodal",
+      "name": "BBBModal",
+      "path": "./src/components/Modal/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A versatile BBBModal component\n\nThis component provides a customizable modal with optional title, body, and footer.\nIt supports accessibility, dividers, scrollable body, and sticky footer.",
+      "reactComponentMeta": {
+        "displayName": "Modal",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Modal/component.tsx",
+        "description": "A versatile BBBModal component\n\nThis component provides a customizable modal with optional title, body, and footer.\nIt supports accessibility, dividers, scrollable body, and sticky footer.",
+        "jsDocTags": {},
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls whether the modal is open.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "onRequestClose": {
+            "name": "onRequestClose",
+            "required": true,
+            "type": {
+              "name": "(event: MouseEvent<Element, MouseEvent> | KeyboardEvent<Element>) => void"
+            },
+            "description": "Callback invoked when a request to close the modal occurs (e.g., overlay click, ESC key, or close button).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Modal title shown in the header.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "showDividers": {
+            "name": "showDividers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show dividers between header/body/footer.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "allowScroll": {
+            "name": "allowScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable scrolling inside the modal body.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "noFooter": {
+            "name": "noFooter",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hide the footer section.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "hideCloseButton": {
+            "name": "hideCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hide the header close button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "stickyFooter": {
+            "name": "stickyFooter",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, the footer is sticky to the bottom instead of scrolling with the body.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "footerContent": {
+            "name": "footerContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom React node to render inside the footer.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "testId": {
+            "name": "testId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test identifier applied to the modal element (native ReactModal prop). Also used to derive `closeButtonDataTest` when that prop is omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "closeButtonDataTest": {
+            "name": "closeButtonDataTest",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test identifier applied to the close button. Defaults to `${testId}-close-button` when `testId` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Modal body content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/types.ts"
+              }
+            ]
+          },
+          "portalClassName": {
+            "name": "portalClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "bodyOpenClassName": {
+            "name": "bodyOpenClassName",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "htmlOpenClassName": {
+            "name": "htmlOpenClassName",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | Classes | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "overlayClassName": {
+            "name": "overlayClassName",
+            "required": false,
+            "type": {
+              "name": "string | Classes | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "appElement": {
+            "name": "appElement",
+            "required": false,
+            "type": {
+              "name": "HTMLElement | NodeList | HTMLElement[] | HTMLCollection | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "onAfterOpen": {
+            "name": "onAfterOpen",
+            "required": false,
+            "type": {
+              "name": "OnAfterOpenCallback"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "onAfterClose": {
+            "name": "onAfterClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "closeTimeoutMS": {
+            "name": "closeTimeoutMS",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "ariaHideApp": {
+            "name": "ariaHideApp",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "shouldFocusAfterRender": {
+            "name": "shouldFocusAfterRender",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "shouldCloseOnOverlayClick": {
+            "name": "shouldCloseOnOverlayClick",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "shouldCloseOnEsc": {
+            "name": "shouldCloseOnEsc",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "shouldReturnFocusAfterClose": {
+            "name": "shouldReturnFocusAfterClose",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "preventScroll": {
+            "name": "preventScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "parentSelector": {
+            "name": "parentSelector",
+            "required": false,
+            "type": {
+              "name": "() => HTMLElement"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "aria": {
+            "name": "aria",
+            "required": false,
+            "type": {
+              "name": "Aria"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "contentLabel": {
+            "name": "contentLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "contentRef": {
+            "name": "contentRef",
+            "required": false,
+            "type": {
+              "name": "(instance: HTMLDivElement) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "overlayRef": {
+            "name": "overlayRef",
+            "required": false,
+            "type": {
+              "name": "(instance: HTMLDivElement) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "overlayElement": {
+            "name": "overlayElement",
+            "required": false,
+            "type": {
+              "name": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, contentEl: ReactElement<unknown, string | JSXElementConstructor<any>>) => ReactElement<...>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "contentElement": {
+            "name": "contentElement",
+            "required": false,
+            "type": {
+              "name": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, children: ReactNode) => ReactElement<...>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "node_modules/@types/react-modal/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "node_modules/@types/react-modal/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Controls whether the modal is open.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onRequestClose": {
+          "name": "onRequestClose",
+          "description": "Callback invoked when a request to close the modal occurs (e.g., overlay click, ESC key, or close button).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(event: MouseEvent<Element, MouseEvent> | KeyboardEvent<Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: MouseEvent<Element, MouseEvent> | KeyboardEvent<Element>) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Modal title shown in the header.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showDividers": {
+          "name": "showDividers",
+          "description": "Show dividers between header/body/footer.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "allowScroll": {
+          "name": "allowScroll",
+          "description": "Enable scrolling inside the modal body.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "noFooter": {
+          "name": "noFooter",
+          "description": "Hide the footer section.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideCloseButton": {
+          "name": "hideCloseButton",
+          "description": "Hide the header close button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "stickyFooter": {
+          "name": "stickyFooter",
+          "description": "When true, the footer is sticky to the bottom instead of scrolling with the body.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "footerContent": {
+          "name": "footerContent",
+          "description": "Custom React node to render inside the footer.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "testId": {
+          "name": "testId",
+          "description": "Test identifier applied to the modal element (native ReactModal prop). Also used to derive `closeButtonDataTest` when that prop is omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeButtonDataTest": {
+          "name": "closeButtonDataTest",
+          "description": "Test identifier applied to the close button. Defaults to `${testId}-close-button` when `testId` is set.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Modal body content.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "portalClassName": {
+          "name": "portalClassName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "bodyOpenClassName": {
+          "name": "bodyOpenClassName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "htmlOpenClassName": {
+          "name": "htmlOpenClassName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | Classes | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | Classes | undefined"
+            }
+          }
+        },
+        "overlayClassName": {
+          "name": "overlayClassName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | Classes | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | Classes | undefined"
+            }
+          }
+        },
+        "appElement": {
+          "name": "appElement",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLElement | NodeList | HTMLElement[] | HTMLCollection | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement | NodeList | HTMLElement[] | HTMLCollection | undefined"
+            }
+          }
+        },
+        "onAfterOpen": {
+          "name": "onAfterOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OnAfterOpenCallback"
+          },
+          "table": {
+            "type": {
+              "summary": "OnAfterOpenCallback"
+            }
+          }
+        },
+        "onAfterClose": {
+          "name": "onAfterClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "closeTimeoutMS": {
+          "name": "closeTimeoutMS",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ariaHideApp": {
+          "name": "ariaHideApp",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "shouldFocusAfterRender": {
+          "name": "shouldFocusAfterRender",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "shouldCloseOnOverlayClick": {
+          "name": "shouldCloseOnOverlayClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shouldCloseOnEsc": {
+          "name": "shouldCloseOnEsc",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shouldReturnFocusAfterClose": {
+          "name": "shouldReturnFocusAfterClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "preventScroll": {
+          "name": "preventScroll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "parentSelector": {
+          "name": "parentSelector",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => HTMLElement"
+          },
+          "table": {
+            "type": {
+              "summary": "() => HTMLElement"
+            }
+          }
+        },
+        "aria": {
+          "name": "aria",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Aria"
+          },
+          "table": {
+            "type": {
+              "summary": "Aria"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "contentLabel": {
+          "name": "contentLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "contentRef": {
+          "name": "contentRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(instance: HTMLDivElement) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(instance: HTMLDivElement) => void"
+            }
+          }
+        },
+        "overlayRef": {
+          "name": "overlayRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(instance: HTMLDivElement) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(instance: HTMLDivElement) => void"
+            }
+          }
+        },
+        "overlayElement": {
+          "name": "overlayElement",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, contentEl: ReactElement<unknown, string | JSXElementConstructor<any>>) => ReactElement<...>"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, contentEl: ReactElement<unknown, string | JSXElementConstructor<any>>) => ReactElement<...>"
+            }
+          }
+        },
+        "contentElement": {
+          "name": "contentElement",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, children: ReactNode) => ReactElement<...>"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, children: ReactNode) => ReactElement<...>"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

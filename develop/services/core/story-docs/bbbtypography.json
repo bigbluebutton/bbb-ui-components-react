@@ -1,0 +1,200 @@
+{
+  "components": {
+    "bbbtypography": {
+      "id": "bbbtypography",
+      "name": "BBBTypography",
+      "path": "./src/components/Typography/component.stories.tsx",
+      "import": "import { BBBTypography } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbtypography--default": {
+          "id": "bbbtypography--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBTypography>Sample text</BBBTypography>;",
+          "template": [
+            "const Default = () => <BBBTypography",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Sample text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the default typography variant."
+        },
+        "bbbtypography--selected": {
+          "id": "bbbtypography--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => <BBBTypography variant=\"selected\">Selected item text</BBBTypography>;",
+          "template": [
+            "const Selected = () => <BBBTypography",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"selected\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Selected item text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the selected variant, a bolder emphasis of the default style."
+        },
+        "bbbtypography--text-2": {
+          "id": "bbbtypography--text-2",
+          "name": "Text 2",
+          "snippet": "const Text2 = () => <BBBTypography variant=\"text2\">Secondary text</BBBTypography>;",
+          "template": [
+            "const Text2 = () => <BBBTypography",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"text2\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Secondary text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the text2 variant, a smaller and lighter secondary style."
+        },
+        "bbbtypography--text-3": {
+          "id": "bbbtypography--text-3",
+          "name": "Text 3",
+          "snippet": "const Text3 = () => <BBBTypography variant=\"text3\">Tertiary text</BBBTypography>;",
+          "template": [
+            "const Text3 = () => <BBBTypography",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"text3\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Tertiary text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the text3 variant, the smallest and most subtle style."
+        },
+        "bbbtypography--header": {
+          "id": "bbbtypography--header",
+          "name": "Header",
+          "snippet": "const Header = () => <BBBTypography variant=\"header\">Header text</BBBTypography>;",
+          "template": [
+            "const Header = () => <BBBTypography",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"header\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Header text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the header variant."
+        },
+        "bbbtypography--button-text": {
+          "id": "bbbtypography--button-text",
+          "name": "Button Text",
+          "snippet": "const ButtonText = () => <BBBTypography variant=\"button\">Button label text</BBBTypography>;",
+          "template": [
+            "const ButtonText = () => <BBBTypography",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"button\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "text": ""
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Button label text"
+            },
+            "</BBBTypography>;"
+          ],
+          "description": "Renders text using the button variant, matching the typography used inside buttons."
+        },
+        "bbbtypography--all-variants": {
+          "id": "bbbtypography--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>\n    {TYPOGRAPHY_VARIANTS.map((variant) => (\n      <BBBTypography key={variant} variant={variant}>\n        {`${variant}: The quick brown fox jumps over the lazy dog`}\n      </BBBTypography>\n    ))}\n  </div>\n);",
+          "template": [
+            "const AllVariants = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>\n    {TYPOGRAPHY_VARIANTS.map((variant) => (\n      <BBBTypography key={variant} variant={variant}>\n        {`${variant}: The quick brown fox jumps over the lazy dog`}\n      </BBBTypography>\n    ))}\n  </div>\n);"
+          ],
+          "description": "Compares every available variant side by side."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "components": {
+    "bbbavatar": {
+      "id": "bbbavatar",
+      "name": "BBBAvatar",
+      "path": "./src/components/Avatar/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A user avatar component.\n\nRenders the user's avatar image when available, falling back to their initials on a\ndeterministically-colored background when no image is provided or it fails to load.",
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Avatar/component.tsx",
+        "description": "A user avatar component.\n\nRenders the user's avatar image when available, falling back to their initials on a\ndeterministically-colored background when no image is provided or it fails to load.",
+        "jsDocTags": {},
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Full name of the user; used to render initials, to derive a deterministic fallback color, and as the tooltip content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "avatarUrl": {
+            "name": "avatarUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "URL of the user's avatar image. Falls back to initials when omitted or if the image fails to load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Background color behind the initials (and border color on the image).",
+            "defaultValue": {
+              "value": "a color deterministically derived from `name`, or BBB's \"you\" color when `isYou` is set"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"large\" | \"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "Size variant of the avatar.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "isModerator": {
+            "name": "isModerator",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders a rounded-square shape instead of a circle, matching BBB's moderator avatar treatment.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "isYou": {
+            "name": "isYou",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks this avatar as belonging to the current user, applying BBB's \"you\" color in place of the fallback/computed color. Ignored when `color` is set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "isTalking": {
+            "name": "isTalking",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          },
+          "disableTooltip": {
+            "name": "disableTooltip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the tooltip that shows the full `name` on hover.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/Avatar/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Full name of the user; used to render initials, to derive a deterministic fallback color, and as the tooltip content.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarUrl": {
+          "name": "avatarUrl",
+          "description": "URL of the user's avatar image. Falls back to initials when omitted or if the image fails to load.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Background color behind the initials (and border color on the image).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "a color deterministically derived from `name`, or BBB's \"you\" color when `isYou` is set"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size variant of the avatar.",
+          "type": {
+            "required": false,
+            "raw": "\"large\" | \"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "large",
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"large\" | \"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "isModerator": {
+          "name": "isModerator",
+          "description": "Renders a rounded-square shape instead of a circle, matching BBB's moderator avatar treatment.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isYou": {
+          "name": "isYou",
+          "description": "Marks this avatar as belonging to the current user, applying BBB's \"you\" color in place of the fallback/computed color. Ignored when `color` is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isTalking": {
+          "name": "isTalking",
+          "description": "Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableTooltip": {
+          "name": "disableTooltip",
+          "description": "Disables the tooltip that shows the full `name` on hover.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

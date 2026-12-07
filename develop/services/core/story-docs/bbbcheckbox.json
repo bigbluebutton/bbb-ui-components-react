@@ -1,0 +1,236 @@
+{
+  "components": {
+    "bbbcheckbox": {
+      "id": "bbbcheckbox",
+      "name": "BBBCheckbox",
+      "path": "./src/components/Checkbox/component.stories.tsx",
+      "import": "import { BBBCheckbox } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbcheckbox--default": {
+          "id": "bbbcheckbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBCheckbox label=\"Checkbox label\" />;",
+          "template": [
+            "const Default = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Checkbox label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic checkbox with a label, using the default layout."
+        },
+        "bbbcheckbox--round": {
+          "id": "bbbcheckbox--round",
+          "name": "Round",
+          "snippet": "const Round = () => <BBBCheckbox label=\"Round Checkbox\" round />;",
+          "template": [
+            "const Round = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Round Checkbox\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "round",
+              "text": " round",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "round"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders the checkbox as a round radio-style control via the `round` prop."
+        },
+        "bbbcheckbox--with-helper-text": {
+          "id": "bbbcheckbox--with-helper-text",
+          "name": "With Helper Text",
+          "snippet": "const WithHelperText = () => <BBBCheckbox label=\"Mirror my webcam\" helperText=\"Only you see the mirrored image\" />;",
+          "template": [
+            "const WithHelperText = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Mirror my webcam\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Only you see the mirrored image\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Adds secondary text below the label via `helperText`."
+        },
+        "bbbcheckbox--with-helper-text-on-the-left": {
+          "id": "bbbcheckbox--with-helper-text-on-the-left",
+          "name": "With Helper Text On The Left",
+          "snippet": "const WithHelperTextOnTheLeft = () => <BBBCheckbox label=\"Mirror my webcam\" helperText=\"Only you see the mirrored image\" layout=\"left\" />;",
+          "template": [
+            "const WithHelperTextOnTheLeft = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Mirror my webcam\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Only you see the mirrored image\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "layout"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Places the label and its helper text to the left of the checkbox."
+        },
+        "bbbcheckbox--disabled": {
+          "id": "bbbcheckbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBCheckbox label=\"Disabled Checkbox\" disabled />;",
+          "template": [
+            "const Disabled = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disabled Checkbox\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled checkbox: the box and the label are dimmed and the label shows a not-allowed cursor."
+        },
+        "bbbcheckbox--with-tooltip": {
+          "id": "bbbcheckbox--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => <BBBCheckbox label=\"Checkbox with tooltip\" tooltipLabel=\"Extra information about this option\" />;",
+          "template": [
+            "const WithTooltip = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Checkbox with tooltip\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Extra information about this option\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "tooltipLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows a tooltip on hover and keyboard focus via `tooltipLabel`."
+        },
+        "bbbcheckbox--disabled-with-tooltip": {
+          "id": "bbbcheckbox--disabled-with-tooltip",
+          "name": "Disabled With Tooltip",
+          "snippet": "const DisabledWithTooltip = () => <BBBCheckbox label=\"Unavailable option\" disabled tooltipLabel=\"Only moderators can change this option\" />;",
+          "template": [
+            "const DisabledWithTooltip = () => <BBBCheckbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Unavailable option\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipLabel",
+              "text": " tooltipLabel=\"Only moderators can change this option\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "tooltipLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled checkbox that stays keyboard-focusable so its tooltip can explain why the option is unavailable."
+        }
+      }
+    }
+  }
+}

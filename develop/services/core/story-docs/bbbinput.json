@@ -1,0 +1,589 @@
+{
+  "components": {
+    "bbbinput": {
+      "id": "bbbinput",
+      "name": "BBBInput",
+      "path": "./src/components/Input/component.stories.tsx",
+      "import": "import { BBBInput } from '@bigbluebutton/bbb-ui-components-react';\nimport { MdCheckCircle, MdEmojiEmotions, MdSend } from 'react-icons/md';",
+      "stories": {
+        "bbbinput--default": {
+          "id": "bbbinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBInput label=\"Message\" placeholder=\"Type your message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" dataTest=\"message-input\" buttonDataTest=\"send-message-button\" onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const Default = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type your message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dataTest",
+              "text": " dataTest=\"message-input\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonDataTest",
+              "text": " buttonDataTest=\"send-message-button\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "dataTest",
+                "buttonDataTest",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic uncontrolled usage — icon-only action button."
+        },
+        "bbbinput--with-button-label": {
+          "id": "bbbinput--with-button-label",
+          "name": "With Button Label",
+          "snippet": "const WithButtonLabel = () => <BBBInput label=\"Message to guests\" placeholder=\"Write something...\" buttonLabel=\"Send\" onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const WithButtonLabel = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message to guests\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Write something...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonLabel",
+              "text": " buttonLabel=\"Send\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonLabel",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Action button rendered with a text label instead of an icon."
+        },
+        "bbbinput--with-button-variant": {
+          "id": "bbbinput--with-button-variant",
+          "name": "With Button Variant",
+          "snippet": "const WithButtonVariant = () => <BBBInput label=\"Message to guests\" placeholder=\"Write something...\" buttonLabel=\"Send\" buttonVariant=\"secondary\" onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const WithButtonVariant = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message to guests\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Write something...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonLabel",
+              "text": " buttonLabel=\"Send\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonVariant",
+              "text": " buttonVariant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonLabel",
+                "buttonVariant",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "The action button's variant defaults to `primary`, but any `Button` variant can be used."
+        },
+        "bbbinput--with-before-button": {
+          "id": "bbbinput--with-before-button",
+          "name": "With Before Button",
+          "snippet": "const WithBeforeButton = () => <BBBInput label=\"Message\" placeholder=\"Type your message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" beforeButton={<button\n  type=\"button\"\n  aria-label=\"Insert emoji\"\n  style={plainIconButtonStyle}\n  onClick={() => console.log('open emoji picker')}\n>\n  <MdEmojiEmotions />\n</button>} onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const WithBeforeButton = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type your message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "beforeButton",
+              "text": " beforeButton={<button\n  type=\"button\"\n  aria-label=\"Insert emoji\"\n  style={plainIconButtonStyle}\n  onClick={() => console.log('open emoji picker')}\n>\n  <MdEmojiEmotions />\n</button>}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "beforeButton",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "`beforeButton`/`afterButton` let extra actions (e.g. an emoji picker trigger) sit next to the submit button.",
+          "warning": "Incomplete snippet: `plainIconButtonStyle` could not be resolved statically."
+        },
+        "bbbinput--controlled": {
+          "id": "bbbinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledInput label=\"Message to rooms\" placeholder=\"Message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" />;",
+          "template": [
+            "const Controlled = () => <ControlledInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message to rooms\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Controlled mode — parent manages the value."
+        },
+        "bbbinput--with-sent-feedback": {
+          "id": "bbbinput--with-sent-feedback",
+          "name": "With Sent Feedback",
+          "snippet": "const WithSentFeedback = () => <BBBInput label=\"Message\" placeholder=\"Type your message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" showSentFeedback onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const WithSentFeedback = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type your message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSentFeedback",
+              "text": " showSentFeedback",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "showSentFeedback",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Shows a transient \"Message sent\" feedback below the field after submitting."
+        },
+        "bbbinput--with-custom-sent-feedback-content": {
+          "id": "bbbinput--with-custom-sent-feedback-content",
+          "name": "With Custom Sent Feedback Content",
+          "snippet": "const WithCustomSentFeedbackContent = () => <BBBInput label=\"Message\" placeholder=\"Type your message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" showSentFeedback sentFeedbackContent={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>\n  <MdCheckCircle /> Delivered to all participants\n</span>} onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const WithCustomSentFeedbackContent = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type your message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSentFeedback",
+              "text": " showSentFeedback",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sentFeedbackContent",
+              "text": " sentFeedbackContent={<span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>\n  <MdCheckCircle /> Delivered to all participants\n</span>}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "showSentFeedback",
+                "sentFeedbackContent",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "`sentFeedbackContent` accepts any node, not just plain text."
+        },
+        "bbbinput--submit-on-enter-disabled": {
+          "id": "bbbinput--submit-on-enter-disabled",
+          "name": "Submit On Enter Disabled",
+          "snippet": "const SubmitOnEnterDisabled = () => <BBBInput label=\"Message\" placeholder=\"Press Enter for a new line...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" submitOnEnter={false} onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const SubmitOnEnterDisabled = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Press Enter for a new line...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "submitOnEnter",
+              "text": " submitOnEnter={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "submitOnEnter",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Enter always inserts a newline; only the button submits."
+        },
+        "bbbinput--error-state": {
+          "id": "bbbinput--error-state",
+          "name": "Error State",
+          "snippet": "const ErrorState = () => <BBBInput label=\"Message\" placeholder=\"Type your message...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" error helperText=\"Message could not be sent. Try again.\" onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const ErrorState = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type your message...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Message could not be sent. Try again.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "error",
+                "helperText",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Error state, with helper text."
+        },
+        "bbbinput--disabled": {
+          "id": "bbbinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBInput label=\"Message\" placeholder=\"Message disabled...\" buttonIcon={<MdSend />} buttonAriaLabel=\"Send message\" disabled onSubmit={(value: string) => console.log('onSubmit:', value)} />;",
+          "template": [
+            "const Disabled = () => <BBBInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Message disabled...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonIcon",
+              "text": " buttonIcon={<MdSend />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonAriaLabel",
+              "text": " buttonAriaLabel=\"Send message\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={(value: string) => console.log('onSubmit:', value)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "buttonIcon",
+                "buttonAriaLabel",
+                "disabled",
+                "onSubmit"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Disabled state."
+        }
+      }
+    }
+  }
+}

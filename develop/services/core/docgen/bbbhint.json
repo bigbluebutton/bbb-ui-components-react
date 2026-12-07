@@ -1,0 +1,260 @@
+{
+  "components": {
+    "bbbhint": {
+      "id": "bbbhint",
+      "name": "BBBHint",
+      "path": "./src/components/Hint/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A customizable hint component for displaying informational messages.\n\nThis component provides a small contextual hint used to surface tips, short help text or dismissible messages.\nIt can be displayed with a title, an icon, and a close button.\n\nVisibility is uncontrolled by default (the hint closes itself when its close button is clicked); pass `open` to control it externally instead.",
+      "reactComponentMeta": {
+        "displayName": "Hint",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/Hint/component.tsx",
+        "description": "A customizable hint component for displaying informational messages.\n\nThis component provides a small contextual hint used to surface tips, short help text or dismissible messages.\nIt can be displayed with a title, an icon, and a close button.\n\nVisibility is uncontrolled by default (the hint closes itself when its close button is clicked); pass `open` to control it externally instead.",
+        "jsDocTags": {},
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Main text content of the hint.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title shown in the header; when set, `label` renders as a separate line below instead of inline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional icon node displayed next to the title or label.",
+            "defaultValue": {
+              "value": "<MdInfo fontSize=\"1rem\" />"
+            },
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the hint is visible. Omit to let the hint manage its own visibility, closing itself when the close button is clicked; pass a boolean to control visibility externally.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "onRequestClose": {
+            "name": "onRequestClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback fired when the close button is clicked, in both controlled and uncontrolled mode.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "hideCloseButton": {
+            "name": "hideCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the close (X) button, for hints that shouldn't be manually dismissed.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional additional content rendered under the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HintProps",
+              "fileName": "src/components/Hint/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "HintProps",
+                "fileName": "src/components/Hint/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Main text content of the hint.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title shown in the header; when set, `label` renders as a separate line below instead of inline.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional icon node displayed next to the title or label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<MdInfo />",
+              "detail": "<MdInfo fontSize=\"1rem\" />"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the hint is visible. Omit to let the hint manage its own visibility, closing itself when the close button is clicked; pass a boolean to control visibility externally.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onRequestClose": {
+          "name": "onRequestClose",
+          "description": "Callback fired when the close button is clicked, in both controlled and uncontrolled mode.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "hideCloseButton": {
+          "name": "hideCloseButton",
+          "description": "Hides the close (X) button, for hints that shouldn't be manually dismissed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Optional additional content rendered under the label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

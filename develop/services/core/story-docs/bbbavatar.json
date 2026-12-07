@@ -1,0 +1,207 @@
+{
+  "components": {
+    "bbbavatar": {
+      "id": "bbbavatar",
+      "name": "BBBAvatar",
+      "path": "./src/components/Avatar/component.stories.tsx",
+      "import": "import { BBBAvatar } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbavatar--default": {
+          "id": "bbbavatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar name=\"Arthur Kaminski\" />\n  <BBBAvatar name=\"Arthur Kaminski\" avatarUrl=\"https://i.pravatar.cc/150?img=60\" />\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "avatarUrl"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" avatarUrl=\"https://i.pravatar.cc/150?img=60\" />\n</div>;"
+          ],
+          "description": "Falls back to initials when no image is given, next to an avatar rendering a provided image."
+        },
+        "bbbavatar--sizes": {
+          "id": "bbbavatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>\n    {AVATAR_SIZE_VALUES.map((size) => (\n      <BBBAvatar {...args} key={size} name=\"Arthur Kaminski\" size={size} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = (args) => (\n  <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>\n    {AVATAR_SIZE_VALUES.map((size) => (\n      <BBBAvatar {...args} key={size} name=\"Arthur Kaminski\" size={size} />\n    ))}\n  </div>\n);"
+          ],
+          "description": "All size variants rendered side by side."
+        },
+        "bbbavatar--types": {
+          "id": "bbbavatar--types",
+          "name": "Types",
+          "snippet": "const Types = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar name=\"Arthur Kaminski\" />\n  <BBBAvatar name=\"Arthur Kaminski\" isModerator />\n</div>;",
+          "template": [
+            "const Types = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "isModerator"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" isModerator />\n</div>;"
+          ],
+          "description": "The default circular shape next to the rounded-square shape used for moderators."
+        },
+        "bbbavatar--colors": {
+          "id": "bbbavatar--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar name=\"Arthur Kaminski\" />\n  <BBBAvatar name=\"Beatriz Nunes\" />\n  <BBBAvatar name=\"Carlos Eduardo\" />\n  <BBBAvatar name=\"Diana Prince\" />\n  <BBBAvatar name=\"Fernanda Lima\" />\n  <BBBAvatar name=\"Gustavo Rocha\" />\n  <BBBAvatar name=\"Isabela Torres\" />\n  <BBBAvatar name=\"Arthur Kaminski\" color=\"#0F70D7\" />\n  <BBBAvatar name=\"Beatriz Nunes\" color=\"#2DD36F\" />\n  <BBBAvatar name=\"Arthur Kaminski\" isYou />\n</div>;",
+          "template": [
+            "const Colors = () => <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Beatriz Nunes\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Carlos Eduardo\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Diana Prince\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Fernanda Lima\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Gustavo Rocha\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Isabela Torres\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "color"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" color=\"#0F70D7\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "color"
+              ],
+              "text": ""
+            },
+            " name=\"Beatriz Nunes\" color=\"#2DD36F\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "isYou"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" isYou />\n</div>;"
+          ],
+          "description": "Different names deriving different colors from the deterministic fallback, next to an explicit custom color override."
+        },
+        "bbbavatar--talking": {
+          "id": "bbbavatar--talking",
+          "name": "Talking",
+          "snippet": "const Talking = () => <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>\n  <BBBAvatar name=\"Arthur Kaminski\" />\n  <BBBAvatar name=\"Arthur Kaminski\" isTalking />\n</div>;",
+          "template": [
+            "const Talking = () => <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" />\n  <BBBAvatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "isTalking"
+              ],
+              "text": ""
+            },
+            " name=\"Arthur Kaminski\" isTalking />\n</div>;"
+          ],
+          "description": "Not talking next to the pulsing ring shown while the user is speaking."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "components": {
+    "bbbscrollarea": {
+      "id": "bbbscrollarea",
+      "name": "BBBScrollArea",
+      "path": "./src/components/ScrollArea/component.stories.tsx",
+      "jsDocTags": {},
+      "description": "A wrapper that applies standardized scrollbar styling to its content.\n\nUse it around any scrollable area (chat, lists, side panels) to get a consistent\nscrollbar look, with optional axis control, size capping, and edge fading.",
+      "reactComponentMeta": {
+        "displayName": "ScrollArea",
+        "exportName": "default",
+        "filePath": "/home/runner/work/bbb-ui-components-react/bbb-ui-components-react/src/components/ScrollArea/component.tsx",
+        "description": "A wrapper that applies standardized scrollbar styling to its content.\n\nUse it around any scrollable area (chat, lists, side panels) to get a consistent\nscrollbar look, with optional axis control, size capping, and edge fading.",
+        "jsDocTags": {},
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Scrollable content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "verticalScroll": {
+            "name": "verticalScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables vertical scrolling.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "horizontalScroll": {
+            "name": "horizontalScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enables horizontal scrolling.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Caps the content height; scrolling kicks in past this value (e.g. '400px', '50vh').",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "maxWidth": {
+            "name": "maxWidth",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Caps the content width; scrolling kicks in past this value (e.g. '600px', '100%').",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "fadeEdges": {
+            "name": "fadeEdges",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fades the scrollable edges with a color mask + shadow, matching the chat's scroll style.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "fadeColor": {
+            "name": "fadeColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Background color the fade blends into. Required in practice when `fadeEdges` is `true` — if omitted, the fade is silently skipped.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "paddingTop": {
+            "name": "paddingTop",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Keeps the first item clear of the top fade instead of butting against it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "paddingRight": {
+            "name": "paddingRight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Keeps the last item clear of the right fade instead of butting against it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "paddingBottom": {
+            "name": "paddingBottom",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Keeps the last item clear of the bottom fade instead of butting against it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          },
+          "paddingLeft": {
+            "name": "paddingLeft",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Keeps the first item clear of the left fade instead of butting against it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Scrollable content.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "verticalScroll": {
+          "name": "verticalScroll",
+          "description": "Enables vertical scrolling.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "horizontalScroll": {
+          "name": "horizontalScroll",
+          "description": "Enables horizontal scrolling.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Caps the content height; scrolling kicks in past this value (e.g. '400px', '50vh').",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "Caps the content width; scrolling kicks in past this value (e.g. '600px', '100%').",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fadeEdges": {
+          "name": "fadeEdges",
+          "description": "Fades the scrollable edges with a color mask + shadow, matching the chat's scroll style.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "fadeColor": {
+          "name": "fadeColor",
+          "description": "Background color the fade blends into. Required in practice when `fadeEdges` is `true` — if omitted, the fade is silently skipped.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paddingTop": {
+          "name": "paddingTop",
+          "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Keeps the first item clear of the top fade instead of butting against it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paddingRight": {
+          "name": "paddingRight",
+          "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Keeps the last item clear of the right fade instead of butting against it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paddingBottom": {
+          "name": "paddingBottom",
+          "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Keeps the last item clear of the bottom fade instead of butting against it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paddingLeft": {
+          "name": "paddingLeft",
+          "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Keeps the first item clear of the left fade instead of butting against it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

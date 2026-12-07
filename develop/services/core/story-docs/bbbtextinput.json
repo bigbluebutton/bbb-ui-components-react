@@ -1,0 +1,88 @@
+{
+  "components": {
+    "bbbtextinput": {
+      "id": "bbbtextinput",
+      "name": "BBBTextInput",
+      "path": "./src/components/TextInput/component.stories.tsx",
+      "import": "import { BBBTextInput } from '@bigbluebutton/bbb-ui-components-react';",
+      "stories": {
+        "bbbtextinput--default": {
+          "id": "bbbtextinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BBBTextInput label=\"Name\" placeholder=\"Your name\" />;",
+          "template": [
+            "const Default = () => <BBBTextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Name\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Your name\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Basic text input with a label and placeholder, and no error state."
+        },
+        "bbbtextinput--with-error": {
+          "id": "bbbtextinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <BBBTextInput label=\"Email\" placeholder=\"you@example.com\" error helperText=\"Invalid email\" />;",
+          "template": [
+            "const WithError = () => <BBBTextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Email\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"you@example.com\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": " helperText=\"Invalid email\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "error",
+                "helperText"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "Renders the input in an error state with helper text explaining the validation failure."
+        }
+      }
+    }
+  }
+}
