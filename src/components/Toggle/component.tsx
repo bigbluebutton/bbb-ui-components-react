@@ -4,7 +4,9 @@ import React, {
 import { SwitchOwnerState, switchClasses } from '@mui/material';
 import { ToggleProps } from './types';
 import * as Styled from './styles';
-import { DEFAULT_TEXT_POSITION, DEFAULT_TOOLTIP_PLACEMENT, TEXT_POSITIONS } from './constants';
+import {
+  DEFAULT_SIZE, DEFAULT_TEXT_POSITION, DEFAULT_TOOLTIP_PLACEMENT, TEXT_POSITIONS,
+} from './constants';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 import { TOOLTIP_PLUGINS } from '../../utils/tooltip';
@@ -41,6 +43,7 @@ function Toggle ({
   helperText,
   textPosition =  DEFAULT_TEXT_POSITION, 
   fullWidth = false,
+  size = DEFAULT_SIZE,
   disabled,
   onChange,
   ariaLabel,
@@ -147,10 +150,11 @@ function Toggle ({
             )}
           </Styled.TextWrapper>
         )}
-        <Styled.ToggleSwitchWrapper ref={switchWrapperRef}>
+        <Styled.ToggleSwitchWrapper ref={switchWrapperRef} $size={size}>
           <Styled.MaterialToggle
             {...rest}
             id={id}
+            $size={size}
             disabled={disabled}
             {...(focusableWhileDisabled && { onClick: preventToggle })}
             onChange={onChange}
