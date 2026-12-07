@@ -15,6 +15,7 @@ function BBBSearch({
   onClear,
   debounce = 500,
   isLoading = false,
+  maxLength,
   disabled = false,
   autoFocus = false,
   inputRef,
@@ -109,6 +110,7 @@ function BBBSearch({
         role="searchbox"
         placeholder={placeholder}
         value={currentValue}
+        maxLength={maxLength}
         onChange={handleChange}
         disabled={disabled}
         aria-label={ariaLabel ?? placeholder}

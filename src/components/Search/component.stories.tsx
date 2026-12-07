@@ -19,6 +19,10 @@ const meta = {
       control: 'boolean',
       description: 'Shows a spinner and hides the clear button when true.',
     },
+    maxLength: {
+      control: { type: 'number', min: 1 },
+      description: "Maximum number of characters the input accepts (the input's `maxLength`).",
+    },
     disabled: {
       control: 'boolean',
       description: 'Disables the input.',

@@ -20,6 +20,9 @@ export interface BBBSearchProps {
   /** When `true` and the input has a value, a loading spinner replaces the clear button. @default false */
   isLoading?: boolean;
 
+  /** Maximum number of characters the input accepts (the input's `maxLength`). */
+  maxLength?: number;
+
   /** Disables the search input. */
   disabled?: boolean;
 
