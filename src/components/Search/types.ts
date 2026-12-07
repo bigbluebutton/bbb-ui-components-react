@@ -20,6 +20,9 @@ export interface BBBSearchProps {
   /** When `true` and the input has a value, a loading spinner replaces the clear button. @default false */
   isLoading?: boolean;
 
+  /** Maximum number of characters the input accepts (the input's `maxLength`). */
+  maxLength?: number;
+
   /** Disables the search input. */
   disabled?: boolean;
 
@@ -29,6 +32,12 @@ export interface BBBSearchProps {
   /** Ref forwarded to the underlying `<input>` element. */
   inputRef?: React.Ref<HTMLInputElement>;
 
+  /** Value for the `data-test` attribute on the root; the search input gets `${dataTest}-input`. */
+  dataTest?: string;
+
   /** Accessible label for the search input (used as `aria-label`). */
   'aria-label'?: string;
+
+  /** Accessible name of the clear button; pass a translated string. @default 'Clear search' */
+  clearButtonAriaLabel?: string;
 }
