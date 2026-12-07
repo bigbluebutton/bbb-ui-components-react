@@ -60,6 +60,14 @@ import { BBBToggle } from 'bbb-ui-components-react';
 <BBBToggle label="Share webcam" disabled tooltipLabel="Webcams are locked by a moderator" />
 ```
 
+## Testing
+
+`dataTest` lands on the root element, and the switch input gets the same value suffixed with `-input`. Drive the input, not the root:
+
+```js
+await page.locator('[data-test="join-muted-input"]').check();
+```
+
 ## Props
 
 | Property       | Type                                                                | Default   | Description                                                                    |
@@ -71,6 +79,7 @@ import { BBBToggle } from 'bbb-ui-components-react';
 | `fullWidth`         | `boolean`                                                           | `false`   | If `true`, the toggle stretches to its container, putting the text and the switch at opposite ends. Only used with `textPosition` `'left'` (text at the start) or `'right'` (text at the end). |
 | `disabled`          | `boolean`                                                           | `false`   | If `true`, the toggle is disabled and unresponsive, and its label and helper text are dimmed. |
 | `onChange`          | `(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void` |           | Callback function that is fired when the toggle state changes.                 |
+| `dataTest`          | `string`                                                            |           | The `data-test` attribute for the root; the switch input gets `${dataTest}-input`. |
 | `ariaLabel`         | `string`                                                            |           | The accessible name for the toggle.                                            |
 | `ariaLabelledBy`    | `string`                                                            |           | The ID of the element that labels the toggle.                                  |
 | `ariaDescribedBy`   | `string`                                                            |           | The ID of the element that describes the toggle.                               |

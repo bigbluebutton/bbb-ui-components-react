@@ -44,6 +44,9 @@ export interface ToggleProps extends Omit<SwitchProps, 'inputProps' | 'size'> {
   /** Stretches the row to its container, putting the text and the switch at opposite ends; only used with `textPosition` 'left' or 'right'. @default false */
   fullWidth?: boolean;
 
+  /** Value for the `data-test` attribute on the root; the switch input gets `${dataTest}-input`. */
+  dataTest?: string;
+
   /** Accessible name for the toggle. */
   ariaLabel?: string;
 

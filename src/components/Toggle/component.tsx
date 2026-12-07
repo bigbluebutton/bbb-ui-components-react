@@ -46,6 +46,7 @@ function Toggle ({
   size = DEFAULT_SIZE,
   disabled,
   onChange,
+  dataTest,
   ariaLabel,
   ariaLabelledBy,
   ariaDescribedBy,
@@ -94,6 +95,7 @@ function Toggle ({
   const hasNameSource = !!ariaLabel || !!explicitLabelledBy;
   const tooltipNamesToggle = Boolean(tooltipLabel && !hasNameSource && !helperText);
   const a11yInputProps = {
+    ...(dataTest ? { 'data-test': `${dataTest}-input` } : {}),
     role: 'switch',
     'aria-label': ariaLabel,
     'aria-labelledby': tooltipNamesToggle ? tooltipDescriptionId : explicitLabelledBy,
@@ -133,6 +135,7 @@ function Toggle ({
     <>
       <Styled.ToggleWrapper
         ref={wrapperRef}
+        data-test={dataTest}
         $textPosition={textPosition}
         $fullWidth={isFullWidth}
         $hasLabel={!!label}

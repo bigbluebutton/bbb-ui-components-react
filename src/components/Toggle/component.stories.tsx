@@ -36,6 +36,10 @@ const meta = {
       control: 'text',
       description: 'Main label text displayed next to the toggle.',
     },
+    dataTest: {
+      control: 'text',
+      description: 'Value for the data-test attribute on the root; the switch input gets `${dataTest}-input`.',
+    },
     helperText: {
       control: 'text',
       description: 'Helper text displayed below the label.',
