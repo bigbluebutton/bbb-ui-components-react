@@ -43,4 +43,8 @@ import { MdFilterList } from 'react-icons/md';
 | `icon`        | `React.ReactNode`                      | `null`  | An optional icon to be displayed inside the select wrapper.                    |
 | `ariaLabel`   | `string`                               |         | The accessible name for the select input, used when a visible title is not present. |
 | `children`    | `React.ReactNode`                      |         | The option elements (`MenuItem`) to be rendered inside the select.             |
-| `...props`    | `MuiSelectProps`                       |         | Any other props from Material-UI's Select will be passed down.                 |
+| `...props`    | `MuiSelectProps`                       |         | Any other props from Material-UI's Select will be passed down. `MenuProps` is merged with the library's menu style; its `sx` is applied after it, so it can override it. |
+
+## Accessibility
+
+An option focused with the keyboard gets a 2px inset outline in the brand color, so it stands out from the other options on any background. When the select itself has focus, its border takes `colorBorderSelected` (the `--color-border-selected` or `--color-primary` variable), not MUI's default blue, so an app that recolors the brand also recolors the focus border. See [0003. Keyboard focus indicator](../../../docs/decisions/0003-keyboard-focus-indicator.md).

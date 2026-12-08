@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import BBButton from './component';
 import {
   MdFavorite, MdMoreVert, MdSettings, MdCheckCircle, MdContentCopy, MdMic, MdMicOff,
@@ -188,6 +188,18 @@ export const Primary: Story = {
       ))}
     </div>
   ),
+};
+
+/** Keyboard focus on a `primary` button: the ring sits 2px away, so it stands out from the fill. */
+export const FocusVisible: Story = {
+  ...Primary,
+  name: 'Focus Visible',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const button = canvas.getByRole('button', { name: 'Primary Default' });
+    await expect(button).toHaveFocus();
+    await expect(button).toHaveStyle({ outlineStyle: 'solid', outlineWidth: '2px', outlineOffset: '2px' });
+  },
 };
 
 /** Renders the `secondary` variant across all available colors. */
