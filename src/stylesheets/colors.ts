@@ -3,7 +3,7 @@ import {
   colorBrand1, colorBrand2, colorBrand3, colorBrandLight, colorBrandAux,
   colorSuccess, colorWarning, colorError, colorErrorDark,
   colorBackgroundWhite, colorBackgroundLight, colorBackgroundBlue,
-  colorBorderDefault, colorBorderSelected, colorBorderError, colorBorderFocusRing,
+  colorBorderDefault, colorBorderSelected, colorBorderError, colorBorderSubtle, colorBorderFocusRing,
   colorTextDefault, colorTextSecondary,
   colorIconDefault, colorIconBlue, colorIconWhite, colorIconDefaultDark,
   colorHoverDark, colorHoverLight, colorHoverNeutral,
@@ -45,6 +45,7 @@ export const colors = {
     default: colorBorderDefault,
     selected: colorBorderSelected,
     error: colorBorderError,
+    subtle: colorBorderSubtle,
     focusRing: colorBorderFocusRing,
   },
   text: {
