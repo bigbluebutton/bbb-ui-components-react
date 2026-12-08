@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBSelect from './component';
 import MenuItem from '@mui/material/MenuItem';
+import { SIZE_VALUES, DEFAULT_SIZE } from './constants';
 
 const meta = {
   title: 'BBBSelect',
@@ -15,6 +16,12 @@ const meta = {
     icon: {
       control: false,
       description: 'Optional icon rendered inside the select wrapper.',
+    },
+    size: {
+      control: 'radio',
+      options: SIZE_VALUES,
+      description: "Height of the select: 'medium' (3.5rem) or 'small' (2rem, for toolbars and compact rows).",
+      table: { defaultValue: { summary: DEFAULT_SIZE } },
     },
     ariaLabel: {
       control: 'text',
@@ -49,4 +56,21 @@ export const Default: Story = {
       </>
     ),
   },
+};
+
+/** Small select for toolbars and compact rows. */
+export const Small: Story = {
+  args: {
+    size: 'small',
+    ariaLabel: 'Choose an option',
+    defaultValue: '1',
+    children: null,
+  },
+  // The options are built here: MenuItem children passed through args are dropped.
+  render: (args) => (
+    <BBBSelect {...args}>
+      <MenuItem value="1">Option 1</MenuItem>
+      <MenuItem value="2">Option 2</MenuItem>
+    </BBBSelect>
+  ),
 };

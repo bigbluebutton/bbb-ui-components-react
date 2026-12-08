@@ -3,6 +3,8 @@ import { borderRadiusSmall, spacingMedium, spacingSmall } from '../../stylesheet
 import Select from '@mui/material/Select';
 import { colorBorderDefault, colorBorderSelected, colorBrand1, colorDarkGray } from '../../stylesheets/palette';
 import { fontSizeSmall } from '../../stylesheets/typography';
+import { SIZES } from './constants';
+import { StyledSelectorProps } from './types';
 
 export const SelectContainer = styled.div`
   display: flex;
@@ -13,13 +15,28 @@ export const SelectContainer = styled.div`
   align-items: center;
 `;
 
-export const SelectWrapper = styled.div`
+// The size is set here rather than on the select: MUI's Select has an overloaded type that a
+// styled-components prop generic would collapse.
+export const SelectWrapper = styled.div<StyledSelectorProps>`
   display: flex;
   flex-direction: row;
   justify-content: center;
   gap: ${spacingMedium}; 
   padding: 1px;
   width: 100%;
+
+  ${({ $size }) => $size === SIZES.SMALL && `
+    & > .MuiInputBase-root {
+      height: 2rem;
+      font-size: ${fontSizeSmall};
+    }
+
+    & > .MuiInputBase-root .MuiInputBase-input {
+      padding-top: 0;
+      padding-bottom: 0;
+      padding-left: ${spacingSmall};
+    }
+  `}
 `;
 
 export const Selector = styled(Select)`
@@ -40,6 +57,7 @@ export const Selector = styled(Select)`
   &.Mui-focused .MuiOutlinedInput-notchedOutline {
     border-color: ${colorBorderSelected};
   }
+
 `;
 
 export const Title = styled.label`

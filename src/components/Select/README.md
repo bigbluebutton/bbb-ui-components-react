@@ -41,6 +41,7 @@ import { MdFilterList } from 'react-icons/md';
 | ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------ |
 | `title`       | `string`                               | `null`  | The text to be displayed as the label for the select input.                    |
 | `icon`        | `React.ReactNode`                      | `null`  | An optional icon to be displayed inside the select wrapper.                    |
+| `size`        | `'small' \| 'medium'`                  | `'medium'` | The height of the select: `'medium'` (3.5rem) or `'small'` (2rem, for toolbars and compact rows). |
 | `ariaLabel`   | `string`                               |         | The accessible name for the select input, used when a visible title is not present. |
 | `id`          | `string`                               | auto    | The `id` of the select (the `<select>` in `native` mode); auto-generated when omitted. |
 | `labelId`     | `string`                               | auto    | The `id` of the element that labels the select; defaults to the title's id when `title` is set. |

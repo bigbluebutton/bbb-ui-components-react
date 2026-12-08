@@ -2,6 +2,7 @@ import React, { JSX, useId } from 'react';
 import { MdExpandMore } from 'react-icons/md';
 import { SelectProps } from './types';
 import * as Styled from './styles';
+import { DEFAULT_SIZE } from './constants';
 
 /**
  * A customizable Select component.
@@ -15,6 +16,7 @@ function Select({
   icon = null,
   children,
   ariaLabel,
+  size = DEFAULT_SIZE,
   id,
   labelId: providedLabelId,
   ...props
@@ -28,7 +30,7 @@ function Select({
   return (
     <Styled.SelectContainer>
       {title && <Styled.Title id={titleId} htmlFor={selectId}>{title}</Styled.Title>}
-      <Styled.SelectWrapper>
+      <Styled.SelectWrapper $size={size}>
         {icon && (
           <Styled.SelectorIcon>
             {icon}
