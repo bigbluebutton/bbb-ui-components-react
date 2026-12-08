@@ -39,7 +39,9 @@ export const Selector = styled(Select)`
     border-color: ${colorBorderSelected};
   }
 
-  &.Mui-focused .MuiOutlinedInput-notchedOutline {
+  /* MUI's focused border rule is as specific as this one and can be injected after it (it is
+     in BigBlueButton), so the class is doubled. Error keeps MUI's error color. */
+  &&.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline {
     border-color: ${colorBorderSelected};
   }
 `;

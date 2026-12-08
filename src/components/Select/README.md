@@ -47,4 +47,4 @@ import { MdFilterList } from 'react-icons/md';
 
 ## Accessibility
 
-An option focused with the keyboard gets a 2px inset outline in the brand color, so it stands out from the other options on any background. See [0003. Keyboard focus indicator](../../../docs/decisions/0003-keyboard-focus-indicator.md).
+An option focused with the keyboard gets a 2px inset outline in the brand color, so it stands out from the other options on any background. When the select itself has focus, its border takes `colorBorderSelected` (the `--color-border-selected` or `--color-primary` variable), not MUI's default blue, so an app that recolors the brand also recolors the focus border. See [0003. Keyboard focus indicator](../../../docs/decisions/0003-keyboard-focus-indicator.md).

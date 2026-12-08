@@ -43,6 +43,37 @@ export const Default: Story = {
   },
 };
 
+/** Shows the select's border with keyboard focus, in the brand color the app sets through `--color-primary`. */
+export const FocusedSelect: Story = {
+  args: { ...Default.args },
+  decorators: [
+    (Story) => (
+      <div style={{ '--color-primary': '#AA00AA' } as React.CSSProperties}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('combobox')).toHaveFocus();
+    const border = canvasElement.querySelector('.MuiOutlinedInput-notchedOutline');
+    await expect(border).toHaveStyle({ borderColor: 'rgb(170, 0, 170)' });
+  },
+};
+
+/** Shows that a select in the error state keeps MUI's error color on its border when focused. */
+export const FocusedErrorSelect: Story = {
+  ...FocusedSelect,
+  args: { ...Default.args, error: true },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('combobox')).toHaveFocus();
+    const border = canvasElement.querySelector('.MuiOutlinedInput-notchedOutline');
+    // MUI's error.main, not the brand color set by the decorator.
+    await expect(border).toHaveStyle({ borderColor: 'rgb(211, 47, 47)' });
+  },
+};
+
 /** Open list with keyboard focus on an option, outlined so it stands out from the other options. */
 export const FocusedOption: Story = {
   args: {
