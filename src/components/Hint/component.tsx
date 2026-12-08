@@ -1,7 +1,8 @@
-import React, { JSX, useState } from 'react';
+import React, { JSX, useRef, useState } from 'react';
 import * as Styled from './styles';
 import { HintProps } from './types';
 import { MdClose, MdInfo } from 'react-icons/md';
+import { useRestoreFocusOnRemoval } from '../../utils/focus';
 
 /**
  * A customizable hint component for displaying informational messages.
@@ -24,8 +25,12 @@ function Hint({
   const isControlled = open !== undefined;
   const [internalOpen, setInternalOpen] = useState(true);
   const isOpen = isControlled ? open : internalOpen;
+  const containerRef = useRef<HTMLDivElement>(null);
+  // Closing removes the focused close button; this keeps focus from falling to <body>.
+  const captureFocus = useRestoreFocusOnRemoval(containerRef, isOpen);
 
   const handleClose = (): void => {
+    captureFocus();
     if (!isControlled) setInternalOpen(false);
     onRequestClose?.();
   };
@@ -35,6 +40,7 @@ function Hint({
   const renderedLabel = <Styled.Label>{label}{children}</Styled.Label>;
   return (
     <Styled.Container
+      ref={containerRef}
       role="status"
       aria-live="polite"
       aria-atomic="true"
