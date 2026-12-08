@@ -95,6 +95,7 @@ The following table lists the supported CSS variables for color overriding, extr
 | `--color-border-selected`  | No                         | #0F70D7      |
 | `--color-border-error`     | No                         | #DF2721      |
 | `--color-border-default`   | Yes (`--default-border`)   | #B0BDC9      |
+| `--color-border-subtle`    | Yes (`--default-border`)   | #B0BDC9      |
 | `--color-text-default`     | No                         | #393C48      |
 | `--color-text-secondary`   | Yes (`--color-text-secondary`, BBB 4.1+) | #616C80 |
 | `--color-icon-default`     | No                         | #717C91      |
