@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBSelect from './component';
 import MenuItem from '@mui/material/MenuItem';
+import { expect } from 'storybook/test';
 
 const meta = {
   title: 'BBBSelect',
@@ -40,5 +41,23 @@ export const Default: Story = {
         <MenuItem value="2">Option 2</MenuItem>
       </>
     ),
+  },
+};
+
+/** Renders a select with no visible title, named only through `ariaLabel`. */
+export const WithAriaLabel: Story = {
+  args: {
+    ariaLabel: 'Application language',
+    name: 'language',
+    value: 'en',
+    children: (
+      <>
+        <MenuItem value="en">English</MenuItem>
+        <MenuItem value="pt">Português</MenuItem>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Application language' })).toBeInTheDocument();
   },
 };
