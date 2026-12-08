@@ -45,7 +45,8 @@ export const colorBackgroundBlue = `var(--color-background-blue, ${colorBrandLig
 
 
 // Border colors
-const colorBorderDefault_base = `var(--color-border-default, ${colorNeutral3})`;
+// Outline of fields and controls: neutral2 keeps it at 3:1 or more against white and light gray (WCAG 1.4.11).
+const colorBorderDefault_base = `var(--color-border-default, ${colorNeutral2})`;
 // Decorative borders such as dividers: exempt from WCAG 1.4.11, so they stay lighter than controls.
 const colorBorderSubtle_base = `var(--color-border-subtle, ${colorNeutral3})`;
 export const colorBorderSelected = `var(--color-border-selected, ${colorBrand1})`;
