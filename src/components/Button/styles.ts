@@ -23,6 +23,7 @@ import {
 } from '../../stylesheets/sizing';
 import { colorBorderDefault, colorTextDefault } from '../../stylesheets/palette';
 import { fontSizeSmall } from '../../stylesheets/typography';
+import { focusRingOffset, focusRingWidth } from '../../stylesheets/focus';
 
 const {
   color: disabledColor,
@@ -80,9 +81,11 @@ const commonButtonStyles = css<StyledButtonProps>`
           ${hoverBorder ? `border: 1px solid ${hoverBorder};` : 'border: 1px solid transparent;'}
         }
       }
-      &&:focus {
-        border: 1px solid transparent;
-        outline: 2px solid ${outline};
+      /* Keyboard focus only. The offset leaves a page-colored gap between the ring and the
+         button, so the ring stays visible on filled variants whose fill is the ring color. */
+      &&:focus-visible {
+        outline: ${focusRingWidth} solid ${outline};
+        outline-offset: ${focusRingOffset};
       }
     `;
   }}
@@ -137,8 +140,8 @@ const commonButtonStyles = css<StyledButtonProps>`
   &:disabled {
     pointer-events: none;
   }
-  &&[aria-disabled='true']:focus {
-    outline: 2px solid ${disabledOutline};
+  &&[aria-disabled='true']:focus-visible {
+    outline-color: ${disabledOutline};
   }
 `;
 
