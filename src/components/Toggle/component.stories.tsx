@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBToggle from './component';
+import { expectHoverableTooltip } from '../../../.storybook/play/tooltip';
 import {
   TEXT_POSITIONS_VALUES,
   DEFAULT_TEXT_POSITION,
@@ -106,6 +107,9 @@ export const WithTooltip: Story = {
   args: {
     label: 'Enable',
     tooltipLabel: 'Extra information about this option',
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expectHoverableTooltip(canvas.getByText('Enable'), userEvent);
   },
 };
 /** Disabled toggle that stays keyboard-focusable so its tooltip can explain why the option is unavailable. */

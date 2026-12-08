@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import BBButton from './component';
+import { expectHoverableTooltip } from '../../../.storybook/play/tooltip';
 import {
   MdFavorite, MdMoreVert, MdSettings, MdCheckCircle, MdContentCopy, MdMic, MdMicOff,
 } from 'react-icons/md';
@@ -307,6 +308,9 @@ export const Circle: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await expectHoverableTooltip(canvas.getByRole('button', { name: 'Circle Default' }), userEvent);
+  },
 };
 
 /** Renders the icon-only `squared` layout across all available colors, each with a tooltip. */
