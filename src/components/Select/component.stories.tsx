@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBSelect from './component';
 import MenuItem from '@mui/material/MenuItem';
+import { expect, screen } from 'storybook/test';
 
 const meta = {
   title: 'BBBSelect',
@@ -34,11 +35,28 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     title: 'Choose an option',
-    children: (
-      <>
-        <MenuItem value="1">Option 1</MenuItem>
-        <MenuItem value="2">Option 2</MenuItem>
-      </>
-    ),
+    // MUI Select reads its options from its direct children, so they cannot sit in a Fragment.
+    children: [
+      <MenuItem key="1" value="1">Option 1</MenuItem>,
+      <MenuItem key="2" value="2">Option 2</MenuItem>,
+    ],
+  },
+};
+
+/** Open list with keyboard focus on an option, outlined so it stands out from the other options. */
+export const FocusedOption: Story = {
+  args: {
+    ...Default.args,
+    defaultValue: '1',
+  },
+  play: async ({ userEvent }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    // The list renders in a portal, outside the story canvas.
+    await screen.findByRole('listbox');
+    await userEvent.keyboard('{ArrowDown}');
+    const option = screen.getByRole('option', { name: 'Option 2' });
+    await expect(option).toHaveFocus();
+    await expect(option).toHaveStyle({ outlineStyle: 'solid', outlineWidth: '2px', outlineOffset: '-2px' });
   },
 };
