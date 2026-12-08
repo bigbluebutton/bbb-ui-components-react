@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBSelect guidelines
+
+## Accessibility
+
+Without a visible `title`, pass `ariaLabel`: it names the combobox (or the `<select>` in `native` mode), which screen readers and tests find by role and name.
+
+## Decisions
+
+- **`size="small"` is 2rem tall.** That is the height of the client's compact selects, such as the audio captions language picker, so they can move to BBBSelect without changing their rows. Rejected: reusing the 3.5rem default everywhere, because it does not fit toolbars and dense settings rows.
+- **`dataTest` goes on the root, and `${dataTest}-input` on the element users interact with.** Tests need both the block and the control, and the control differs between modes (the combobox, or the `<select>` in `native` mode). Rejected: one attribute on the root only, because tests would then select options through MUI's internal markup.
