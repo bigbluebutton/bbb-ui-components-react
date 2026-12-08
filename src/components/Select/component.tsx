@@ -19,6 +19,10 @@ function Select({
   size = DEFAULT_SIZE,
   id,
   labelId: providedLabelId,
+  dataTest,
+  native,
+  inputProps,
+  SelectDisplayProps,
   ...props
 }: SelectProps): JSX.Element {
   const generatedId = useId();
@@ -26,9 +30,12 @@ function Select({
   const titleId = title ? `select-label-${generatedId}` : undefined;
   // A consumer's labelId points at its own label; the title is still rendered and keeps its id.
   const labelId = providedLabelId ?? titleId;
+  // The `-input` attribute goes on the element users interact with: the <select> in native
+  // mode, the combobox otherwise.
+  const interactiveDataTest = dataTest ? { 'data-test': `${dataTest}-input` } : {};
 
   return (
-    <Styled.SelectContainer>
+    <Styled.SelectContainer data-test={dataTest}>
       {title && <Styled.Title id={titleId} htmlFor={selectId}>{title}</Styled.Title>}
       <Styled.SelectWrapper $size={size}>
         {icon && (
@@ -38,6 +45,9 @@ function Select({
         )}
         <Styled.Selector
           {...props}
+          native={native}
+          inputProps={native ? { ...interactiveDataTest, ...inputProps } : inputProps}
+          SelectDisplayProps={native ? SelectDisplayProps : { ...interactiveDataTest, ...SelectDisplayProps }}
           id={selectId}
           labelId={labelId}
           aria-label={ariaLabel}

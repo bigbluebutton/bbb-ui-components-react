@@ -18,6 +18,9 @@ export type SelectProps = MuiSelectProps & {
   /** Height of the select: 'medium' (3.5rem) or 'small' (2rem, for toolbars and compact rows). @default 'medium' */
   size?: SelectSize;
 
+  /** Value for the `data-test` attribute on the root; the `<select>` (in `native` mode) or the combobox gets `${dataTest}-input`. */
+  dataTest?: string;
+
   /** Accessible name for the select when a visible title is not present. */
   ariaLabel?: string;
 

@@ -35,6 +35,10 @@ const meta = {
       control: 'text',
       description: "The `id` of the element that labels the select; defaults to the title's id when `title` is set.",
     },
+    dataTest: {
+      control: 'text',
+      description: 'Value for the data-test attribute on the root; the `<select>` (in `native` mode) or the combobox gets `${dataTest}-input`.',
+    },
     children: {
       control: false,
       description: 'Option elements rendered inside the select.',
@@ -73,4 +77,20 @@ export const Small: Story = {
       <MenuItem value="2">Option 2</MenuItem>
     </BBBSelect>
   ),
+};
+
+/** Native select (`native`): a real `<select>` with `<option>` children, for long lists and mobile pickers. */
+export const Native: Story = {
+  args: {
+    native: true,
+    size: 'small',
+    ariaLabel: 'Choose an option',
+    defaultValue: '2',
+    children: (
+      <>
+        <option value="1">Option 1</option>
+        <option value="2">Option 2</option>
+      </>
+    ),
+  },
 };
