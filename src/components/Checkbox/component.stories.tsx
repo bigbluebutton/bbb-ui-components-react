@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBCheckbox from './component';
+import { expectHoverableTooltip } from '../../../.storybook/play/tooltip';
 import {
   LAYOUT_VALUES,
   DEFAULT_LAYOUT,
@@ -104,6 +105,9 @@ export const WithTooltip: Story = {
   args: {
     label: 'Checkbox with tooltip',
     tooltipLabel: 'Extra information about this option',
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expectHoverableTooltip(canvas.getByText('Checkbox with tooltip'), userEvent);
   },
 };
 

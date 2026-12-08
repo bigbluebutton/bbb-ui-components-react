@@ -63,6 +63,10 @@ import { BBBHint } from 'bbb-ui-components-react';
 <BBBHint hideCloseButton label="This hint cannot be manually dismissed." />
 ```
 
+### Focus After Closing
+
+Closing the hint from its close button moves focus to the next focusable element after the hint (or the last one before it when nothing follows), so keyboard and screen reader users aren't sent back to the top of the page. This only happens once the hint is gone and focus fell to the page body: to send focus somewhere else, focus that element in `onRequestClose`; a controlled hint that stays open keeps focus on its close button.
+
 ## Props
 
 | Property          | Type                             | Default | Description                                                                          |
