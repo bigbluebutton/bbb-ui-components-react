@@ -20,6 +20,14 @@ const meta = {
       control: 'text',
       description: 'Accessible name for the select when a visible title is not present.',
     },
+    id: {
+      control: 'text',
+      description: 'The `id` of the select (the `<select>` in `native` mode); auto-generated when omitted.',
+    },
+    labelId: {
+      control: 'text',
+      description: "The `id` of the element that labels the select; defaults to the title's id when `title` is set.",
+    },
     children: {
       control: false,
       description: 'Option elements rendered inside the select.',

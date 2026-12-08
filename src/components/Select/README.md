@@ -42,5 +42,7 @@ import { MdFilterList } from 'react-icons/md';
 | `title`       | `string`                               | `null`  | The text to be displayed as the label for the select input.                    |
 | `icon`        | `React.ReactNode`                      | `null`  | An optional icon to be displayed inside the select wrapper.                    |
 | `ariaLabel`   | `string`                               |         | The accessible name for the select input, used when a visible title is not present. |
+| `id`          | `string`                               | auto    | The `id` of the select (the `<select>` in `native` mode); auto-generated when omitted. |
+| `labelId`     | `string`                               | auto    | The `id` of the element that labels the select; defaults to the title's id when `title` is set. |
 | `children`    | `React.ReactNode`                      |         | The option elements (`MenuItem`) to be rendered inside the select.             |
 | `...props`    | `MuiSelectProps`                       |         | Any other props from Material-UI's Select will be passed down.                 |

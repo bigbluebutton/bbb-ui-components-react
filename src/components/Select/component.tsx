@@ -15,15 +15,19 @@ function Select({
   icon = null,
   children,
   ariaLabel,
+  id,
+  labelId: providedLabelId,
   ...props
 }: SelectProps): JSX.Element {
-  const id = useId();
-  const selectId = `select-${id}`;
-  const labelId = title ? `select-label-${id}` : undefined;
+  const generatedId = useId();
+  const selectId = id ?? `select-${generatedId}`;
+  const titleId = title ? `select-label-${generatedId}` : undefined;
+  // A consumer's labelId points at its own label; the title is still rendered and keeps its id.
+  const labelId = providedLabelId ?? titleId;
 
   return (
     <Styled.SelectContainer>
-      {title && <Styled.Title id={labelId} htmlFor={selectId}>{title}</Styled.Title>}
+      {title && <Styled.Title id={titleId} htmlFor={selectId}>{title}</Styled.Title>}
       <Styled.SelectWrapper>
         {icon && (
           <Styled.SelectorIcon>
