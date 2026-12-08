@@ -33,6 +33,9 @@ function Select({
   // The `-input` attribute goes on the element users interact with: the <select> in native
   // mode, the combobox otherwise.
   const interactiveDataTest = dataTest ? { 'data-test': `${dataTest}-input` } : {};
+  // MUI reads aria-label from inputProps and puts it on the combobox (or the native <select>);
+  // on the Select itself it would land on the wrapper div and leave the control unnamed.
+  const ariaLabelProps = ariaLabel ? { 'aria-label': ariaLabel } : {};
 
   return (
     <Styled.SelectContainer data-test={dataTest}>
@@ -46,11 +49,10 @@ function Select({
         <Styled.Selector
           {...props}
           native={native}
-          inputProps={native ? { ...interactiveDataTest, ...inputProps } : inputProps}
+          inputProps={{ ...(native ? interactiveDataTest : {}), ...ariaLabelProps, ...inputProps }}
           SelectDisplayProps={native ? SelectDisplayProps : { ...interactiveDataTest, ...SelectDisplayProps }}
           id={selectId}
           labelId={labelId}
-          aria-label={ariaLabel}
           IconComponent={MdExpandMore}
         >
           {children}

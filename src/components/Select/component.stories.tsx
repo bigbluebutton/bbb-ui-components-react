@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen } from 'storybook/test';
 import BBBSelect from './component';
 import MenuItem from '@mui/material/MenuItem';
 import { SIZE_VALUES, DEFAULT_SIZE } from './constants';
@@ -77,6 +78,13 @@ export const Small: Story = {
       <MenuItem value="2">Option 2</MenuItem>
     </BBBSelect>
   ),
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Choose an option' });
+    await userEvent.click(select);
+    // The menu is rendered in a portal, outside the story's canvas.
+    await userEvent.click(await screen.findByRole('option', { name: 'Option 2' }));
+    await expect(select).toHaveTextContent('Option 2');
+  },
 };
 
 /** Native select (`native`): a real `<select>` with `<option>` children, for long lists and mobile pickers. */
@@ -92,5 +100,11 @@ export const Native: Story = {
         <option value="2">Option 2</option>
       </>
     ),
+  },
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Choose an option' });
+    await expect(select).toHaveValue('2');
+    await userEvent.selectOptions(select, '1');
+    await expect(select).toHaveValue('1');
   },
 };
