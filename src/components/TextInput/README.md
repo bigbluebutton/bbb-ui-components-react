@@ -30,10 +30,12 @@ import { BBBTextInput } from 'bbb-ui-components-react';
 ## Props
 
 | Property      | Type                                              | Default | Description                                                              |
-| ------------- | ------------------------------------------------- | ------- | ---------------------------------------------------------------------- |
-| `label`       | `string`                                          |         | The label to be displayed above the input field.                       |
+| ------------- | ------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `label`       | `string`                                          |         | Visible `<label>` linked to the input (its accessible name).             |
+| `helperText`  | `string`                                          |         | Text displayed below the input, linked to it with `aria-describedby`.    |
+| `error`       | `boolean`                                         |         | If `true`, shows the error state and sets `aria-invalid` on the input.   |
 | `placeholder` | `string`                                          |         | The placeholder text to be displayed when the input is empty.          |
 | `disabled`    | `boolean`                                         | `false` | If `true`, the input field will be disabled.                           |
 | `inputRef`    | `React.Ref<HTMLInputElement>`                     |         | A ref to be forwarded to the underlying `input` element.               |
 | `onChange`    | `(event: React.ChangeEvent<HTMLInputElement>) => void` |         | Callback fired when the value is changed.                              |
-| `...props`    | `any`                                             |         | Any other props will be passed down to the underlying `input` element. |
+| `...props`    | `TextFieldProps`                                  |         | Any other props are passed down to Material-UI's `TextField`.            |
