@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBSpinner from './component';
 import { COLOR_VALUES, DEFAULT_ARIA_LABEL, DEFAULT_COLOR } from './constants';
 import { colorBrand1, colorWhite } from '../../stylesheets/palette';

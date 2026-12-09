@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { MdTimer, MdAvTimer } from 'react-icons/md';
 import BBBSegmentedControl from './component';
 import { SegmentedControlProps } from './types';
