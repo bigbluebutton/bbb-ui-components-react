@@ -84,6 +84,8 @@ import { BBBSlider } from 'bbb-ui-components-react';
   `getAriaValueText` so screen readers announce what the user sees.
 - Keyboard support comes from MUI: arrows move by `step`, Page Up/Page Down jump, Home/End go to
   the ends.
+- A thumb focused with the keyboard gets a 2px `colorBrand1` outline, 2px away from it, on top of
+  the hover halo, so focus stays visible against the page.
 
 ## Testing
 
