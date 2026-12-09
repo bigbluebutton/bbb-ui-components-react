@@ -192,6 +192,7 @@ function Button(props: ButtonProps): JSX.Element {
         helperOnClick = null,
       } = props;
       const testId = dataTest || `${LAYOUTS.STACKED}-button-${id || label || 'default'}`;
+      const helperName = [accessibilityProps['aria-label'], 'helper'].filter(Boolean).join(' ');
 
       return (
         <Styled.ButtonWrapper
@@ -200,49 +201,58 @@ function Button(props: ButtonProps): JSX.Element {
           data-test={testId}
           $layout={layout}
         >
-          <Styled.Button
-            id={id}
-            type={type}
-            onClick={handleClick}
-            onKeyDown={onKeyDown}
-            {...accessibilityProps}
-            $color={color}
-            $variant={variant}
-            $size={size}
-            $layout={layout}
-            $pressed={pressed}
-            {...disabledProps}
-          >
-            {!hideHelperIcon && (
-              <Styled.HelperIconContainer
-                // Add this property only when there is a onClick function for the auxiliary icon.
-                // It controls whether the auxiliary button is going to have an independent hover state.
-                {...(helperOnClick && { 'data-is-aux-icon': true })}
-                {...(helperOnClick && { 'aria-label': accessibilityProps['aria-label'] + ' helper' })}
-                {...(helperOnClick && { role: "button" })}
-                $hover={helperOnClick !== null && !disabled}
+          {/* The clickable helper is a sibling of the main button, not a child: a control nested
+              in a <button> gets no Tab stop and is announced as part of the main button. The
+              frame positions it over the main button's corner. */}
+          <Styled.ButtonFrame>
+            <Styled.Button
+              id={id}
+              type={type}
+              onClick={handleClick}
+              onKeyDown={onKeyDown}
+              {...accessibilityProps}
+              $color={color}
+              $variant={variant}
+              $size={size}
+              $layout={layout}
+              $pressed={pressed}
+              {...disabledProps}
+            >
+              {!hideHelperIcon && !helperOnClick && (
+                <Styled.HelperIconContainer>
+                  <Styled.HelperIcon>{helperIcon}</Styled.HelperIcon>
+                </Styled.HelperIconContainer>
+              )}
+              {isFeedbackVisible ? (
+                <Styled.IconWrapper>
+                  <Styled.FeedbackContent role="status" aria-live="polite">
+                    {feedbackContent}
+                  </Styled.FeedbackContent>
+                </Styled.IconWrapper>
+              ) : (icon && <Styled.IconWrapper>{icon}</Styled.IconWrapper>)}
+              {tooltipDescription}
+            </Styled.Button>
+            {!hideHelperIcon && helperOnClick && (
+              <Styled.HelperButton
+                type="button"
+                data-test={`${testId}-helper`}
+                data-is-aux-icon
+                aria-label={helperName}
+                disabled={disabled}
+                onClick={(event) => {
+                  helperOnClick(event);
+                  // Kept from when the helper sat inside the main button: its clicks still do not
+                  // reach the consumer's ancestors.
+                  event.stopPropagation();
+                }}
                 $color={color}
                 $variant={variant}
-                onClick={(event) => {
-                  if (helperOnClick && !disabled) {
-                    helperOnClick(event);
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }
-                }}
+                $pressed={pressed}
               >
                 <Styled.HelperIcon>{helperIcon}</Styled.HelperIcon>
-              </Styled.HelperIconContainer>
+              </Styled.HelperButton>
             )}
-            {isFeedbackVisible ? (
-              <Styled.IconWrapper>
-                <Styled.FeedbackContent role="status" aria-live="polite">
-                  {feedbackContent}
-                </Styled.FeedbackContent>
-              </Styled.IconWrapper>
-            ) : (icon && <Styled.IconWrapper>{icon}</Styled.IconWrapper>)}
-            {tooltipDescription}
-          </Styled.Button>
+          </Styled.ButtonFrame>
           <Styled.ButtonText id={defaultLabelId}>{label}</Styled.ButtonText>
         </Styled.ButtonWrapper>
       );
