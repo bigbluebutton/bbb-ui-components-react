@@ -4,7 +4,7 @@ import {
   colorSuccess, colorWarning, colorError, colorErrorDark,
   colorBackgroundWhite, colorBackgroundLight, colorBackgroundBlue,
   colorBorderDefault, colorBorderSelected, colorBorderError, colorBorderFocusRing,
-  colorTextDefault, colorTextSecondary,
+  colorTextDefault, colorTextSecondary, colorTextSuccess,
   colorIconDefault, colorIconBlue, colorIconWhite, colorIconDefaultDark,
   colorHoverDark, colorHoverLight, colorHoverNeutral,
   colorOverlay,
@@ -50,6 +50,7 @@ export const colors = {
   text: {
     default: colorTextDefault,
     secondary: colorTextSecondary,
+    success: colorTextSuccess,
     /** @deprecated Use colors.text.secondary. */
     light: colorTextSecondary,
   },

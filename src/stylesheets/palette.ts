@@ -56,6 +56,9 @@ export const colorBorderFocusRing = 'var(--color-border-focus-ring, rgba(29, 101
 // Text colors
 export const colorTextDefault = `var(--color-text-default, ${colorDarkGray})`;
 export const colorTextSecondary = `var(--color-text-secondary, ${colorNeutral1})`;
+// Success text on light surfaces (5.05:1 on white, 4.67:1 on colorLightGray). Neither colorSuccess
+// (fills only) nor colorSuccessDark (fills with white glyphs, icons) reaches the 4.5:1 text needs
+export const colorTextSuccess = 'var(--color-text-success, #1A7F42)';
 /** @deprecated Use colorTextSecondary. */
 export const colorTextLight = colorTextSecondary;
 
