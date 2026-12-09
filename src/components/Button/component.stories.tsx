@@ -125,6 +125,11 @@ const meta = {
       description: `Click handler for the helper/auxiliary icon (\`helperIcon\`), triggering a secondary action separate from \`onClick\`. Only relevant in the 'stacked' layout, where it makes the helper its own button, reachable with Tab and operable with Enter and Space.`,
       table: { defaultValue: { summary: 'null' } },
     },
+    helperAriaLabel: {
+      control: 'text',
+      description: `Accessible name of the clickable helper, naming its action (e.g. "More options"); used only with \`helperOnClick\`. Defaults to the button's \`ariaLabel\` or \`label\` followed by "helper".`,
+      table: { defaultValue: { summary: '`${ariaLabel || label} helper`' } },
+    },
     onClick: {
       control: false,
       description: `Main click handler for the button. Called when the primary area is activated (click or Enter/Space). Works across all layouts; for 'stacked' layout this is the main action, separate from \`helperOnClick\`.`,
@@ -282,11 +287,12 @@ export const StackedWithHelperClick: Story = {
     icon: <MdFavorite size="1.5rem" />,
     helperIcon: <MdMoreVert fontSize="small" />,
     helperOnClick: fn(),
+    helperAriaLabel: 'More options',
     onClick: fn(),
   },
   play: async ({ args, canvas, userEvent }) => {
     const mainButton = canvas.getByRole('button', { name: 'Main Action' });
-    const helperButton = canvas.getByRole('button', { name: 'Main Action helper' });
+    const helperButton = canvas.getByRole('button', { name: 'More options' });
 
     await userEvent.tab();
     await expect(mainButton).toHaveFocus();

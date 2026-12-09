@@ -190,9 +190,10 @@ function Button(props: ButtonProps): JSX.Element {
         helperIcon = <MdSettings fontSize="small" />,
         hideHelperIcon = false,
         helperOnClick = null,
+        helperAriaLabel,
       } = props;
       const testId = dataTest || `${LAYOUTS.STACKED}-button-${id || label || 'default'}`;
-      const helperName = [accessibilityProps['aria-label'], 'helper'].filter(Boolean).join(' ');
+      const helperName = helperAriaLabel || [accessibilityProps['aria-label'], 'helper'].filter(Boolean).join(' ');
 
       return (
         <Styled.ButtonWrapper

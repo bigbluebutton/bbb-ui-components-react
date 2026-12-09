@@ -182,6 +182,9 @@ type StackedLayoutProps = BaseButtonProps & {
 
   /** Click handler for the helper icon, triggering a secondary action separate from `onClick`; makes the helper its own button, reachable with Tab and operable with Enter and Space. @default null */
   helperOnClick?: React.MouseEventHandler<HTMLDivElement | HTMLButtonElement>;
+
+  /** Accessible name of the clickable helper, naming its action (e.g. "More options"); used only with `helperOnClick`. @default `${ariaLabel || label} helper` */
+  helperAriaLabel?: string;
 };
 
 type CircleLayoutProps = BaseButtonProps & {
