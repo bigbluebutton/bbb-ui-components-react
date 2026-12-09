@@ -98,6 +98,10 @@ import { BBBToast } from 'bbb-ui-components-react';
 />
 ```
 
+A toast with `actionLabel` doesn't close on its own: `autoClose` defaults to `false` for it, so keyboard and screen reader users have time to reach the action. Pass an explicit `autoClose` to close it after a delay anyway.
+
+The component can't tell when `onClick` or buttons inside `content` are the only way to do something, so those toasts keep the 5-second default. Pass `autoClose={false}` when they are.
+
 ### Rich Content
 
 `content` takes an arbitrary node, so links, buttons and inline media all render. Use it when a notification needs more than one action — for example a confirmation toast with both a cancel and a confirm button, which `actionLabel` alone does not cover.
@@ -147,7 +151,7 @@ import { BBBToast } from 'bbb-ui-components-react';
 | `clickAriaLabel` | `string`                                                    |             | The accessible name for the `onClick` action, overriding the `message` text; needed when `onClick` is set without a `message`, else the `content` text is used. |
 | `actionLabel`    | `string`                                                    |             | The label for an optional action button rendered below the content.                              |
 | `onActionClick`  | `React.MouseEventHandler<HTMLButtonElement>`                |             | A handler for the action button; only used when `actionLabel` is set.                            |
-| `autoClose`      | `number \| false`                                           | `5000`      | The auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually. |
+| `autoClose`      | `number \| false`                                           | `false` with `actionLabel`, otherwise `5000` | The auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually. |
 | `paused`         | `boolean`                                                   | `false`     | Pauses the `autoClose` countdown from outside, on top of the card's own pause on hover and focus (e.g. while a toast engine's stack is hovered). |
 | `hideProgressBar` | `boolean`                                                  | `false`     | Hides the bar at the bottom of the card that counts down `autoClose`; never shown when `autoClose` is `false`. |
 | `hideCloseButton` | `boolean`                                                  | `false`     | Hides the close (X) button, for toasts that shouldn't be manually dismissed.                     |
@@ -269,7 +273,7 @@ These live-region attributes can be overridden through the rest props, for when 
 
 With `onClick`, the click is exposed as a real button wrapping `message` (or a visually hidden one named by `clickAriaLabel` when there is no message), so it is announced as a button, reachable with Tab and activated with Enter or Space. See [Clickable Toast](#clickable-toast).
 
-The `autoClose` countdown pauses while the card is hovered or has focus inside it, so it never disappears under someone reading it or reaching for one of its buttons.
+The `autoClose` countdown pauses while the card is hovered or has focus inside it, so it never disappears under someone reading it or reaching for one of its buttons. Focus never moves to the card on its own, though, so toasts with an action stay open by default (see [Toast With an Action](#toast-with-an-action)).
 
 The close button's accessible name defaults to the English `'Close'`; pass `closeButtonAriaLabel` with a translated string in localized apps.
 
