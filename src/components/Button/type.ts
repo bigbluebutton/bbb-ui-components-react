@@ -57,10 +57,10 @@ type LabelOverflowType = typeof LABEL_OVERFLOW_VALUES[number];
 type TooltipPlacementType = typeof TOOLTIP_PLACEMENT_VALUES[number];
 type ButtonType = typeof TYPE_VALUES[number];
 
-export interface StyledHelperIconContainer {
-  $hover: boolean;
+export interface StyledHelperButtonProps {
   $variant: VariantType;
   $color: ColorType;
+  $pressed?: boolean;
 }
 
 export interface StyledButtonWrapperProps {
@@ -180,8 +180,11 @@ type StackedLayoutProps = BaseButtonProps & {
   /** Hides the helper icon entirely when true. @default false */
   hideHelperIcon?: boolean;
 
-  /** Click handler for the helper icon, triggering a secondary action separate from `onClick`. @default null */
-  helperOnClick?: React.MouseEventHandler<HTMLDivElement>;
+  /** Click handler for the helper icon, triggering a secondary action separate from `onClick`; makes the helper its own button, reachable with Tab and operable with Enter and Space. @default null */
+  helperOnClick?: React.MouseEventHandler<HTMLDivElement | HTMLButtonElement>;
+
+  /** Accessible name of the clickable helper, naming its action (e.g. "More options"); used only with `helperOnClick`. @default `${ariaLabel || label} helper` */
+  helperAriaLabel?: string;
 };
 
 type CircleLayoutProps = BaseButtonProps & {
