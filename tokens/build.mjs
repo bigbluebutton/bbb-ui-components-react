@@ -1,4 +1,5 @@
 // Style Dictionary build: tokens/tokens.json -> src/stylesheets/{palette,sizing,typography,colors}.ts
+import fs from 'node:fs';
 import path from 'node:path';
 import StyleDictionary from 'style-dictionary';
 
@@ -7,6 +8,13 @@ const here = import.meta.dirname;
 const NS = 'org.bigbluebutton';
 const ext = (token) => token.$extensions?.[NS] ?? {};
 const MODULES = { color: 'palette', spacing: 'sizing', border: 'sizing', font: 'typography' };
+
+const source = path.join(here, 'tokens.json');
+const tokens = JSON.parse(fs.readFileSync(source, 'utf8'));
+
+// Style Dictionary drops a token that no file picks up without a warning.
+const unmapped = Object.keys(tokens).filter((g) => !g.startsWith('$') && g !== 'palette' && !MODULES[g]);
+if (unmapped.length) throw new Error(`No output file for token group ${unmapped.join(', ')}: add it to MODULES`);
 
 // color.brand.1 -> colorBrand1, spacing.xx-large -> spacingXXLarge (lodash camelCase would give spacingXxLarge)
 StyleDictionary.registerTransform({
@@ -96,7 +104,7 @@ StyleDictionary.registerFormat({
 const valueTransforms = ['bbb/color/css', 'bbb/dimension', 'bbb/fontWeight', 'bbb/css-var-chain'];
 
 const sd = new StyleDictionary({
-  source: [path.join(here, 'tokens.json')],
+  source: [source],
   usesDtcg: true,
   // A failed transform is only a warning by default, and the output gets `[object Object]`.
   log: { warnings: 'error', verbosity: 'verbose' },
