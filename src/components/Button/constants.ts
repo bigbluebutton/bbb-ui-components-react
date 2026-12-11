@@ -102,7 +102,7 @@ const CSS_COLOR_PROPERTIES: CSSColorPropertiesType = {
     },
     neutral: {
       color: colorGray,
-      background: colorWhite,
+      background: colorBackgroundWhite,
       border: false,
       hoverColor: colorGray,
       hoverBackground: colorBrandAux,
@@ -131,7 +131,7 @@ const CSS_COLOR_PROPERTIES: CSSColorPropertiesType = {
     },
     neutral: {
       color: colorGray,
-      background: colorWhite,
+      background: colorBackgroundWhite,
       border: false,
       hoverColor: colorGray,
       hoverBackground: colorBrandAux,
@@ -162,7 +162,7 @@ const CSS_COLOR_PROPERTIES: CSSColorPropertiesType = {
     },
     neutral: {
       color: colorGray,
-      background: colorWhite,
+      background: colorBackgroundWhite,
       border: false,
       hoverColor: colorGray,
       hoverBackground: colorBrandAux,
