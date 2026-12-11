@@ -112,7 +112,7 @@ StyleDictionary.registerFormat({
       (groups[group] ??= []).push(`${deprecated(t, dictionary, (r) => `colors.${ext(r).colorsKey}`, '    ')}    ${key}: ${t.name},`);
     }
     const body = Object.entries(groups).map(([g, lines]) => `  ${g}: {\n${lines.join('\n')}\n  },`).join('\n');
-    return `${header}import {\n  ${used.map((t) => t.name).join(', ')},\n} from './palette';\n\n`
+    return `${header}import {\n  ${used.map((t) => t.name).join(', ')},\n} from './${MODULES.color}';\n\n`
       + `export const colors = {\n${body}\n} as const;\n\nexport type Colors = typeof colors;\n`;
   },
 });
@@ -129,7 +129,7 @@ const sd = new StyleDictionary({
       transforms: ['bbb/name/ts', ...valueTransforms],
       buildPath: path.join(here, '../src/stylesheets/'),
       files: [
-        ...['palette', 'sizing', 'typography'].map((m) => ({
+        ...[...new Set(Object.values(MODULES))].map((m) => ({
           destination: `${m}.ts`,
           format: 'bbb/ts/module',
           filter: (t) => MODULES[t.path[0]] === m && !ext(t).internal,
