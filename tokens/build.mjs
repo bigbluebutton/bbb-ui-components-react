@@ -16,6 +16,22 @@ const tokens = JSON.parse(fs.readFileSync(source, 'utf8'));
 const unmapped = Object.keys(tokens).filter((g) => !g.startsWith('$') && g !== 'palette' && !MODULES[g]);
 if (unmapped.length) throw new Error(`No output file for token group ${unmapped.join(', ')}: add it to MODULES`);
 
+// A host that does not set a CSS var must get the same fallback for it from every token.
+const leaves = (node, p = []) => ('$value' in node ? [[p, node]]
+  : Object.entries(node).filter(([k]) => !k.startsWith('$')).flatMap(([k, v]) => leaves(v, [...p, k])));
+const fallbacks = new Map();
+for (const [p, token] of leaves(tokens)) {
+  const base = ext(token).cssVars?.at(-1);
+  // An alias to another semantic token ends its chain in that token, not in its own cssVars.
+  if (!base || (typeof token.$value === 'string' && token.$value.startsWith('{color.'))) continue;
+  const value = JSON.stringify(token.$value);
+  const seen = fallbacks.get(base);
+  if (seen && seen.value !== value) {
+    throw new Error(`${base} falls back to ${value} in ${p.join('.')} but to ${seen.value} in ${seen.path}`);
+  }
+  fallbacks.set(base, { value, path: p.join('.') });
+}
+
 // color.brand.1 -> colorBrand1, spacing.xx-large -> spacingXXLarge (lodash camelCase would give spacingXxLarge)
 StyleDictionary.registerTransform({
   name: 'bbb/name/ts',
@@ -116,9 +132,9 @@ const sd = new StyleDictionary({
         ...['palette', 'sizing', 'typography'].map((m) => ({
           destination: `${m}.ts`,
           format: 'bbb/ts/module',
-          filter: (t) => MODULES[t.path[0]] === m,
+          filter: (t) => MODULES[t.path[0]] === m && !ext(t).internal,
         })),
-        { destination: 'colors.ts', format: 'bbb/ts/colors', filter: (t) => t.path[0] === 'color' },
+        { destination: 'colors.ts', format: 'bbb/ts/colors', filter: (t) => t.path[0] === 'color' && !ext(t).internal },
       ],
     },
   },
