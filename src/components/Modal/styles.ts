@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import ReactModal, { Styles } from 'react-modal';
 import * as React from 'react';
 import { spacingLarge, spacingMedium, spacingSmallMedium, borderRadiusDefault } from '../../stylesheets/sizing';
-import { colorWhite, colorOverlay } from '../../stylesheets/palette';
+import { colorBackgroundWhite, colorOverlay } from '../../stylesheets/palette';
 import { BBBTypography } from '../Typography';
 import { StyledModalBodyProps, StyledModalFooterProps } from './types';
 
@@ -77,11 +77,11 @@ export const ModalFooter = styled.div<StyledModalFooterProps>`
     `
       position: sticky;
       bottom: 0;
-      background-color: ${colorWhite};
+      background-color: ${colorBackgroundWhite};
     `}
 `;
 
 // Background lives in a class instead of the inline `style` so the BBB dark theme and consumers can override it.
 export const Modal = styled(ReactModal)`
-  background: ${colorWhite};
+  background: ${colorBackgroundWhite};
 `;
