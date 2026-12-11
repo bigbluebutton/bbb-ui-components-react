@@ -14,7 +14,7 @@ Done once with a pilot of three components, so the steps are known to work.
 1. Needs Claude Code with the Artifact tool and the "Design System" artifact type on the designer's account. If either is missing, stop and say so.
 2. Start from the "Design System" type, in its "from code" mode, and follow the type's own instructions for the file formats. If the designer gives the link of an existing one, update it instead of creating another.
 3. Feed it from this repo:
-   - Tokens from `tokens/tokens.json`: the `hex` of each color and the rem values. The type takes no `var()`, so put each token's CSS variable chain (`$extensions.org.bigbluebutton.cssVars`) in its note.
+   - Tokens from `tokens/tokens.json`: the `hex` of each color and the rem values. The type takes no `var()`, so put each token's full CSS variable chain in its note: its own `$extensions.org.bigbluebutton.cssVars`, then those of the token its `$value` aliases, until a `palette` value. Tokens marked `internal` are not exported; they hold a variable's fallback for the tokens that alias them.
    - Components from the built library (`npm run build`), bundled as one browser script with React as a global, so the previews run the real code.
    - Usage rules from each component's docs page, `AGENTS.md` and the props in the Storybook manifest (`npx storybook tools docs show --id <component>`).
 4. Keep it in code mode (read-only page): it is a copy, regenerated from the repo. After each release, update it the same way (`/design-sync` in Claude Code).
