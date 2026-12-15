@@ -59,10 +59,13 @@ const [query, setQuery] = useState('');
 | `onClear` | `() => void` | — | Called when the clear button is clicked (optional override) |
 | `debounce` | `number` | `500` | Debounce delay in ms applied to `onSearch` |
 | `isLoading` | `boolean` | `false` | Shows a spinner and hides the clear button |
+| `maxLength` | `number` | — | Maximum number of characters the input accepts |
 | `disabled` | `boolean` | `false` | Disables the input |
 | `autoFocus` | `boolean` | `false` | Focuses the input on mount |
 | `inputRef` | `React.Ref<HTMLInputElement>` | — | Ref forwarded to the `<input>` element |
+| `dataTest` | `string` | — | `data-test` attribute for the root; the search input gets `${dataTest}-input` |
 | `aria-label` | `string` | `placeholder` | Accessible label (falls back to `placeholder`) |
+| `clearButtonAriaLabel` | `string` | `'Clear search'` | Accessible name of the clear button; pass a translated string |
 
 ## Behavior Notes
 
