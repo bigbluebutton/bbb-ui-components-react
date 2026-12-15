@@ -11,6 +11,7 @@ import {
   fontSizeBig, fontSizeDefault, fontSizeSmall, fontSizeXSmall,
   fontWeightLight,
 } from '../../stylesheets/typography';
+import { focusRingReach } from '../../stylesheets/focus';
 import {
   StyledCardActionProps, StyledIconBadgeProps, StyledProgressBarProps, StyledTextProps,
   StyledToastProps,
@@ -85,9 +86,6 @@ export const Container = styled.div<StyledToastProps>`
 // Giving the badge and the title row the same band centers them on one line at any size.
 const titleRowHeight = '2.375rem';
 
-// The width of BBButton's focus outline, which is drawn outside its box.
-const focusRingWidth = '2px';
-
 // The icon owns a full-height section of its own on the left; inside it, the badge is
 // centered on the title row so it stays on the title's line as content grows.
 export const IconSection = styled.div`
@@ -117,8 +115,8 @@ export const Body = styled.div`
   /* As a scroll container this clips whatever overflows it, including the focus ring of
      the close button, which spans the full height of the title row. The padding leaves
      room for the ring and the negative margin cancels it out of the layout. */
-  padding: ${focusRingWidth};
-  margin: -${focusRingWidth};
+  padding: ${focusRingReach};
+  margin: calc(-1 * ${focusRingReach});
 `;
 
 // The close button shares this row with the title only, so it stays on the title's line

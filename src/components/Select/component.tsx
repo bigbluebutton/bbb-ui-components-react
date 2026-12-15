@@ -15,11 +15,18 @@ function Select({
   icon = null,
   children,
   ariaLabel,
+  MenuProps,
   ...props
 }: SelectProps): JSX.Element {
   const id = useId();
   const selectId = `select-${id}`;
   const labelId = title ? `select-label-${id}` : undefined;
+  // The library style goes first, so a consumer's `MenuProps.sx` can still override it.
+  // `false` is MUI's "no style" entry for when the consumer passes no `sx`.
+  const menuSx = [
+    Styled.menuSx,
+    ...(Array.isArray(MenuProps?.sx) ? MenuProps.sx : [MenuProps?.sx ?? false]),
+  ];
 
   return (
     <Styled.SelectContainer>
@@ -36,6 +43,7 @@ function Select({
           labelId={labelId}
           aria-label={ariaLabel}
           IconComponent={MdExpandMore}
+          MenuProps={{ ...MenuProps, sx: menuSx }}
         >
           {children}
         </Styled.Selector>
