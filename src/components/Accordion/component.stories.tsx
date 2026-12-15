@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import BBBAccordion from './component';
 import {
   TOOLTIP_PLACEMENT_VALUES,
@@ -106,5 +107,42 @@ export const WithRightAlignedButtonHeader: Story = {
         <Typography>Accordion content goes here.</Typography>
       </div>
     ),
+  },
+};
+
+/** Content with a focusable control: collapsed it is out of the tab order and the accessibility tree, expanded it is reachable with Tab. */
+export const WithFocusableContent: Story = {
+  args: {
+    title: 'Accordion with an action',
+    children: (
+      <div style={{ padding: '1rem' }}>
+        <Typography>Content with an action inside.</Typography>
+        <button type="button">Inner action</button>
+      </div>
+    ),
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const header = canvas.getByRole('button', { name: /Accordion with an action/ });
+    const innerAction = canvas.getByText('Inner action');
+    await expect(header).toHaveAttribute('aria-controls');
+    const content = canvasElement.querySelector(`#${CSS.escape(header.getAttribute('aria-controls')!)}`);
+
+    await expect(content).toContainElement(innerAction);
+    await expect(header).toHaveAttribute('aria-expanded', 'false');
+    await expect(content).not.toBeVisible();
+    header.focus();
+    await userEvent.tab();
+    await expect(document.activeElement).toBe(document.body);
+
+    await userEvent.click(header);
+    await expect(header).toHaveAttribute('aria-expanded', 'true');
+    await expect(content).toBeVisible();
+    header.focus();
+    await userEvent.tab();
+    await expect(innerAction).toHaveFocus();
+
+    await userEvent.click(header);
+    await expect(header).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(content).not.toBeVisible());
   },
 };

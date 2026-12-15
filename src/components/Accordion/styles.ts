@@ -65,10 +65,16 @@ export const TitleText = styled.span`
   text-overflow: ellipsis;
 `;
 
+const TRANSITION_DURATION = '0.3s';
+
 export const AccordionContent = styled.div<StyledAccordionContent>`
   max-height: ${({ $expanded, $scrollHeight }) =>
     $expanded ? `${$scrollHeight}px` : '0'};
   overflow: hidden;
-  transition: max-height 0.3s ease-in-out;
+  /* visibility (not display/hidden) keeps scrollHeight measurable; delayed on collapse so the height animates first. */
+  visibility: ${({ $expanded }) => ($expanded ? 'visible' : 'hidden')};
+  transition:
+    max-height ${TRANSITION_DURATION} ease-in-out,
+    visibility 0s linear ${({ $expanded }) => ($expanded ? '0s' : TRANSITION_DURATION)};
   padding: 0px 1rem;
 `;

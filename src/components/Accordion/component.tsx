@@ -1,4 +1,4 @@
-import React, { JSX, useState, useRef } from 'react';
+import React, { JSX, useId, useState, useRef } from 'react';
 import { AccordionProps } from './types';
 import * as Styled from './styles';
 import { MdExpandMore } from 'react-icons/md';
@@ -27,10 +27,13 @@ function Accordion({
 }: AccordionProps): JSX.Element {
   const [isExpanded, setIsExpanded] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const contentId = useId();
 
   const expandButton = (
     <Styled.ExpandButton
       onClick={() => setIsExpanded((current) => !current)}
+      aria-expanded={isExpanded}
+      aria-controls={contentId}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       aria-describedby={ariaDescribedBy}
@@ -57,6 +60,7 @@ function Accordion({
         expandButton
       )}
       <Styled.AccordionContent
+        id={contentId}
         ref={contentRef}
         $expanded={isExpanded}
         $scrollHeight={contentRef.current?.scrollHeight || 0}

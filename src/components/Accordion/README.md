@@ -49,6 +49,10 @@ import { MdEdit } from 'react-icons/md';
 </BBBAccordion>
 ```
 
+## Accessibility
+
+The header button exposes `aria-expanded` and `aria-controls`. While collapsed, the content is removed from the tab order and hidden from screen readers.
+
 ## Props
 
 | Property               | Type                                   | Default     | Description                                                                    |
