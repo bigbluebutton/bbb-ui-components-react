@@ -239,194 +239,57 @@
               }
             ]
           },
-          "checkedIcon": {
-            "name": "checkedIcon",
+          "className": {
+            "name": "className",
             "required": false,
             "type": {
-              "name": "ReactNode"
+              "name": "string"
             },
-            "description": "The icon to display when the component is checked.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
             },
             "declarations": [
               {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
               }
             ]
           },
-          "classes": {
-            "name": "classes",
+          "style": {
+            "name": "style",
             "required": false,
             "type": {
-              "name": "Partial<SwitchClasses>"
+              "name": "CSSProperties"
             },
-            "description": "Override or extend the styles applied to the component.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
             },
             "declarations": [
               {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "color": {
-            "name": "color",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
-              "value": [
-                {
-                  "value": "\"default\""
-                },
-                {
-                  "value": "\"error\""
-                },
-                {
-                  "value": "\"info\""
-                },
-                {
-                  "value": "\"primary\""
-                },
-                {
-                  "value": "\"secondary\""
-                },
-                {
-                  "value": "\"success\""
-                },
-                {
-                  "value": "\"warning\""
-                }
-              ]
-            },
-            "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
-            "defaultValue": {
-              "value": "'primary'"
-            },
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
               {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "disabled": {
-            "name": "disabled",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "If `true`, the component is disabled.",
-            "defaultValue": {
-              "value": "false"
-            },
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
               {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "icon": {
-            "name": "icon",
-            "required": false,
-            "type": {
-              "name": "ReactNode"
-            },
-            "description": "The icon to display when the component is unchecked.",
-            "defaultValue": null,
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "size": {
-            "name": "size",
-            "required": false,
-            "type": {
-              "name": "enum",
-              "raw": "\"medium\" | \"small\"",
-              "value": [
-                {
-                  "value": "\"medium\""
-                },
-                {
-                  "value": "\"small\""
-                }
-              ]
-            },
-            "description": "The size of the component.\n`small` is equivalent to the dense switch styling.",
-            "defaultValue": {
-              "value": "'medium'"
-            },
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "sx": {
-            "name": "sx",
-            "required": false,
-            "type": {
-              "name": "SxProps<Theme> | undefined"
-            },
-            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
-            "defaultValue": null,
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-              }
-            ]
-          },
-          "value": {
-            "name": "value",
-            "required": false,
-            "type": {
-              "name": "unknown"
-            },
-            "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
-            "defaultValue": null,
-            "parent": {
-              "name": "SwitchProps",
-              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "SwitchProps",
-                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
               }
             ]
           },
@@ -706,57 +569,194 @@
               }
             ]
           },
-          "className": {
-            "name": "className",
+          "checkedIcon": {
+            "name": "checkedIcon",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "ReactNode"
             },
-            "description": "",
+            "description": "The icon to display when the component is checked.",
             "defaultValue": null,
             "parent": {
-              "name": "CommonProps",
-              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
             },
             "declarations": [
               {
-                "name": "CommonProps",
-                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
               }
             ]
           },
-          "style": {
-            "name": "style",
+          "classes": {
+            "name": "classes",
             "required": false,
             "type": {
-              "name": "CSSProperties"
+              "name": "Partial<SwitchClasses>"
             },
-            "description": "",
+            "description": "Override or extend the styles applied to the component.",
             "defaultValue": null,
             "parent": {
-              "name": "CommonProps",
-              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
             },
             "declarations": [
               {
-                "name": "CommonProps",
-                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-              },
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
               {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              },
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
               {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon to display when the component is unchecked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The size of the component.\n`small` is equivalent to the dense switch styling.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "node_modules/@mui/material/Switch/Switch.d.ts"
               }
             ]
           },
@@ -1138,136 +1138,30 @@
             }
           }
         },
-        "checkedIcon": {
-          "name": "checkedIcon",
-          "description": "The icon to display when the component is checked.",
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
           "type": {
             "required": false,
             "name": "other",
-            "value": "ReactNode"
+            "value": "CSSProperties"
           },
           "table": {
             "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "classes": {
-          "name": "classes",
-          "description": "Override or extend the styles applied to the component.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Partial<SwitchClasses>"
-          },
-          "table": {
-            "type": {
-              "summary": "Partial<SwitchClasses>"
-            }
-          }
-        },
-        "color": {
-          "name": "color",
-          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
-          "type": {
-            "required": false,
-            "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
-            "name": "enum",
-            "value": [
-              "default",
-              "error",
-              "info",
-              "primary",
-              "secondary",
-              "success",
-              "warning"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\""
-            },
-            "defaultValue": {
-              "summary": "'primary'"
-            }
-          }
-        },
-        "disabled": {
-          "name": "disabled",
-          "description": "If `true`, the component is disabled.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "icon": {
-          "name": "icon",
-          "description": "The icon to display when the component is unchecked.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "size": {
-          "name": "size",
-          "description": "The size of the component.\n`small` is equivalent to the dense switch styling.",
-          "type": {
-            "required": false,
-            "raw": "\"medium\" | \"small\"",
-            "name": "enum",
-            "value": [
-              "medium",
-              "small"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"medium\" | \"small\""
-            },
-            "defaultValue": {
-              "summary": "'medium'"
-            }
-          }
-        },
-        "sx": {
-          "name": "sx",
-          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "SxProps<Theme> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "SxProps<Theme> | undefined"
-            }
-          }
-        },
-        "value": {
-          "name": "value",
-          "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "unknown"
-          },
-          "table": {
-            "type": {
-              "summary": "unknown"
+              "summary": "CSSProperties"
             }
           }
         },
@@ -1472,30 +1366,136 @@
             }
           }
         },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
+        "checkedIcon": {
+          "name": "checkedIcon",
+          "description": "The icon to display when the component is checked.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "CSSProperties"
+            "value": "ReactNode"
           },
           "table": {
             "type": {
-              "summary": "CSSProperties"
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<SwitchClasses>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<SwitchClasses>"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "error",
+              "info",
+              "primary",
+              "secondary",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"error\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If `true`, the component is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "The icon to display when the component is unchecked.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the component.\n`small` is equivalent to the dense switch styling.",
+          "type": {
+            "required": false,
+            "raw": "\"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the component. The DOM API casts this to a string.\nThe browser uses \"on\" as the default value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
             }
           }
         },

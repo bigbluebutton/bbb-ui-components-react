@@ -214,6 +214,60 @@
               }
             ]
           },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
           "checked": {
             "name": "checked",
             "required": false,
@@ -711,60 +765,6 @@
               }
             ]
           },
-          "className": {
-            "name": "className",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "CommonProps",
-              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CommonProps",
-                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              }
-            ]
-          },
-          "style": {
-            "name": "style",
-            "required": false,
-            "type": {
-              "name": "CSSProperties"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "CommonProps",
-              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CommonProps",
-                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "node_modules/@mui/material/index.d.ts"
-              }
-            ]
-          },
           "slots": {
             "name": "slots",
             "required": false,
@@ -1128,6 +1128,33 @@
             }
           }
         },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
         "checked": {
           "name": "checked",
           "description": "If `true`, the component is checked.",
@@ -1485,33 +1512,6 @@
             },
             "defaultValue": {
               "summary": "0"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "CSSProperties"
-          },
-          "table": {
-            "type": {
-              "summary": "CSSProperties"
             }
           }
         },

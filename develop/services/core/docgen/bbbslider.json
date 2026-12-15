@@ -354,6 +354,25 @@
               }
             ]
           },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
+              }
+            ]
+          },
           "aria-label": {
             "name": "aria-label",
             "required": false,
@@ -894,25 +913,6 @@
                 "fileName": "node_modules/@mui/material/Slider/Slider.d.ts"
               }
             ]
-          },
-          "style": {
-            "name": "style",
-            "required": false,
-            "type": {
-              "name": "CSSProperties"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "CommonProps",
-              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CommonProps",
-                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.ts"
-              }
-            ]
           }
         }
       },
@@ -1155,6 +1155,20 @@
           "table": {
             "type": {
               "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
             }
           }
         },
@@ -1557,20 +1571,6 @@
             "defaultValue": {
               "summary": "Identity( ... )",
               "detail": "function Identity(x) {\n  return x\n}"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "CSSProperties"
-          },
-          "table": {
-            "type": {
-              "summary": "CSSProperties"
             }
           }
         }

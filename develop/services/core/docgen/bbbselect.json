@@ -50,35 +50,6 @@
               }
             ]
           },
-          "title": {
-            "name": "title",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Label text displayed above the select input.",
-            "defaultValue": {
-              "value": "null"
-            },
-            "parent": {
-              "name": "HTMLAttributes",
-              "fileName": "node_modules/@types/react/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "HTMLAttributes",
-                "fileName": "node_modules/@types/react/index.d.ts"
-              },
-              {
-                "name": "HTMLAttributes",
-                "fileName": "node_modules/@types/react/index.d.ts"
-              },
-              {
-                "name": "TypeLiteral",
-                "fileName": "src/components/Select/types.ts"
-              }
-            ]
-          },
           "ref": {
             "name": "ref",
             "required": false,
@@ -111,6 +82,35 @@
               {
                 "name": "TypeLiteral",
                 "fileName": "node_modules/@mui/material/index.d.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label text displayed above the select input.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Select/types.ts"
               }
             ]
           },
@@ -686,19 +686,6 @@
             }
           }
         },
-        "title": {
-          "name": "title",
-          "description": "Label text displayed above the select input.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
         "ref": {
           "name": "ref",
           "description": "",
@@ -710,6 +697,19 @@
           "table": {
             "type": {
               "summary": "((instance: unknown) => void | (() => VoidOrUndefinedOnly)) | RefObject<unknown> | null | undefined"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Label text displayed above the select input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             }
           }
         },

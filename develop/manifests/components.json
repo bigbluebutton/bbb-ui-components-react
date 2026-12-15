@@ -1,26 +1,26 @@
 {
   "v": 1,
   "components": {
-    "bbbaccordion": {
-      "id": "bbbaccordion",
-      "name": "BBBAccordion",
-      "description": "A customizable Accordion component that allows expanding and collapsing content.\n\nThis component provides a clickable header to toggle the visibility of its children content\nwith a smooth animation. It also supports an optional tooltip on the header.",
+    "bbbdivider": {
+      "id": "bbbdivider",
+      "name": "BBBDivider",
+      "description": "A customizable divider used to separate content areas.\n\nThis component provides a styled divider that supports horizontal/vertical orientation and spacing via styles.",
       "docgen": {
-        "$ref": "../services/core/docgen/bbbaccordion.json#/components/bbbaccordion"
+        "$ref": "../services/core/docgen/bbbdivider.json#/components/bbbdivider"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/bbbaccordion.json#/components/bbbaccordion"
+        "$ref": "../services/core/story-docs/bbbdivider.json#/components/bbbdivider"
       }
     },
-    "bbbavatar": {
-      "id": "bbbavatar",
-      "name": "BBBAvatar",
-      "description": "A user avatar component.\n\nRenders the user's avatar image when available, falling back to their initials on a\ndeterministically-colored background when no image is provided or it fails to load.",
+    "bbbtypography": {
+      "id": "bbbtypography",
+      "name": "BBBTypography",
+      "description": "A typography component that standardizes text styles across the app.\n\nThis component provides multiple semantic variants (header, default, label, helper)\nand allows overriding the rendered HTML element via the `as` prop.",
       "docgen": {
-        "$ref": "../services/core/docgen/bbbavatar.json#/components/bbbavatar"
+        "$ref": "../services/core/docgen/bbbtypography.json#/components/bbbtypography"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/bbbavatar.json#/components/bbbavatar"
+        "$ref": "../services/core/story-docs/bbbtypography.json#/components/bbbtypography"
       }
     },
     "bbbutton": {
@@ -56,28 +56,6 @@
         "$ref": "../services/core/story-docs/bbbcheckbox.json#/components/bbbcheckbox"
       }
     },
-    "bbbdivider": {
-      "id": "bbbdivider",
-      "name": "BBBDivider",
-      "description": "A customizable divider used to separate content areas.\n\nThis component provides a styled divider that supports horizontal/vertical orientation and spacing via styles.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbdivider.json#/components/bbbdivider"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbdivider.json#/components/bbbdivider"
-      }
-    },
-    "bbbhint": {
-      "id": "bbbhint",
-      "name": "BBBHint",
-      "description": "A customizable hint component for displaying informational messages.\n\nThis component provides a small contextual hint used to surface tips, short help text or dismissible messages.\nIt can be displayed with a title, an icon, and a close button.\n\nVisibility is uncontrolled by default (the hint closes itself when its close button is clicked); pass `open` to control it externally instead.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbhint.json#/components/bbbhint"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbhint.json#/components/bbbhint"
-      }
-    },
     "bbbinput": {
       "id": "bbbinput",
       "name": "BBBInput",
@@ -87,39 +65,6 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbinput.json#/components/bbbinput"
-      }
-    },
-    "bbbmodal": {
-      "id": "bbbmodal",
-      "name": "BBBModal",
-      "description": "A versatile BBBModal component\n\nThis component provides a customizable modal with optional title, body, and footer.\nIt supports accessibility, dividers, scrollable body, and sticky footer.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbmodal.json#/components/bbbmodal"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbmodal.json#/components/bbbmodal"
-      }
-    },
-    "bbbnavigation": {
-      "id": "bbbnavigation",
-      "name": "BBBNavigation",
-      "description": "A customizable Navigation component that acts as a button with an icon and a label.\nIt can be used for navigation actions within an application.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbnavigation.json#/components/bbbnavigation"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbnavigation.json#/components/bbbnavigation"
-      }
-    },
-    "bbbscrollarea": {
-      "id": "bbbscrollarea",
-      "name": "BBBScrollArea",
-      "description": "A wrapper that applies standardized scrollbar styling to its content.\n\nUse it around any scrollable area (chat, lists, side panels) to get a consistent\nscrollbar look, with optional axis control, size capping, and edge fading.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbscrollarea.json#/components/bbbscrollarea"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbscrollarea.json#/components/bbbscrollarea"
       }
     },
     "bbbsearch": {
@@ -166,17 +111,6 @@
         "$ref": "../services/core/story-docs/bbbslider.json#/components/bbbslider"
       }
     },
-    "bbbspinner": {
-      "id": "bbbspinner",
-      "name": "BBBSpinner",
-      "description": "A customizable spinner component.\n\nThis component provides a small, configurable loading indicator for background activity or loading states.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbspinner.json#/components/bbbspinner"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbspinner.json#/components/bbbspinner"
-      }
-    },
     "bbbtextareainput": {
       "id": "bbbtextareainput",
       "name": "BBBTextAreaInput",
@@ -199,17 +133,6 @@
         "$ref": "../services/core/story-docs/bbbtextinput.json#/components/bbbtextinput"
       }
     },
-    "bbbtoast": {
-      "id": "bbbtoast",
-      "name": "BBBToast",
-      "description": "A notification card for transient messages.\n\nThis component renders the presentational part of a toast notification: an icon badge\nmatched to `variant`, the message, optional secondary content and an optional action button.\n\nIt never hides itself. Both the close button and the `autoClose` timer call `onRequestClose`,\nleaving removal to whoever owns the toast stack, so the card can live inside an external\ntoast engine without leaving an empty slot behind.",
-      "docgen": {
-        "$ref": "../services/core/docgen/bbbtoast.json#/components/bbbtoast"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/bbbtoast.json#/components/bbbtoast"
-      }
-    },
     "bbbtoggle": {
       "id": "bbbtoggle",
       "name": "BBBToggle",
@@ -221,15 +144,92 @@
         "$ref": "../services/core/story-docs/bbbtoggle.json#/components/bbbtoggle"
       }
     },
-    "bbbtypography": {
-      "id": "bbbtypography",
-      "name": "BBBTypography",
-      "description": "A typography component that standardizes text styles across the app.\n\nThis component provides multiple semantic variants (header, default, label, helper)\nand allows overriding the rendered HTML element via the `as` prop.",
+    "bbbaccordion": {
+      "id": "bbbaccordion",
+      "name": "BBBAccordion",
+      "description": "A customizable Accordion component that allows expanding and collapsing content.\n\nThis component provides a clickable header to toggle the visibility of its children content\nwith a smooth animation. It also supports an optional tooltip on the header.",
       "docgen": {
-        "$ref": "../services/core/docgen/bbbtypography.json#/components/bbbtypography"
+        "$ref": "../services/core/docgen/bbbaccordion.json#/components/bbbaccordion"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/bbbtypography.json#/components/bbbtypography"
+        "$ref": "../services/core/story-docs/bbbaccordion.json#/components/bbbaccordion"
+      }
+    },
+    "bbbavatar": {
+      "id": "bbbavatar",
+      "name": "BBBAvatar",
+      "description": "A user avatar component.\n\nRenders the user's avatar image when available, falling back to their initials on a\ndeterministically-colored background when no image is provided or it fails to load.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbavatar.json#/components/bbbavatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbavatar.json#/components/bbbavatar"
+      }
+    },
+    "bbbscrollarea": {
+      "id": "bbbscrollarea",
+      "name": "BBBScrollArea",
+      "description": "A wrapper that applies standardized scrollbar styling to its content.\n\nUse it around any scrollable area (chat, lists, side panels) to get a consistent\nscrollbar look, with optional axis control, size capping, and edge fading.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbscrollarea.json#/components/bbbscrollarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbscrollarea.json#/components/bbbscrollarea"
+      }
+    },
+    "bbbhint": {
+      "id": "bbbhint",
+      "name": "BBBHint",
+      "description": "A customizable hint component for displaying informational messages.\n\nThis component provides a small contextual hint used to surface tips, short help text or dismissible messages.\nIt can be displayed with a title, an icon, and a close button.\n\nVisibility is uncontrolled by default (the hint closes itself when its close button is clicked); pass `open` to control it externally instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbhint.json#/components/bbbhint"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbhint.json#/components/bbbhint"
+      }
+    },
+    "bbbspinner": {
+      "id": "bbbspinner",
+      "name": "BBBSpinner",
+      "description": "A customizable spinner component.\n\nThis component provides a small, configurable loading indicator for background activity or loading states.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbspinner.json#/components/bbbspinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbspinner.json#/components/bbbspinner"
+      }
+    },
+    "bbbtoast": {
+      "id": "bbbtoast",
+      "name": "BBBToast",
+      "description": "A notification card for transient messages.\n\nThis component renders the presentational part of a toast notification: an icon badge\nmatched to `variant`, the message, optional secondary content and an optional action button.\n\nIt never hides itself. Both the close button and the `autoClose` timer call `onRequestClose`,\nleaving removal to whoever owns the toast stack, so the card can live inside an external\ntoast engine without leaving an empty slot behind.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbtoast.json#/components/bbbtoast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbtoast.json#/components/bbbtoast"
+      }
+    },
+    "bbbnavigation": {
+      "id": "bbbnavigation",
+      "name": "BBBNavigation",
+      "description": "A customizable Navigation component that acts as a button with an icon and a label.\nIt can be used for navigation actions within an application.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbnavigation.json#/components/bbbnavigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbnavigation.json#/components/bbbnavigation"
+      }
+    },
+    "bbbmodal": {
+      "id": "bbbmodal",
+      "name": "BBBModal",
+      "description": "A versatile BBBModal component\n\nThis component provides a customizable modal with optional title, body, and footer.\nIt supports accessibility, dividers, scrollable body, and sticky footer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/bbbmodal.json#/components/bbbmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/bbbmodal.json#/components/bbbmodal"
       }
     }
   },
