@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -5691,7 +5691,101 @@ Use `fullWidth` in narrow containers, such as a side panel. When a label may not
 </article>
     </div>
     
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Introduction</h2>
+      <div class="badges">
+        
+        <label for="doc-0-introduction-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/Introduction.mdx">introduction--docs · ./src/Introduction.mdx</div>
+    <div># BigBlueButton Design System The design system is the shared foundation for designing and...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
     
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+
+&lt;Meta title=&quot;Introduction&quot; /&gt;
+
+# BigBlueButton Design System
+
+The design system is the shared foundation for designing and building [BigBlueButton](https://github.com/bigbluebutton/bigbluebutton). It brings together design tokens, components, and guidelines on how to use them, to help keep every screen consistent and accessible.
+
+Designers and developers work from the same source: the BigBlueButton client already uses many of the components here.
+
+## Find a component
+
+The sidebar has two sections:
+
+- **Foundation:** the basics that components build on, such as typography.
+- **Components:** grouped by purpose.
+  - **Action:** start an action.
+  - **Form:** enter or choose something.
+  - **Display:** show or organize content.
+  - **Feedback:** tell people what is happening.
+  - **Navigation:** move between views.
+  - **Overlay:** show content on top of the page.
+
+Open a component to see:
+
+- **Guidelines:** when to use it, what to avoid and why. Available for [BBButton](?path=/docs/bbbutton--guidelines) so far.
+- **Docs:** its props, with examples.
+- **Stories:** each state on its own. Change the props in the Controls panel.
+
+## Install
+
+```bash
+npm install @bigbluebutton/bbb-ui-components-react
+```
+
+The library also needs React and a few other packages in your project. See [peer dependencies](https://github.com/bigbluebutton/bbb-ui-components-react#peer-dependencies) for the list.
+
+## Use a component
+
+```jsx
+import { BBButton } from &#39;@bigbluebutton/bbb-ui-components-react&#39;;
+
+function SaveButton({ onSave }) {
+  return &lt;BBButton label=&quot;Save changes&quot; onClick={onSave} /&gt;;
+}
+```
+
+To load only one component, import it from its own path, which uses its name without the prefix:
+
+```jsx
+import { BBButton } from &#39;@bigbluebutton/bbb-ui-components-react/Button&#39;;
+```
+
+To match your own brand, override the colors with [CSS variables](https://github.com/bigbluebutton/bbb-ui-components-react#color-customization-with-css-variables). To use the same colors in your own styles, import the [color tokens](https://github.com/bigbluebutton/bbb-ui-components-react#importing-color-tokens-in-js).
+
+## Propose a change
+
+Every change enters through a pull request, from designers and developers alike.
+
+- **Read first:** the [design decisions](https://github.com/bigbluebutton/bbb-ui-components-react/tree/develop/docs/decisions) explain why things are the way they are.
+- **Report a problem or ask for something new:** [open an issue](https://github.com/bigbluebutton/bbb-ui-components-react/issues).
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
     
   </div>
 </main>

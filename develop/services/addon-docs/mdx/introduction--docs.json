@@ -1,0 +1,18 @@
+{
+  "components": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "introduction--docs",
+      "docs": {
+        "introduction--docs": {
+          "id": "introduction--docs",
+          "name": "Docs",
+          "path": "./src/Introduction.mdx",
+          "title": "Introduction",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Introduction\" />\n\n# BigBlueButton Design System\n\nThe design system is the shared foundation for designing and building [BigBlueButton](https://github.com/bigbluebutton/bigbluebutton). It brings together design tokens, components, and guidelines on how to use them, to help keep every screen consistent and accessible.\n\nDesigners and developers work from the same source: the BigBlueButton client already uses many of the components here.\n\n## Find a component\n\nThe sidebar has two sections:\n\n- **Foundation:** the basics that components build on, such as typography.\n- **Components:** grouped by purpose.\n  - **Action:** start an action.\n  - **Form:** enter or choose something.\n  - **Display:** show or organize content.\n  - **Feedback:** tell people what is happening.\n  - **Navigation:** move between views.\n  - **Overlay:** show content on top of the page.\n\nOpen a component to see:\n\n- **Guidelines:** when to use it, what to avoid and why. Available for [BBButton](?path=/docs/bbbutton--guidelines) so far.\n- **Docs:** its props, with examples.\n- **Stories:** each state on its own. Change the props in the Controls panel.\n\n## Install\n\n```bash\nnpm install @bigbluebutton/bbb-ui-components-react\n```\n\nThe library also needs React and a few other packages in your project. See [peer dependencies](https://github.com/bigbluebutton/bbb-ui-components-react#peer-dependencies) for the list.\n\n## Use a component\n\n```jsx\nimport { BBButton } from '@bigbluebutton/bbb-ui-components-react';\n\nfunction SaveButton({ onSave }) {\n  return <BBButton label=\"Save changes\" onClick={onSave} />;\n}\n```\n\nTo load only one component, import it from its own path, which uses its name without the prefix:\n\n```jsx\nimport { BBButton } from '@bigbluebutton/bbb-ui-components-react/Button';\n```\n\nTo match your own brand, override the colors with [CSS variables](https://github.com/bigbluebutton/bbb-ui-components-react#color-customization-with-css-variables). To use the same colors in your own styles, import the [color tokens](https://github.com/bigbluebutton/bbb-ui-components-react#importing-color-tokens-in-js).\n\n## Propose a change\n\nEvery change enters through a pull request, from designers and developers alike.\n\n- **Read first:** the [design decisions](https://github.com/bigbluebutton/bbb-ui-components-react/tree/develop/docs/decisions) explain why things are the way they are.\n- **Report a problem or ask for something new:** [open an issue](https://github.com/bigbluebutton/bbb-ui-components-react/issues).\n",
+          "summary": "# BigBlueButton Design System The design system is the shared foundation for designing and..."
+        }
+      }
+    }
+  }
+}
