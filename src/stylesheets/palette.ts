@@ -2,10 +2,11 @@
 export const colorBackgroundBlue = 'var(--color-background-blue, var(--color-brand-light, #E5EFFB))';
 export const colorBackgroundLight = 'var(--color-background-light, var(--color-light-gray, #F4F6FA))';
 export const colorBackgroundWhite = 'var(--color-background-white, var(--color-white, var(--color-neutral-white, #FFFFFF)))';
-export const colorBorderDefault = 'var(--default-border, var(--color-border-default, var(--color-neutral-3, #B0BDC9)))';
+export const colorBorderDefault = 'var(--default-border, var(--color-border-default, var(--color-neutral-2, #717C91)))';
 export const colorBorderError = 'var(--color-border-error, var(--color-error, #DF2721))';
 export const colorBorderFocusRing = 'var(--color-border-focus-ring, rgba(29, 101, 212, 0.15))';
 export const colorBorderSelected = 'var(--color-border-selected, var(--color-primary, var(--color-brand-1, #0F70D7)))';
+export const colorBorderSubtle = 'var(--default-border, var(--color-border-subtle, var(--color-neutral-3, #B0BDC9)))';
 export const colorBrand1 = 'var(--color-primary, var(--color-brand-1, #0F70D7))';
 export const colorBrand2 = 'var(--color-brand-2, var(--color-brand-1, #0F70D7))';
 export const colorBrand3 = 'var(--color-brand-3, var(--color-brand-1, #0F70D7))';
