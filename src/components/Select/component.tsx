@@ -15,6 +15,7 @@ function Select({
   icon = null,
   children,
   ariaLabel,
+  inputProps,
   ...props
 }: SelectProps): JSX.Element {
   const id = useId();
@@ -34,7 +35,8 @@ function Select({
           {...props}
           id={selectId}
           labelId={labelId}
-          aria-label={ariaLabel}
+          // MUI puts a root-level `aria-label` on the InputBase wrapper; through `inputProps` it lands on the combobox.
+          inputProps={{ ...inputProps, 'aria-label': ariaLabel ?? inputProps?.['aria-label'] }}
           IconComponent={MdExpandMore}
         >
           {children}

@@ -48,7 +48,7 @@ export const StyledTextField = styled(TextField)<StyledTextProps>`
   }
 `;
 
-export const Label = styled.div`
+export const Label = styled.label`
   color: ${colorTextDefault};
   font-size: ${fontSizeSmall};
   font-style: normal;

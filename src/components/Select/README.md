@@ -35,6 +35,20 @@ import { MdFilterList } from 'react-icons/md';
 </BBBSelect>
 ```
 
+### Select without a visible title
+
+When there is no `title`, give the select an accessible name with `ariaLabel`. It is set on the element with `role="combobox"`.
+
+```jsx
+import { BBBSelect } from 'bbb-ui-components-react';
+import MenuItem from '@mui/material/MenuItem';
+
+<BBBSelect ariaLabel="Application language" value="en">
+  <MenuItem value="en">English</MenuItem>
+  <MenuItem value="pt">Português</MenuItem>
+</BBBSelect>
+```
+
 ## Props
 
 | Property      | Type                                   | Default | Description                                                                    |
