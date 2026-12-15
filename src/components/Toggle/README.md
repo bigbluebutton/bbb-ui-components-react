@@ -34,6 +34,13 @@ import { BBBToggle } from 'bbb-ui-components-react';
 <BBBToggle label="Join muted" helperText="Joining users are muted by default" textPosition="left" fullWidth />
 ```
 
+### Small toggle for compact rows and panels
+```jsx
+import { BBBToggle } from 'bbb-ui-components-react';
+
+<BBBToggle label="Play music" size="small" />
+```
+
 ### Toggle with label and helper text on the top
 ```jsx
 import { BBBToggle } from 'bbb-ui-components-react';
@@ -53,6 +60,14 @@ import { BBBToggle } from 'bbb-ui-components-react';
 <BBBToggle label="Share webcam" disabled tooltipLabel="Webcams are locked by a moderator" />
 ```
 
+## Testing
+
+`dataTest` lands on the root element, and the switch input gets the same value suffixed with `-input`. Drive the input, not the root:
+
+```js
+await page.locator('[data-test="join-muted-input"]').check();
+```
+
 ## Props
 
 | Property       | Type                                                                | Default   | Description                                                                    |
@@ -60,12 +75,14 @@ import { BBBToggle } from 'bbb-ui-components-react';
 | `label`        | `string`                                                            |           | The main label text displayed next to the toggle.                              |
 | `helperText`   | `string`                                                            |           | The helper text displayed below the label.                                     |
 | `textPosition`      | `keyof typeof TEXT_POSITIONS`                                       | `'right'` | The position of the text labels relative to the toggle switch.                 |
+| `size`              | `'small' \| 'medium'`                                               | `'medium'` | The size of the switch: `'medium'` (2.3rem x 1.2rem) or `'small'` (1.5rem x 0.875rem, for compact rows and panels). |
 | `fullWidth`         | `boolean`                                                           | `false`   | If `true`, the toggle stretches to its container, putting the text and the switch at opposite ends. Only used with `textPosition` `'left'` (text at the start) or `'right'` (text at the end). |
 | `disabled`          | `boolean`                                                           | `false`   | If `true`, the toggle is disabled and unresponsive, and its label and helper text are dimmed. |
 | `onChange`          | `(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void` |           | Callback function that is fired when the toggle state changes.                 |
+| `dataTest`          | `string`                                                            |           | The `data-test` attribute for the root; the switch input gets `${dataTest}-input`. |
 | `ariaLabel`         | `string`                                                            |           | The accessible name for the toggle.                                            |
 | `ariaLabelledBy`    | `string`                                                            |           | The ID of the element that labels the toggle.                                  |
 | `ariaDescribedBy`   | `string`                                                            |           | The ID of the element that describes the toggle.                               |
 | `tooltipLabel`      | `string`                                                            |           | Text shown in a tooltip on hover and keyboard focus. When set, a disabled toggle stays focusable (`aria-disabled`) so the tooltip can be reached. |
 | `tooltipPlacement`  | `keyof typeof TOOLTIP_PLACEMENTS`                                   | `'top'`   | The placement of the tooltip relative to the toggle.                           |
-| `...props`          | `Omit<SwitchProps, 'inputProps'>`                                   |           | Any other props will be passed down to the underlying Material-UI Switch component. Use `slotProps.input` to set attributes on the `<input>`. |
+| `...props`          | `Omit<SwitchProps, 'inputProps' \| 'size'>`                                 |           | Any other props will be passed down to the underlying Material-UI Switch component. Use `slotProps.input` to set attributes on the `<input>`. |
