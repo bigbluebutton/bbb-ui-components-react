@@ -33,6 +33,7 @@ export const colorSuccess = 'var(--color-success, #2DD36F)';
 export const colorSuccessDark = 'var(--color-success-dark, #209B51)';
 export const colorTextDefault = 'var(--color-text-default, var(--color-dark-gray, #393C48))';
 export const colorTextSecondary = 'var(--color-text-secondary, var(--color-neutral-1, #616C80))';
+export const colorTextSuccess = 'var(--color-text-success, #1A7F42)';
 /** @deprecated Use colorTextSecondary. */
 export const colorTextLight = 'var(--color-text-secondary, var(--color-neutral-1, #616C80))';
 export const colorUserYou = 'var(--color-user-you, #19237C)';

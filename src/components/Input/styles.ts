@@ -7,7 +7,7 @@ import {
   colorTextDefault,
   colorTextSecondary,
   colorError,
-  colorSuccess,
+  colorTextSuccess,
 } from '../../stylesheets/palette';
 import { borderRadiusDefault, spacingSmall, spacingMedium } from '../../stylesheets/sizing';
 import { fontSizeSmall } from '../../stylesheets/typography';
@@ -97,7 +97,7 @@ export const HelperText = styled.div<StyledHelperTextProps>`
   ${({ $success }) =>
     $success &&
     css`
-      color: ${colorSuccess};
+      color: ${colorTextSuccess};
     `}
 
   ${({ $error }) =>

@@ -127,6 +127,11 @@ export const MaterialSlider = materialStyled(Slider)({
     '&:hover, &.Mui-focusVisible': {
       boxShadow: `0 0 0 0.5rem ${colorBorderFocusRing}`,
     },
+    // The translucent halo above is too faint to mark keyboard focus on its own (WCAG 1.4.11)
+    '&.Mui-focusVisible': {
+      outline: `2px solid ${colorBrand1}`,
+      outlineOffset: '2px',
+    },
     '&.Mui-active': {
       boxShadow: `0 0 0 0.875rem ${colorBorderFocusRing}`,
     },

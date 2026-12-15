@@ -1,6 +1,6 @@
 // Generated from tokens/tokens.json by `npm run tokens`. Do not edit.
 import {
-  colorBackgroundBlue, colorBackgroundLight, colorBackgroundWhite, colorBorderDefault, colorBorderError, colorBorderFocusRing, colorBorderSelected, colorBrand1, colorBrand2, colorBrand3, colorBrandAux, colorBrandLight, colorDarkGray, colorError, colorErrorDark, colorGray, colorHoverDark, colorHoverLight, colorHoverNeutral, colorIconBlue, colorIconDefault, colorIconDefaultDark, colorIconWhite, colorLightGray, colorNeutral1, colorNeutral2, colorNeutral3, colorNeutral4, colorOverlay, colorShadowDefault, colorSuccess, colorTextDefault, colorTextSecondary, colorTextLight, colorUserYou, colorWarning, colorWhite,
+  colorBackgroundBlue, colorBackgroundLight, colorBackgroundWhite, colorBorderDefault, colorBorderError, colorBorderFocusRing, colorBorderSelected, colorBrand1, colorBrand2, colorBrand3, colorBrandAux, colorBrandLight, colorDarkGray, colorError, colorErrorDark, colorGray, colorHoverDark, colorHoverLight, colorHoverNeutral, colorIconBlue, colorIconDefault, colorIconDefaultDark, colorIconWhite, colorLightGray, colorNeutral1, colorNeutral2, colorNeutral3, colorNeutral4, colorOverlay, colorShadowDefault, colorSuccess, colorTextDefault, colorTextSecondary, colorTextSuccess, colorTextLight, colorUserYou, colorWarning, colorWhite,
 } from './palette';
 
 export const colors = {
@@ -58,6 +58,7 @@ export const colors = {
   text: {
     default: colorTextDefault,
     secondary: colorTextSecondary,
+    success: colorTextSuccess,
     /** @deprecated Use colors.text.secondary. */
     light: colorTextLight,
   },
