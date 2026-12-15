@@ -1,0 +1,15 @@
+{/* Props, types and defaults come from the code; this page holds only what the code cannot say. */}
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBButton guidelines
+
+## Accessibility
+
+- A `stacked` button with `helperOnClick` has two controls. Pass `helperAriaLabel` to name the helper's action (e.g. "More options"): the fallback, the button's name followed by "helper", does not say what it does.
+
+## Decisions
+
+- **The clickable helper of a `stacked` button is its own `<button>`, a sibling of the main button, positioned over its corner.** A control nested in a `<button>` gets no Tab stop and is announced as part of the main button, so keyboard and screen reader users could not reach the helper's action (WCAG 2.1.1, 4.1.2). Rejected: keeping it nested and adding `tabIndex` and key handling, because it would still be an interactive element inside another, which assistive technologies flatten into one control.

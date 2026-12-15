@@ -12,7 +12,7 @@ import {
   LABEL_OVERFLOWS,
 } from './constants';
 import {
-  StyledHelperIconContainer, StyledButtonProps,
+  StyledHelperButtonProps, StyledButtonProps,
   StyledButtonWrapperProps,
   StyledLabelProps,
 } from './type';
@@ -73,7 +73,7 @@ const commonButtonStyles = css<StyledButtonProps>`
       ${border ? `border: 1px solid ${border};` : 'border: 1px solid transparent;'}
 
       &&:not(:disabled):not([aria-disabled='true']) {
-        &:hover:not(:has(> [data-is-aux-icon]:hover)),
+        &:hover,
         &:active {
           color: ${hoverColor};
           ${hoverBackground && `background-color: ${hoverBackground};`}
@@ -106,7 +106,7 @@ const commonButtonStyles = css<StyledButtonProps>`
       border: 1px solid ${border};
 
       &&:not(:disabled):not([aria-disabled='true']) {
-        &:hover:not(:has(> [data-is-aux-icon]:hover)),
+        &:hover,
         &:active {
           color: ${color};
           background-color: ${background};
@@ -233,30 +233,84 @@ export const Button = styled.button<StyledButtonProps>`
   }}
 `;
 
-export const HelperIconContainer = styled.div<StyledHelperIconContainer>`
-  ${({ $hover, $variant, $color }) => {
-    if (!$hover) return null;
+// Holds the 'stacked' main button and its clickable helper, which sit side by side in the markup,
+// and positions the helper over the main button's corner.
+export const ButtonFrame = styled.div`
+  position: relative;
+  display: flex;
+`;
 
-    return css`
-      &&:hover,
-      &&:active {
-        ${CSS_COLOR_PROPERTIES[$variant][$color].hoverBackground &&
-        `background-color: ${CSS_COLOR_PROPERTIES[$variant][$color].hoverBackground};`}
-      }
-
-      &&:focus {
-        outline: 1px solid ${CSS_COLOR_PROPERTIES[$variant][$color].outline};
-      }
-    `;
-  }}
+const helperIconBoxStyles = css`
   border-radius: 50%;
   padding: 0.2rem;
   position: absolute;
-  top: 0.1rem;
-  right: 0.1rem;
   & svg {
     font-size: 1.25rem;
   }
+`;
+
+// The non-clickable helper is decoration inside the main button, positioned within its border.
+export const HelperIconContainer = styled.div`
+  ${helperIconBoxStyles}
+  top: 0.1rem;
+  right: 0.1rem;
+`;
+
+// The clickable helper is a sibling of the main button (see ButtonFrame), so it does not inherit
+// the main button's color: it takes the same content color and follows the main button's hover,
+// pressed and disabled states. Its focus ring is drawn inside the main button, so it uses that
+// content color too: the palette's `outline` token is the primary background itself (1:1).
+export const HelperButton = styled.button<StyledHelperButtonProps>`
+  ${helperIconBoxStyles}
+  /* Positioned from the frame, outside the stacked button's 1px border, to match the decoration. */
+  top: calc(0.1rem + 1px);
+  right: calc(0.1rem + 1px);
+  margin: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  line-height: normal;
+  cursor: pointer;
+
+  ${({ $variant, $color, $pressed }) => {
+    const {
+      color: contentColor, iconColor, hoverColor, hoverBackground,
+    } = CSS_COLOR_PROPERTIES[$variant][$color];
+    const pressedColor = $pressed ? CSS_COLOR_PROPERTIES_PRESSED[$color].color : null;
+    const restColor = pressedColor || iconColor || contentColor;
+
+    return css`
+      color: ${restColor};
+
+      ${Button}:not(:disabled):not([aria-disabled='true']):hover ~ &,
+      ${Button}:not(:disabled):not([aria-disabled='true']):active ~ & {
+        color: ${pressedColor || hoverColor};
+      }
+
+      &:not(:disabled):hover,
+      &:not(:disabled):active {
+        color: ${pressedColor || hoverColor};
+        ${hoverBackground && `background-color: ${hoverBackground};`}
+      }
+
+      &:focus {
+        outline: 2px solid ${restColor};
+        outline-offset: -2px;
+      }
+    `;
+  }}
+
+  ${({ $pressed }) => ($pressed ? css`
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  ` : css`
+    &:disabled {
+      cursor: not-allowed;
+      color: ${disabledColor};
+    }
+  `)}
 `;
 
 export const HelperIcon = styled.div`

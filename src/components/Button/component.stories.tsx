@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import BBButton from './component';
 import {
   MdFavorite, MdMoreVert, MdSettings, MdCheckCircle, MdContentCopy, MdMic, MdMicOff,
@@ -122,8 +122,13 @@ const meta = {
     },
     helperOnClick: {
       control: false,
-      description: `Click handler for the helper/auxiliary icon (\`helperIcon\`). Only relevant when in 'stacked' layout to trigger secondary actions.`,
+      description: `Click handler for the helper/auxiliary icon (\`helperIcon\`), triggering a secondary action separate from \`onClick\`. Only relevant in the 'stacked' layout, where it makes the helper its own button, reachable with Tab and operable with Enter and Space.`,
       table: { defaultValue: { summary: 'null' } },
+    },
+    helperAriaLabel: {
+      control: 'text',
+      description: `Accessible name of the clickable helper, naming its action (e.g. "More options"); used only with \`helperOnClick\`. Defaults to the button's \`ariaLabel\` or \`label\` followed by "helper".`,
+      table: { defaultValue: { summary: '`${ariaLabel || label} helper`' } },
     },
     onClick: {
       control: false,
@@ -282,7 +287,22 @@ export const StackedWithHelperClick: Story = {
     icon: <MdFavorite size="1.5rem" />,
     helperIcon: <MdMoreVert fontSize="small" />,
     helperOnClick: fn(),
+    helperAriaLabel: 'More options',
     onClick: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const mainButton = canvas.getByRole('button', { name: 'Main Action' });
+    const helperButton = canvas.getByRole('button', { name: 'More options' });
+
+    await userEvent.tab();
+    await expect(mainButton).toHaveFocus();
+    await userEvent.tab();
+    await expect(helperButton).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(args.helperOnClick).toHaveBeenCalledTimes(2);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 
