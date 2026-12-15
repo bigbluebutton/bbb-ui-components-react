@@ -1,0 +1,18 @@
+{
+  "components": {
+    "type--docs": {
+      "id": "type--docs",
+      "name": "type--docs",
+      "docs": {
+        "type--docs": {
+          "id": "type--docs",
+          "name": "Docs",
+          "path": "./src/docs/Type.mdx",
+          "title": "Foundation/Type",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport { FontSizeTable, FontWeightTable } from '../../.storybook/docs/tokens';\n\n<Meta title=\"Foundation/Type\" id=\"type\" />\n\n# Type\n\nUse these tokens inside the library to size and weigh text. They are not exported from the package. In a product screen, use [BBBTypography](./?path=/docs/bbbtypography--docs), which applies them for you. Pixel values assume the browser's default text size.\n\n## Size\n\n<FontSizeTable />\n\n## Weight\n\n<FontWeightTable />\n",
+          "summary": "# Type Use these tokens inside the library to size and weigh text. They are not exported f..."
+        }
+      }
+    }
+  }
+}

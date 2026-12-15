@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./rolldown-runtime-BCiCTKAo.js";var n=t({fontSizeBig:()=>r,fontSizeDefault:()=>i,fontSizeSmall:()=>a,fontSizeXSmall:()=>o,fontWeightDefault:()=>`600`,fontWeightHard:()=>`700`,fontWeightLight:()=>`400`}),r,i,a,o;function s(){return(s=e((()=>{r=`1.125rem`,i=`1rem`,a=`0.875rem`,o=`0.75rem`})))()}export{s as a,o as i,i as n,n as o,a as r,r as t};

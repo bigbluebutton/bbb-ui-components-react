@@ -9,6 +9,42 @@
       },
       "title": "Introduction",
       "summary": "# BigBlueButton Design System The design system is the shared foundation for designing and..."
+    },
+    "color--docs": {
+      "id": "color--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/color--docs.json#/components/color--docs/docs/color--docs"
+      },
+      "title": "Foundation/Color",
+      "summary": "# Color Use a color token instead of a fixed value, so that a change to the token, or a ho..."
+    },
+    "spacing--docs": {
+      "id": "spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/spacing--docs.json#/components/spacing--docs/docs/spacing--docs"
+      },
+      "title": "Foundation/Spacing",
+      "summary": "# Spacing Use a spacing token for the space around and between elements, instead of a fixe..."
+    },
+    "radius--docs": {
+      "id": "radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/radius--docs.json#/components/radius--docs/docs/radius--docs"
+      },
+      "title": "Foundation/Radius",
+      "summary": "# Radius Use a radius token to round the corners of an element, instead of a fixed value. ..."
+    },
+    "type--docs": {
+      "id": "type--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/type--docs.json#/components/type--docs/docs/type--docs"
+      },
+      "title": "Foundation/Type",
+      "summary": "# Type Use these tokens inside the library to size and weigh text. They are not exported f..."
     }
   }
 }
