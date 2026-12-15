@@ -61,7 +61,7 @@ export interface ToastProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   /** Handler for the action button; only used when `actionLabel` is set. */
   onActionClick?: React.MouseEventHandler<HTMLButtonElement>;
 
-  /** Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually. @default 5000 */
+  /** Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or `false` to persist until dismissed manually. @default false with `actionLabel`, 5000 otherwise */
   autoClose?: number | false;
 
   /** Pauses the `autoClose` countdown from outside, on top of the card's own pause on hover and focus (e.g. while a toast engine's stack is hovered). @default false */

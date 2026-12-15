@@ -33,7 +33,8 @@ function Toast({
   clickAriaLabel,
   actionLabel,
   onActionClick,
-  autoClose = DEFAULT_AUTO_CLOSE,
+  // Toasts with an action persist by default; see Guidelines.mdx, Decisions (WCAG 2.2.1).
+  autoClose = actionLabel ? false : DEFAULT_AUTO_CLOSE,
   paused = false,
   hideProgressBar = false,
   hideCloseButton = false,

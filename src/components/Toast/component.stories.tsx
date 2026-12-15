@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, waitFor } from 'storybook/test';
 import { MdCampaign } from 'react-icons/md';
 import BBBToast from './component';
 import { BBButton } from '../Button';
-import { TOAST_VARIANT_VALUES } from './constants';
+import { DEFAULT_AUTO_CLOSE, TOAST_VARIANT_VALUES } from './constants';
 
 const meta = {
   title: 'BBBToast',
@@ -57,7 +58,7 @@ const meta = {
     },
     autoClose: {
       control: 'number',
-      description: 'Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or false to persist until dismissed manually.',
+      description: 'Auto-dismiss delay in milliseconds, paused while the toast is hovered or focused, or false to persist until dismissed manually. Defaults to false with actionLabel, 5000 otherwise.',
     },
     paused: {
       control: 'boolean',
@@ -202,7 +203,7 @@ export const WithoutSeparator: Story = {
   },
 };
 
-/** Toast with an action button, rendered from `actionLabel` and wired to `onActionClick`. */
+/** Toast with an action button, rendered from `actionLabel` and wired to `onActionClick`; it stays until dismissed, with no countdown. */
 export const WithAction: Story = {
   args: {
     message: 'Screenshare failed',
@@ -210,6 +211,24 @@ export const WithAction: Story = {
     variant: 'error',
     actionLabel: 'Learn more',
     onActionClick: () => window.alert('Action clicked'),
+    onRequestClose: fn(),
+  },
+  play: async ({ args }) => {
+    // Waits past the default a toast without an action closes after.
+    await new Promise((resolve) => { setTimeout(resolve, DEFAULT_AUTO_CLOSE + 500); });
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
+  },
+};
+
+/** Toast with an action and an explicit `autoClose`, which still closes it once the delay runs out. */
+export const WithActionAndAutoClose: Story = {
+  args: {
+    ...WithAction.args,
+    autoClose: 1000,
+    onRequestClose: fn(),
+  },
+  play: async ({ args }) => {
+    await waitFor(() => expect(args.onRequestClose).toHaveBeenCalledTimes(1), { timeout: 2000 });
   },
 };
 

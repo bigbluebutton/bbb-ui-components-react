@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBToast guidelines
+
+## Accessibility
+
+When `onClick` or a button inside `content` is the only way to do something, pass `autoClose={false}`: only toasts with `actionLabel` stay open by default.
+
+## Decisions
+
+- **Toasts with an action don't close on their own by default.** The countdown pauses on hover and focus, but focus never moves to the toast, so keyboard and screen reader users would have to reach the action within 5 seconds (WCAG 2.2.1, Timing Adjustable); an explicit `autoClose` still wins. Rejected: moving focus to the toast, because it pulls focus away from whatever the user is doing; a longer delay for toasts with an action, because those users would still have to reach the toast to pause it; treating `onClick` as an action too, because it is usually a shortcut to something reachable elsewhere (opening the chat), and chat toasts would then pile up until dismissed.
