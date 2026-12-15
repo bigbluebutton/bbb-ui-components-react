@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -4897,7 +4897,7 @@ variant?: &quot;button&quot; | &quot;default&quot; | &quot;header&quot; | &quot;
         <label for="c-20-bbbutton-props" class="badge ok as-toggle">30 prop types</label>
         
         <label for="c-20-bbbutton-stories" class="badge ok as-toggle">22 stories</label>
-        
+        <label for="c-20-bbbutton-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -4915,7 +4915,7 @@ to be highly customizable and accessible, integrating with Tippy.js for tooltips
   
   
   <input id="c-20-bbbutton-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-20-bbbutton-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-20-bbbutton-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -5507,6 +5507,185 @@ import { fn } from 'storybook/test';</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Button/Guidelines.mdx</div>
+              <div># BBButton guidelines ## When to use Use BBButton when a person triggers an action, such a...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBButton guidelines
+
+## When to use
+
+Use BBButton when a person triggers an action, such as sending, saving, joining or closing.
+
+Use something else when:
+
+- The person turns a setting on or off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).
+- The person selects an option in a list or form: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs) or [BBBSelect](./?path=/docs/bbbselect--docs).
+- The person picks exactly one of a few options that are all visible, such as Timer or Stopwatch: use [BBBSegmentedControl](./?path=/docs/bbbsegmentedcontrol--docs).
+- The person opens a page or an external address: use a link.
+- The person moves to another view inside the app: use [BBBNavigation](./?path=/docs/bbbnavigation--docs).
+
+## Choose a button
+
+Answer these in order. Each answer sets one prop, and the default is right unless a question says otherwise.
+
+1. **How important is the action in this view?** The main one is `primary`, an alternative is `secondary`, a lower-emphasis one with a tinted fill is `tertiary`, and one that should stay out of the way is `subtle`. This sets `variant`.
+2. **What does it do to the person&#39;s work?** Use `danger` if it removes or ends something, and `neutral` if it should carry no brand color. Otherwise keep `default`. This sets `color`.
+3. **Is there room for a label?** Keep the `default` layout if there is. Use `circle` or `squared` for a familiar icon in a tight space, and `stacked` for an icon with a label below it. This sets `layout`.
+4. **How dense is the area around it?** Keep `md`, or use `sm` in dense areas such as rows and toolbars. This sets `size`.
+
+## Combine buttons
+
+Lay out buttons that appear together with [BBBButtonGroup](./?path=/docs/bbbbuttongroup--docs), which keeps them the same width and can stack them when space runs out. Set its `footer` prop in the footer of a side panel.
+
+Choose their variants by how the actions relate:
+
+- **Primary and secondary:** for decisions and forms, such as Save and Cancel.
+- **Primary and subtle:** when one action is optional, such as Continue and Skip step.
+- **Secondary and subtle:** when no action is dominant, such as Cancel and View details.
+- **Danger and secondary:** always when there is risk, such as Delete account and Cancel. Use `primary` with `danger` for the risky action, and `secondary` with `default` for the way out.
+- **Subtle and subtle danger:** to keep lists clean, such as Edit and Delete.
+- **Primary, secondary and subtle:** when there are more than two actions, such as Save, Cancel and View details.
+
+## Variants
+
+Variant sets how much attention a button asks for. Pick it by importance, not by looks. When every button is `primary`, none of them stands out.
+
+### Primary
+
+A solid fill. Use it for the most important action in that context, and make it clearly indicate the next step. Use only one per screen or section, because several compete with each other. Don&#39;t use it for secondary or optional actions.
+
+&lt;Canvas of={Stories.Primary} /&gt;
+
+### Secondary
+
+An outline on a white background. Use it for an alternative to the main action, such as Cancel, Back or Save draft. It supports other choices without competing with `primary`, and should never draw more attention than it.
+
+&lt;Canvas of={Stories.Secondary} /&gt;
+
+### Tertiary
+
+A light tint with no outline. [BBBToast](./?path=/docs/bbbtoast--docs) uses it, in the `sm` size, for its action button. The tint does not mean that the button is on: use `pressed` for that (see States). Avoid it with `danger` (see Colors).
+
+&lt;Canvas of={Stories.Tertiary} /&gt;
+
+### Subtle
+
+Underlined text with no fill or outline until hover. Use it for low-priority actions that must be available without drawing attention, in dense interfaces or where there are many actions. Don&#39;t use it for important or critical actions. It looks like a link, so use it for actions and a real link to open a page.
+
+&lt;Canvas of={Stories.Subtle} /&gt;
+
+## Colors
+
+Color says what kind of action it is. It works together with `variant`, which says how important the action is.
+
+- `default`: the brand color, except in `subtle`, where it is gray. Use it for most actions.
+- `danger`: red. Use it when the action removes or ends something, because it tells people to pause before they click. Say what will happen in the label too, since some people cannot see the color. Choose the variant by how critical the action is:
+  - `primary`: the main destructive action, such as deleting permanently. Ask for confirmation when needed, and use it sparingly so it keeps its impact.
+  - `secondary`: a destructive action that is not the main one, in dialogs or lists. Don&#39;t use it in place of `primary` when the action is critical.
+  - `subtle`: a low-priority destructive action, such as deleting an item in a list or table. Don&#39;t use it for a critical action without a confirmation.
+- `neutral`: gray text with no brand color. Use it for controls that should blend into their surroundings. It has no outline, so use it where its position or icon makes clear that it can be clicked.
+
+Two combinations need care:
+
+- `neutral` looks the same in `primary`, `secondary` and `tertiary`. Choose `primary` or `subtle`, and don&#39;t use `variant` to rank neutral buttons against each other.
+- `tertiary` with `danger` uses placeholder colors that have not been designed. Use `primary`, `secondary` or `subtle` with `danger` instead.
+
+## States
+
+The button handles these states itself, except `pressed`, `disabled` and `showFeedback`, which you set. There is no loading state.
+
+- **Default:** ready to use.
+- **Hover and active:** the fill, outline or text color changes to show that the button responds. Both look the same.
+- **Focus:** a 2px ring in the button&#39;s color shows where the keyboard is. It also appears after a click. Never remove it with `className`.
+- **Pressed:** set `pressed` to `true` or `false` to make the button a toggle, for an action that stays on until it is clicked again, such as Mute. While it is on, the button keeps a solid fill that depends on `color` and not on `variant`. Leave `pressed` unset on every other button.
+- **Disabled:** the button turns gray and ignores clicks. Every variant and color gets the same fill, so danger no longer looks like danger. A button that is on fades instead, so people can still see that it is on. Use it when the action is known but not available yet, and explain why in `tooltipLabel`: the button then stays reachable by hover and keyboard, and the reason is announced. Without a `tooltipLabel`, it cannot be hovered or focused. When the action will never apply, leave the button out.
+- **Click feedback:** replaces the label or icon after a click, for two seconds unless you change `feedbackDuration`. Use it when the result is not visible on screen, such as copying a link. It appears as soon as the button is clicked, so don&#39;t use it for an action that can fail later.
+
+&lt;Canvas of={Stories.Pressed} /&gt;
+
+&lt;Canvas of={Stories.Disabled} /&gt;
+
+&lt;Canvas of={Stories.DisabledWithTooltip} /&gt;
+
+&lt;Canvas of={Stories.WithFeedback} /&gt;
+
+For work that takes time, show progress next to the button with [BBBSpinner](./?path=/docs/bbbspinner--docs). For a setting, use [BBBToggle](./?path=/docs/bbbtoggle--docs) instead of `pressed`.
+
+## Layouts
+
+### Default
+
+A label, with optional icons before or after it. Use it unless space or the surrounding pattern calls for another, because a label is clearer than an icon alone. Put an icon that shows the action&#39;s meaning in `iconStart`. Use `iconEnd` for one that shows what comes next, such as an arrow.
+
+&lt;Canvas of={Stories.WithStartAndEndIcons} /&gt;
+
+### Circle and squared
+
+An icon with no visible label, for familiar actions in tight spaces. Both are the same size, so match the shape of the controls around them and don&#39;t mix the two in one group. Add a `tooltipLabel` so people can check the meaning. It also names the button for screen readers when nothing else does (see Accessibility).
+
+&lt;Canvas of={Stories.IconOnlySizes} /&gt;
+
+### Stacked
+
+An icon in a fixed box with the label below it, for a short row of large, equal actions. The label is cut off after two lines, so keep it to one or two words. Only the box can be clicked, not the label. `helperIcon` can offer a second action, with limits (see Don&#39;t).
+
+&lt;Canvas of={Stories.Stacked} /&gt;
+
+## Sizes and width
+
+- `md`: the default. Use it for most buttons, and for anything people may tap.
+- `sm`: less padding and, for icon-only buttons, a smaller box. Use it in dense areas, where space matters more than a large target.
+- `stacked` has one size and ignores `size`.
+- Keep one size within a group.
+
+&lt;Canvas of={Stories.AllSizes} /&gt;
+
+Use `fullWidth` in narrow containers, such as a side panel. When a label may not fit, for example once translated, use `labelOverflow=&quot;wrap&quot;` to keep all of it visible. Use `labelOverflow=&quot;ellipsis&quot;` only when the height must not change. It shows the full label in a tooltip.
+
+&lt;Canvas of={Stories.LabelOverflow} /&gt;
+
+## Do
+
+- Use only one `primary` button per screen or section, including dialogs.
+- Start the label with a verb that names the result, such as &quot;Save changes&quot;.
+- Use `color=&quot;danger&quot;` for actions that remove or end something.
+- Set `type=&quot;submit&quot;` on the button that submits a form.
+- Set `tooltipLabel` on a disabled button to say why it is not available.
+- Set `hideHelperIcon` on a `stacked` button that has no second action. The helper icon shows by default.
+- Use `fullWidth` and `labelOverflow` before overriding styles with `className`.
+
+## Don&#39;t
+
+- Don&#39;t use `variant=&quot;tertiary&quot;` with `color=&quot;danger&quot;`. Its colors are placeholders and have not been designed.
+- Don&#39;t rely on `variant` to separate `neutral` buttons. `primary`, `secondary` and `tertiary` look the same in that color.
+- Don&#39;t use `helperOnClick` for an action available nowhere else. The helper icon cannot be reached by keyboard.
+
+## Accessibility
+
+- Always pass `tooltipLabel` or `ariaLabel` to `circle` and `squared` buttons, because they have no visible label. `tooltipLabel` names the button when it has no `ariaLabel`, `ariaLabelledBy` or `label`. Otherwise it is announced as a description.
+- Set `pressed` to `false`, not unset, while a toggle is off, so it is still announced as a toggle.
+- Don&#39;t pass `ariaLabel` to replace a visible label. The visible label is what is announced.
+- Use `ariaLabelledBy` to name the button from another element, and `ariaDescribedBy` to add a description.
+- Click feedback (`showFeedback`) is announced as a status message. Include text in `feedbackContent`, because an icon alone announces nothing useful.
+
+## Decisions
+
+- **The button type defaults to `button`.** A button inside a form must not submit it by accident. Rejected: the browser default of `submit`, because it submits the enclosing form.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>

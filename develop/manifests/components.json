@@ -32,6 +32,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbutton.json#/components/bbbutton"
+      },
+      "docs": {
+        "bbbutton--guidelines": {
+          "id": "bbbutton--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbutton.json#/components/bbbutton/docs/bbbutton--guidelines"
+          },
+          "summary": "# BBButton guidelines ## When to use Use BBButton when a person triggers an action, such a..."
+        }
       }
     },
     "bbbbuttongroup": {
