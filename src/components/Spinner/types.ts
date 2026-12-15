@@ -1,3 +1,7 @@
+import { COLOR_VALUES } from './constants';
+
+export type SpinnerColor = typeof COLOR_VALUES[number];
+
 export interface StyledWrapperProps {
   $size: number | string;
 }
@@ -9,6 +13,7 @@ export interface StyledSvgProps {
 export interface StyledPathProps {
   $animate: boolean;
   $strokeWidth: number;
+  $color: SpinnerColor;
 }
 
 export interface SpinnerProps {
@@ -20,4 +25,13 @@ export interface SpinnerProps {
 
   /** When false, disables the rotation animation. @default true */
   animate?: boolean;
+
+  /** Stroke color: the theme's primary color, or the parent's text color (`currentColor`), e.g. inside a button. @default 'primary' */
+  color?: SpinnerColor;
+
+  /** Accessible name announced by screen readers; pass a translated string. @default 'Loading' */
+  ariaLabel?: string;
+
+  /** Value for the `data-test` attribute on the root element. */
+  dataTest?: string;
 }

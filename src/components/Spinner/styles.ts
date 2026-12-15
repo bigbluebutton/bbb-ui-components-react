@@ -1,6 +1,7 @@
 import styled, { keyframes, css } from 'styled-components';
 import { StyledWrapperProps, StyledSvgProps, StyledPathProps } from './types';
 import { colorBrand1 } from '../../stylesheets/palette';
+import { COLORS } from './constants';
 
 const rotate = keyframes`
   0% { transform: rotate(0deg); }
@@ -34,7 +35,7 @@ export const StyledSvg = styled.svg<StyledSvgProps>`
 
 export const Path = styled.circle<StyledPathProps>`
   fill: none;
-  stroke: ${colorBrand1};
+  stroke: ${({ $color }) => ($color === COLORS.INHERIT ? 'currentColor' : colorBrand1)};
   stroke-width: ${({ $strokeWidth }) => $strokeWidth}px;
   stroke-linecap: round;
   ${({ $animate }) =>
