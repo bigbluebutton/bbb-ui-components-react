@@ -11,10 +11,11 @@ Use BBButton when a person triggers an action, such as sending, saving, joining 
 
 Use something else when:
 
-- The person turns a setting on or off: use BBBToggle.
-- The person selects an option in a list or form: use BBBCheckbox or BBBSelect.
+- The person turns a setting on or off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).
+- The person selects an option in a list or form: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs) or [BBBSelect](./?path=/docs/bbbselect--docs).
+- The person picks exactly one of a few options that are all visible, such as Timer or Stopwatch: use [BBBSegmentedControl](./?path=/docs/bbbsegmentedcontrol--docs).
 - The person opens a page or an external address: use a link.
-- The person moves to another view inside the app: use BBBNavigation.
+- The person moves to another view inside the app: use [BBBNavigation](./?path=/docs/bbbnavigation--docs).
 
 ## Choose a button
 
@@ -27,7 +28,9 @@ Answer these in order. Each answer sets one prop, and the default is right unles
 
 ## Combine buttons
 
-When buttons appear together, for example in a dialog footer:
+Lay out buttons that appear together with [BBBButtonGroup](./?path=/docs/bbbbuttongroup--docs), which keeps them the same width and can stack them when space runs out. Set its `footer` prop in the footer of a side panel.
+
+Choose their variants by how the actions relate:
 
 - **Primary and secondary:** for decisions and forms, such as Save and Cancel.
 - **Primary and subtle:** when one action is optional, such as Continue and Skip step.
@@ -54,7 +57,7 @@ An outline on a white background. Use it for an alternative to the main action, 
 
 ### Tertiary
 
-A light tint with no outline. BBBToast uses it, in the `sm` size, for its action button. It is an ordinary button with no on or off state, so use BBBToggle for a setting. Avoid it with `danger` (see Colors).
+A light tint with no outline. [BBBToast](./?path=/docs/bbbtoast--docs) uses it, in the `sm` size, for its action button. The tint does not mean that the button is on: use `pressed` for that (see States). Avoid it with `danger` (see Colors).
 
 <Canvas of={Stories.Tertiary} />
 
@@ -82,19 +85,24 @@ Two combinations need care:
 
 ## States
 
-The button handles these states itself, except `disabled` and `showFeedback`, which you set. There is no loading or selected state.
+The button handles these states itself, except `pressed`, `disabled` and `showFeedback`, which you set. There is no loading state.
 
 - **Default:** ready to use.
-- **Hover and pressed:** the fill, outline or text color changes to show that the button responds. Both look the same.
+- **Hover and active:** the fill, outline or text color changes to show that the button responds. Both look the same.
 - **Focus:** a 2px ring in the button's color shows where the keyboard is. It also appears after a click. Never remove it with `className`.
-- **Disabled:** the button turns gray and ignores clicks and the keyboard. Every variant and color gets the same fill, so danger no longer looks like danger. Use it when the action is known but not available yet. Explain why in nearby text, because people cannot hover or focus the button to find out. When the action will never apply, leave the button out.
+- **Pressed:** set `pressed` to `true` or `false` to make the button a toggle, for an action that stays on until it is clicked again, such as Mute. While it is on, the button keeps a solid fill that depends on `color` and not on `variant`. Leave `pressed` unset on every other button.
+- **Disabled:** the button turns gray and ignores clicks. Every variant and color gets the same fill, so danger no longer looks like danger. A button that is on fades instead, so people can still see that it is on. Use it when the action is known but not available yet, and explain why in `tooltipLabel`: the button then stays reachable by hover and keyboard, and the reason is announced. Without a `tooltipLabel`, it cannot be hovered or focused. When the action will never apply, leave the button out.
 - **Click feedback:** replaces the label or icon after a click, for two seconds unless you change `feedbackDuration`. Use it when the result is not visible on screen, such as copying a link. It appears as soon as the button is clicked, so don't use it for an action that can fail later.
+
+<Canvas of={Stories.Pressed} />
 
 <Canvas of={Stories.Disabled} />
 
+<Canvas of={Stories.DisabledWithTooltip} />
+
 <Canvas of={Stories.WithFeedback} />
 
-For work that takes time, show progress next to the button with BBBSpinner. For a setting that stays on, use BBBToggle.
+For work that takes time, show progress next to the button with [BBBSpinner](./?path=/docs/bbbspinner--docs). For a setting, use [BBBToggle](./?path=/docs/bbbtoggle--docs) instead of `pressed`.
 
 ## Layouts
 
@@ -106,7 +114,7 @@ A label, with optional icons before or after it. Use it unless space or the surr
 
 ### Circle and squared
 
-An icon with no visible label, for familiar actions in tight spaces. Both are the same size, so match the shape of the controls around them and don't mix the two in one group. Add a `tooltipLabel` so people can check the meaning, and an `ariaLabel` to name the button.
+An icon with no visible label, for familiar actions in tight spaces. Both are the same size, so match the shape of the controls around them and don't mix the two in one group. Add a `tooltipLabel` so people can check the meaning. It also names the button for screen readers when nothing else does (see Accessibility).
 
 <Canvas of={Stories.IconOnlySizes} />
 
@@ -135,6 +143,7 @@ Use `fullWidth` in narrow containers, such as a side panel. When a label may not
 - Start the label with a verb that names the result, such as "Save changes".
 - Use `color="danger"` for actions that remove or end something.
 - Set `type="submit"` on the button that submits a form.
+- Set `tooltipLabel` on a disabled button to say why it is not available.
 - Set `hideHelperIcon` on a `stacked` button that has no second action. The helper icon shows by default.
 - Use `fullWidth` and `labelOverflow` before overriding styles with `className`.
 
@@ -142,12 +151,12 @@ Use `fullWidth` in narrow containers, such as a side panel. When a label may not
 
 - Don't use `variant="tertiary"` with `color="danger"`. Its colors are placeholders and have not been designed.
 - Don't rely on `variant` to separate `neutral` buttons. `primary`, `secondary` and `tertiary` look the same in that color.
-- Don't put the reason a button is disabled in its tooltip. A disabled button cannot be hovered or focused.
 - Don't use `helperOnClick` for an action available nowhere else. The helper icon cannot be reached by keyboard.
 
 ## Accessibility
 
-- Always pass `ariaLabel` to `circle` and `squared` buttons. They have no visible label, and `tooltipLabel` does not name the button.
+- Always pass `tooltipLabel` or `ariaLabel` to `circle` and `squared` buttons, because they have no visible label. `tooltipLabel` names the button when it has no `ariaLabel`, `ariaLabelledBy` or `label`. Otherwise it is announced as a description.
+- Set `pressed` to `false`, not unset, while a toggle is off, so it is still announced as a toggle.
 - Don't pass `ariaLabel` to replace a visible label. The visible label is what is announced.
 - Use `ariaLabelledBy` to name the button from another element, and `ariaDescribedBy` to add a description.
 - Click feedback (`showFeedback`) is announced as a status message. Include text in `feedbackContent`, because an icon alone announces nothing useful.
