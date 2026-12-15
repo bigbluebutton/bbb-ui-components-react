@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBAccordion from './component';
+import { expectHoverableTooltip } from '../../../.storybook/play/tooltip';
 import {
   TOOLTIP_PLACEMENT_VALUES,
   DEFAULT_TOOLTIP_PLACEMENT,
@@ -92,6 +93,9 @@ export const WithTooltip: Story = {
         <Typography>Content with tooltip.</Typography>
       </div>
     ),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expectHoverableTooltip(canvas.getByRole('button', { name: /With Tooltip/ }), userEvent);
   },
 };
 

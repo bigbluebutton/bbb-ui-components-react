@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBHint guidelines
+
+## Accessibility
+
+The hint is a polite live region (`role="status"`), labelled by its `title` or `label`. Its close button is named "Close".
+
+Closing the hint moves focus out of it instead of to the page body; see "Focus After Closing" in the README.
+
+## Decisions
+
+- **Closing the hint moves focus to the next focusable element, without a prop to choose it.** The close button is removed with the hint, so focus would fall back to `<body>` and keyboard and screen reader users would be sent to the top of the page (WCAG 2.4.3). Focus moves only after the hint is gone and only if it fell to `<body>`, so focus set in `onRequestClose` wins and a declined close leaves it alone. Rejected: a `returnFocusRef` prop, because it adds API for what `onRequestClose` already allows; moving focus before calling `onRequestClose`, because a controlled parent may keep the hint open.

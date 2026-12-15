@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import BBBAvatar from './component';
+import { expectHoverableTooltip } from '../../../.storybook/play/tooltip';
 import { AVATAR_SIZE_VALUES, DEFAULT_AVATAR_SIZE } from './constants';
 
 const meta = {
@@ -60,6 +61,9 @@ export const Default: Story = {
       <BBBAvatar {...args} name="Arthur Kaminski" avatarUrl="https://i.pravatar.cc/150?img=60" />
     </div>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await expectHoverableTooltip(canvas.getByText('AK'), userEvent);
+  },
 };
 
 /** All size variants rendered side by side. */

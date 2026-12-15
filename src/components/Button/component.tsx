@@ -17,7 +17,7 @@ import {
 import * as Styled from './styles';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
-import { TOOLTIP_PLUGINS } from '../../utils/tooltip';
+import { SILENT_TOOLTIP_PROPS } from '../../utils/tooltip';
 
 /**
  * A versatile Button component.
@@ -302,16 +302,14 @@ function Button(props: ButtonProps): JSX.Element {
       {buttonElement}
       {(tooltipLabel || showsTruncatedLabelTooltip) && (
         <Tippy
+          // Silent: `tooltipDescription` already names or describes the button, and the
+          // truncated-label tooltip repeats its accessible name.
+          {...SILENT_TOOLTIP_PROPS}
           reference={layout === LAYOUTS.STACKED ? wrapperRef : buttonRef}
           content={tooltipLabel || label}
           placement={tooltipPlacement}
-          plugins={TOOLTIP_PLUGINS}
           disabled={showsTruncatedLabelTooltip && !isLabelTruncated}
           trigger="mouseenter focusin"
-          // The button is already named or described by `tooltipDescription`, and the
-          // truncated-label tooltip repeats its accessible name, so Tippy must not add
-          // aria-describedby.
-          aria={{ content: null }}
         />
       )}
     </>
