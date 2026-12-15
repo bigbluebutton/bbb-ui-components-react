@@ -5,7 +5,7 @@
 
 ## Context
 
-The sidebar listed all 19 components in one flat, alphabetical list. It did not show which components serve the same need, and gave token and layout pages no place of their own.
+The sidebar listed all 21 components in one flat, alphabetical list. It did not show which components serve the same need, and gave token and layout pages no place of their own.
 
 ## Decision
 
