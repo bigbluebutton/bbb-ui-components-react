@@ -70,7 +70,7 @@ Useful to explain why a button is disabled. The tooltip shows on hover and keybo
 A disabled button with a `tooltipLabel` stays in the tab order so keyboard users can reach the tooltip: it gets `aria-disabled="true"` instead of the native `disabled` attribute, keeps the disabled look, and ignores clicks, Enter and Space, without submitting its form when `type="submit"`. Without a `tooltipLabel`, a disabled button is natively disabled.
 
 ```jsx
-import { BBButton } from 'bbb-ui-components-react';
+import { BBButton } from '@bigbluebutton/bbb-ui-components-react';
 
 <BBButton label="Start" disabled tooltipLabel="Pick a response type first" onClick={() => (console.log('clicked'))}/>
 ```
