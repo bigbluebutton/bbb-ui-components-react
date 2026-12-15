@@ -23,7 +23,8 @@ function Panel({ width, children }: { width: string; children: React.ReactNode }
 }
 
 const meta = {
-  title: 'BBBButtonGroup',
+  title: 'Components/Action/BBBButtonGroup',
+  id: 'bbbbuttongroup',
   component: BBBButtonGroup,
   tags: ['autodocs'],
   argTypes: {

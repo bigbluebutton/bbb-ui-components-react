@@ -37,7 +37,8 @@ function ControlledSegmentedControl(args: SegmentedControlProps) {
 }
 
 const meta = {
-  title: 'BBBSegmentedControl',
+  title: 'Components/Form/BBBSegmentedControl',
+  id: 'bbbsegmentedcontrol',
   component: BBBSegmentedControl,
   tags: ['autodocs'],
   argTypes: {
