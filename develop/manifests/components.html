@@ -6640,8 +6640,7 @@ Every change enters through a pull request, from designers and developers alike.
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { colors } from &#39;../stylesheets/colors&#39;;
-import { ColorTable, OtherColorTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Color&quot; id=&quot;color&quot; /&gt;
 
@@ -6660,18 +6659,114 @@ const Card = styled.div`
 
 To change a color in a host page, set one of its CSS variables. The samples below show the colors in use now. The default value applies when none of the variables is set.
 
-{Object.keys(colors).map((group) =&gt; (
-  &lt;section key={group}&gt;
-    &lt;h2 id={group}&gt;{group[0].toUpperCase() + group.slice(1)}&lt;/h2&gt;
-    &lt;ColorTable group={group} /&gt;
-  &lt;/section&gt;
-))}
+{/* BEGIN colors: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+## Background
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Background colors&quot; rows={[
+  { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
+  { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+## Border
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Border colors&quot; rows={[
+  { name: &#39;colors.border.default&#39;, value: &#39;#B0BDC9&#39;, cssVars: [&#39;--default-border&#39;, &#39;--color-border-default&#39;, &#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, cssVars: [&#39;--color-border-focus-ring&#39;] },
+  { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+## Brand
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Brand colors&quot; rows={[
+  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.brand2&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-2&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.brand3&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-3&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.aux&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-brand-aux&#39;, &#39;--color-hover-light&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.brand.light&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-blue-aux&#39;, &#39;--color-brand-light&#39;] },
+]} /&gt;
+
+## Neutral
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Neutral colors&quot; rows={[
+  { name: &#39;colors.neutral.darkGray&#39;, value: &#39;#393C48&#39;, cssVars: [&#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.neutral.gray&#39;, value: &#39;#4E5A66&#39;, cssVars: [&#39;--color-gray&#39;] },
+  { name: &#39;colors.neutral.lightGray&#39;, value: &#39;#F4F6FA&#39;, cssVars: [&#39;--color-light-gray&#39;] },
+  { name: &#39;colors.neutral.neutral1&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.neutral.neutral2&#39;, value: &#39;#717C91&#39;, cssVars: [&#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.neutral.neutral3&#39;, value: &#39;#B0BDC9&#39;, cssVars: [&#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.neutral.neutral4&#39;, value: &#39;#DCE4EC&#39;, cssVars: [&#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.neutral.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+## Semantic
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Semantic colors&quot; rows={[
+  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.semantic.errorDark&#39;, value: &#39;#AE1010&#39;, cssVars: [&#39;--color-danger-dark&#39;, &#39;--color-error-dark&#39;] },
+  { name: &#39;colors.semantic.success&#39;, value: &#39;#2DD36F&#39;, cssVars: [&#39;--color-success&#39;] },
+  { name: &#39;colors.semantic.warning&#39;, value: &#39;#F59240&#39;, cssVars: [&#39;--color-warning&#39;] },
+]} /&gt;
+
+## Hover
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Hover colors&quot; rows={[
+  { name: &#39;colors.hover.dark&#39;, value: &#39;#0C57A7&#39;, cssVars: [&#39;--color-hover-dark&#39;] },
+  { name: &#39;colors.hover.light&#39;, value: &#39;#D4E5FA&#39;, cssVars: [&#39;--color-hover-light&#39;] },
+  { name: &#39;colors.hover.neutral&#39;, value: &#39;#DCE4EC&#39;, cssVars: [&#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
+]} /&gt;
+
+## Icon
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Icon colors&quot; rows={[
+  { name: &#39;colors.icon.blue&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-icon-blue&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.icon.default&#39;, value: &#39;#717C91&#39;, cssVars: [&#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.icon.defaultDark&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, cssVars: [&#39;--color-icon-default-dark&#39;] },
+  { name: &#39;colors.icon.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-icon-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+## Overlay
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Overlay colors&quot; rows={[
+  { name: &#39;colors.overlay.default&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, cssVars: [&#39;--color-overlay&#39;] },
+]} /&gt;
+
+## Shadow
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Shadow colors&quot; rows={[
+  { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+]} /&gt;
+
+## Text
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Text colors&quot; rows={[
+  { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
+]} /&gt;
+
+## User
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;User colors&quot; rows={[
+  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, cssVars: [&#39;--color-user-you&#39;] },
+]} /&gt;
+
+{/* END colors */}
 
 ## Other
 
 These colors are not in the `colors` object. Import them by name from `@bigbluebutton/bbb-ui-components-react`.
 
-&lt;OtherColorTable /&gt;
+{/* BEGIN other: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Other colors&quot; rows={[
+  { name: &#39;colorSuccessDark&#39;, value: &#39;#209B51&#39;, cssVars: [&#39;--color-success-dark&#39;] },
+  { name: &#39;colorWarningDark&#39;, value: &#39;#D8680B&#39;, cssVars: [&#39;--color-warning-dark&#39;] },
+]} /&gt;
+
+{/* END other */}
 </code></pre>
           </div>
         </div>
@@ -6703,7 +6798,7 @@ These colors are not in the `colors` object. Import them by name from `@bigblueb
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { SpacingTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Spacing&quot; id=&quot;spacing&quot; /&gt;
 
@@ -6721,7 +6816,20 @@ const Card = styled.div`
 
 Unlike colors, a host page cannot override spacing. Pixel values assume the browser&#39;s default text size.
 
-&lt;SpacingTable /&gt;
+{/* BEGIN spacing: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;spacing&quot; caption=&quot;Spacing&quot; rows={[
+  { name: &#39;spacingXSmall&#39;, value: &#39;0.25rem (4px)&#39; },
+  { name: &#39;spacingSmall&#39;, value: &#39;0.5rem (8px)&#39; },
+  { name: &#39;spacingSmallMedium&#39;, value: &#39;0.75rem (12px)&#39; },
+  { name: &#39;spacingMedium&#39;, value: &#39;1rem (16px)&#39; },
+  { name: &#39;spacingMediumLarge&#39;, value: &#39;1.25rem (20px)&#39; },
+  { name: &#39;spacingLarge&#39;, value: &#39;1.5rem (24px)&#39; },
+  { name: &#39;spacingXLarge&#39;, value: &#39;2rem (32px)&#39; },
+  { name: &#39;spacingXXLarge&#39;, value: &#39;3rem (48px)&#39; },
+]} /&gt;
+
+{/* END spacing */}
 </code></pre>
           </div>
         </div>
@@ -6753,7 +6861,7 @@ Unlike colors, a host page cannot override spacing. Pixel values assume the brow
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { RadiusTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Radius&quot; id=&quot;radius&quot; /&gt;
 
@@ -6771,7 +6879,14 @@ const Card = styled.div`
 
 Unlike colors, a host page cannot override the radius. Pixel values assume the browser&#39;s default text size.
 
-&lt;RadiusTable /&gt;
+{/* BEGIN radius: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;radius&quot; caption=&quot;Border radius&quot; rows={[
+  { name: &#39;borderRadiusSmall&#39;, value: &#39;0.5rem (8px)&#39; },
+  { name: &#39;borderRadiusDefault&#39;, value: &#39;1rem (16px)&#39; },
+]} /&gt;
+
+{/* END radius */}
 </code></pre>
           </div>
         </div>
@@ -6803,7 +6918,7 @@ Unlike colors, a host page cannot override the radius. Pixel values assume the b
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { FontSizeTable, FontWeightTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Type&quot; id=&quot;type&quot; /&gt;
 
@@ -6813,11 +6928,28 @@ Use these tokens inside the library to size and weigh text. They are not exporte
 
 ## Size
 
-&lt;FontSizeTable /&gt;
+{/* BEGIN font size: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;fontSize&quot; caption=&quot;Font size&quot; rows={[
+  { name: &#39;fontSizeXSmall&#39;, value: &#39;0.75rem (12px)&#39; },
+  { name: &#39;fontSizeSmall&#39;, value: &#39;0.875rem (14px)&#39; },
+  { name: &#39;fontSizeDefault&#39;, value: &#39;1rem (16px)&#39; },
+  { name: &#39;fontSizeBig&#39;, value: &#39;1.125rem (18px)&#39; },
+]} /&gt;
+
+{/* END font size */}
 
 ## Weight
 
-&lt;FontWeightTable /&gt;
+{/* BEGIN font weight: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;fontWeight&quot; caption=&quot;Font weight&quot; rows={[
+  { name: &#39;fontWeightLight&#39;, value: &#39;400&#39; },
+  { name: &#39;fontWeightDefault&#39;, value: &#39;600&#39; },
+  { name: &#39;fontWeightHard&#39;, value: &#39;700&#39; },
+]} /&gt;
+
+{/* END font weight */}
 </code></pre>
           </div>
         </div>
