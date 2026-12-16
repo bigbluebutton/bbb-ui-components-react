@@ -6669,6 +6669,11 @@ Choose a color by what it is for, not by how it looks. A color with no purpose l
   { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, purpose: &#39;Light highlight, such as a selected item.&#39;, cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
   { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Secondary areas, such as action bars and fields.&#39;, cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
   { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Panels, cards and modals.&#39;, cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.background.inverse&#39;, value: &#39;#393C48&#39;, purpose: &#39;Tooltips and labels over video.&#39;, cssVars: [&#39;--color-background-inverse&#39;] },
+  { name: &#39;colors.background.room&#39;, value: &#39;#181A23&#39;, purpose: &#39;The dark background of the meeting room.&#39;, cssVars: [&#39;--color-background-room&#39;] },
+  { name: &#39;colors.background.roomOverlay&#39;, value: &#39;rgba(255, 255, 255, 0.15)&#39;, purpose: &#39;Translucent layer on the room background.&#39;, cssVars: [&#39;--color-background-room-overlay&#39;] },
+  { name: &#39;colors.background.roomOverlayStrong&#39;, value: &#39;#334150&#39;, purpose: &#39;Solid, stronger layer on the room background.&#39;, cssVars: [&#39;--color-background-room-overlay-strong&#39;] },
+  { name: &#39;colors.background.video&#39;, value: &#39;#001428&#39;, purpose: &#39;Behind a video.&#39;, cssVars: [&#39;--color-background-video&#39;] },
 ]} /&gt;
 
 ## Border
@@ -6678,6 +6683,7 @@ Choose a color by what it is for, not by how it looks. A color with no purpose l
   { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, purpose: &#39;Outline of a field with an error.&#39;, cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
   { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, purpose: &#39;Ring around a focused field. Use it together with colors.border.selected, never instead of it.&#39;, cssVars: [&#39;--color-border-focus-ring&#39;] },
   { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Outline of a focused or selected item.&#39;, cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.border.subtle&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Dividers.&#39;, cssVars: [&#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
 ]} /&gt;
 
 ## Brand
@@ -6739,6 +6745,7 @@ Choose a color by what it is for, not by how it looks. A color with no purpose l
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Shadow colors&quot; rows={[
   { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Shadow of elements that sit above the page, such as menus.&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;colors.shadow.strong&#39;, value: &#39;rgba(0, 0, 0, 0.2)&#39;, purpose: &#39;Shadow of toolbars and modals.&#39;, cssVars: [&#39;--color-shadow-strong&#39;] },
 ]} /&gt;
 
 ## Text
@@ -6747,6 +6754,8 @@ Choose a color by what it is for, not by how it looks. A color with no purpose l
   { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, purpose: &#39;Main text.&#39;, cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
   { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
   { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
+  { name: &#39;colors.text.onBrand&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Text on the brand color.&#39;, cssVars: [&#39;--color-text-on-brand&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.text.onDark&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Text on the dark room background.&#39;, cssVars: [&#39;--color-text-on-dark&#39;] },
 ]} /&gt;
 
 ## User
