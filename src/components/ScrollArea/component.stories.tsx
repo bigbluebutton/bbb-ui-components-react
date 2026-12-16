@@ -99,7 +99,7 @@ export const Default: Story = {
   },
 };
 
-/** Vertical list with top/bottom padding, so the fade blends over empty space instead of the first/last item. */
+/** Vertical list with top/bottom padding, so the first and last items do not touch the edges. */
 export const WithEdgePadding: Story = {
   args: {
     maxHeight: '250px',

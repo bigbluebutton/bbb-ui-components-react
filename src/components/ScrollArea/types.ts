@@ -35,15 +35,15 @@ export interface ScrollAreaProps {
   /** Background color the fade blends into. Required in practice when `fadeEdges` is `true` — if omitted, the fade is silently skipped. */
   fadeColor?: string;
 
-  /** Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Keeps the first item clear of the top fade instead of butting against it. */
+  /** Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Scrolls with the content. */
   paddingTop?: string;
 
-  /** Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Keeps the last item clear of the right fade instead of butting against it. */
+  /** Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Scrolls with the content. */
   paddingRight?: string;
 
-  /** Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Keeps the last item clear of the bottom fade instead of butting against it. */
+  /** Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Scrolls with the content. */
   paddingBottom?: string;
 
-  /** Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Keeps the first item clear of the left fade instead of butting against it. */
+  /** Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Scrolls with the content. */
   paddingLeft?: string;
 }

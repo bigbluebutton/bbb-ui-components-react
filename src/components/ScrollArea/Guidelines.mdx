@@ -1,0 +1,36 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBScrollArea guidelines
+
+## When to use
+
+Use BBBScrollArea when one part of the page scrolls by itself, such as a chat, a list or a side panel.
+
+Use something else when:
+
+- The whole page can scroll: let it.
+- The content is in a modal: [BBBModal](./?path=/docs/bbbmodal--docs) already scrolls its body.
+
+## Structure
+
+- **Content:** whatever scrolls.
+- **Scrollbar:** thin and rounded. Known gap: this style is not applied in Firefox.
+- **Edge fade:** optional, where there is more content to scroll to. It is drawn behind the content.
+- **Edge padding:** optional space between the content and the edges.
+
+<Canvas of={Stories.Default} />
+
+## Choose a scroll area
+
+- **Direction:** scroll one way only where possible. Vertical is the default.
+- **Limit:** set `maxHeight` or `maxWidth`, unless the container already limits it.
+- **Fade:** keep it when the cut-off content is not obvious. Set `fadeColor` to the background color, because without it there is no fade. Items with their own background cover it, so it only shows in the gaps between them.
+- **Padding:** add it when the first and last items should not touch the edge. It scrolls with the content, so it does not keep the other items clear of the fade.
+
+## Accessibility
+
+- It can be focused, so that people can scroll it with the keyboard. Known gap: this is true even when there is nothing to scroll.
+- Known gap: it has no role or name, and neither can be set. Put a heading before it.
