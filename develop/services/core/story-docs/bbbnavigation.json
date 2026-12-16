@@ -9,13 +9,13 @@
         "bbbnavigation--default": {
           "id": "bbbnavigation--default",
           "name": "Default",
-          "snippet": "const Default = () => <BBBNavigation label=\"Navigate\" onClick={() => {}} />;",
+          "snippet": "const Default = () => <BBBNavigation label=\"Settings\" onClick={() => {}} />;",
           "template": [
             "const Default = () => <BBBNavigation",
             {
               "kind": "attr",
               "arg": "label",
-              "text": " label=\"Navigate\"",
+              "text": " label=\"Settings\"",
               "space": " "
             },
             {

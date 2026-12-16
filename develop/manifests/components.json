@@ -259,6 +259,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbnavigation.json#/components/bbbnavigation"
+      },
+      "docs": {
+        "bbbnavigation--guidelines": {
+          "id": "bbbnavigation--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbnavigation.json#/components/bbbnavigation/docs/bbbnavigation--guidelines"
+          },
+          "summary": "# BBBNavigation guidelines ## When to use Use BBBNavigation to move to another view inside..."
+        }
       }
     },
     "bbbmodal": {

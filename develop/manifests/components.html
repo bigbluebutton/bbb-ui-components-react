@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">10 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">11 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -2402,7 +2402,7 @@ Open the modal below to see each part.
         <label for="c-8-bbbnavigation-props" class="badge ok as-toggle">9 prop types</label>
         
         <label for="c-8-bbbnavigation-stories" class="badge ok as-toggle">1 story</label>
-        
+        <label for="c-8-bbbnavigation-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -2417,7 +2417,7 @@ It can be used for navigation actions within an application.</div>
   
   
   <input id="c-8-bbbnavigation-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-8-bbbnavigation-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-8-bbbnavigation-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -2449,7 +2449,7 @@ ariaLabel?: string
 ariaLabelledBy?: string
 
 /**
- * Optional children (e.g., sub-menus) rendered within the button.
+ * Optional extra content (e.g., an icon or a count) rendered at the end of the button; not for buttons or links, since the whole component is a button.
  */
 children?: ReactNode
 
@@ -2499,11 +2499,61 @@ onKeyDown?: KeyboardEventHandler&lt;HTMLButtonElement&gt;</code></pre>
               </div>
               
               <div class="hint">Renders a basic navigation button with a label, default icon, and a click handler.</div>
-              <pre><code>const Default = () =&gt; &lt;BBBNavigation label=&quot;Navigate&quot; onClick={() =&gt; {}} /&gt;;</code></pre>
+              <pre><code>const Default = () =&gt; &lt;BBBNavigation label=&quot;Settings&quot; onClick={() =&gt; {}} /&gt;;</code></pre>
               
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Navigation/Guidelines.mdx</div>
+              <div># BBBNavigation guidelines ## When to use Use BBBNavigation to move to another view inside...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBNavigation guidelines
+
+## When to use
+
+Use BBBNavigation to move to another view inside the app. The default arrow points back, so it suits returning to the previous view.
+
+Use something else when:
+
+- The person triggers an action, such as saving or sending: use [BBButton](./?path=/docs/bbbutton--docs).
+- The person opens a page or an external address: use a link.
+- The content opens in place: use [BBBAccordion](./?path=/docs/bbbaccordion--docs).
+
+## Structure
+
+- **Icon:** at the start, in the brand color. It is an arrow that points back, and flips in right-to-left languages. It can be replaced, but a replacement does not flip.
+- **Label:** where the person will go.
+- **Extra content:** optional, at the end.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose the content
+
+- **Label:** name the place, such as &quot;Settings&quot;, and keep it short.
+- **Icon:** keep the arrow for going back, also when the label names the place. Replace it in every other case. If the new icon points in a direction, flip it in the app for right-to-left languages.
+- **Extra content:** use it for something to look at, such as an icon or a count. Don&#39;t put buttons or links in it, because the whole component is a button.
+
+## Accessibility
+
+- The label names the button, together with any text in the icon or the extra content. A count is read as a bare number, such as &quot;Messages 3&quot;.
+- Pass `ariaLabel` only when that is not enough, and start it with the label&#39;s words. It replaces all the text in the button, so include what the extra content says, such as &quot;Messages, 3 unread&quot;.
+- There is no selected state, so it does not show which view is open.
+- Known gap: inside a form it submits the form, because its type cannot be set.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>

@@ -95,7 +95,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Optional children (e.g., sub-menus) rendered within the button.",
+            "description": "Optional extra content (e.g., an icon or a count) rendered at the end of the button; not for buttons or links, since the whole component is a button.",
             "defaultValue": null,
             "parent": {
               "name": "NavigationProps",
@@ -244,7 +244,7 @@
         },
         "children": {
           "name": "children",
-          "description": "Optional children (e.g., sub-menus) rendered within the button.",
+          "description": "Optional extra content (e.g., an icon or a count) rendered at the end of the button; not for buttons or links, since the whole component is a button.",
           "type": {
             "required": false,
             "name": "other",
