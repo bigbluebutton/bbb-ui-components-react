@@ -1,6 +1,6 @@
 # BBBHint
 
-The `BBBHint` component is used to display informational messages to the user. It can be used to show tips, warnings, or other important information.
+The `BBBHint` component is used to display informational messages to the user. It can be used to show tips, short explanations, or other contextual information.
 
 ![Demo](assets/example.png)
 
