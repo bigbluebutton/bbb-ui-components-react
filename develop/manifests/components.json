@@ -85,6 +85,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbinput.json#/components/bbbinput"
+      },
+      "docs": {
+        "bbbinput--guidelines": {
+          "id": "bbbinput--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbinput.json#/components/bbbinput/docs/bbbinput--guidelines"
+          },
+          "summary": "# BBBInput guidelines ## When to use Use BBBInput for a message that people write and send..."
+        }
       }
     },
     "bbbsearch": {
@@ -96,6 +106,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbsearch.json#/components/bbbsearch"
+      },
+      "docs": {
+        "bbbsearch--guidelines": {
+          "id": "bbbsearch--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbsearch.json#/components/bbbsearch/docs/bbbsearch--guidelines"
+          },
+          "summary": "# BBBSearch guidelines ## When to use Use BBBSearch to find or filter something as people ..."
+        }
       }
     },
     "bbbsegmentedcontrol": {
@@ -160,6 +180,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbtextareainput.json#/components/bbbtextareainput"
+      },
+      "docs": {
+        "bbbtextareainput--guidelines": {
+          "id": "bbbtextareainput--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbtextareainput.json#/components/bbbtextareainput/docs/bbbtextareainput--guidelines"
+          },
+          "summary": "# BBBTextAreaInput guidelines ## When to use Use BBBTextAreaInput for an answer that may n..."
+        }
       }
     },
     "bbbtextinput": {
@@ -171,6 +201,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbtextinput.json#/components/bbbtextinput"
+      },
+      "docs": {
+        "bbbtextinput--guidelines": {
+          "id": "bbbtextinput--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbtextinput.json#/components/bbbtextinput/docs/bbbtextinput--guidelines"
+          },
+          "summary": "# BBBTextInput guidelines ## When to use Use BBBTextInput for a short answer on one line i..."
+        }
       }
     },
     "bbbtoggle": {

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbinput": {
+      "id": "bbbinput",
+      "name": "bbbinput",
+      "docs": {
+        "bbbinput--guidelines": {
+          "id": "bbbinput--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Input/Guidelines.mdx",
+          "title": "Components/Form/BBBInput",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBInput guidelines\n\n## When to use\n\nUse BBBInput for a message that people write and send in one place, such as a chat message. It has its own send button, and grows as they type.\n\nUse something else when:\n\n- The field is part of a form: use [BBBTextInput](./?path=/docs/bbbtextinput--docs) for one line, or [BBBTextAreaInput](./?path=/docs/bbbtextareainput--docs) for more.\n- The text filters or finds something: use [BBBSearch](./?path=/docs/bbbsearch--docs).\n\n## Structure\n\n- **Label:** optional, above the field.\n- **Field:** grows with the text, up to three rows by default.\n- **Action button:** at the end of the field, with an icon, a label or both.\n- **Extra content:** optional, before or after the button.\n- **Helper text:** optional, below the field. It is also where errors and the sent message appear.\n\n<Canvas of={Stories.Default} />\n\n## Choose an input\n\n- **Button:** use an icon alone for a familiar action such as sending, and a label when the action is not obvious.\n- **Enter key:** it sends by default, and Shift with Enter adds a line. Turn off `submitOnEnter` when people write longer text.\n- **Sent message:** turn on `showSentFeedback` when the result is not visible on screen. It appears as soon as the text is sent, so don't use it for something that can fail later.\n- **Errors:** set `error`, and say what to do in `helperText`.\n- **Controlled:** when the app sets `value`, it must clear the field after sending, because the component does not.\n\n## Accessibility\n\n- The label names the field. Without a label, pass `aria-label`.\n- Pass `buttonAriaLabel` when the button has only an icon.\n- Pass a translated `sentFeedbackContent`. The default is in English.\n- Known gap: the error state is shown by color only, and the red border is hidden while the field has focus, so always add helper text.\n- Known gap: Enter may send the text while a person is still choosing characters, for example in Japanese.\n",
+          "summary": "# BBBInput guidelines ## When to use Use BBBInput for a message that people write and send..."
+        }
+      }
+    }
+  }
+}

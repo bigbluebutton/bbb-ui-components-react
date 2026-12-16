@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbsearch": {
+      "id": "bbbsearch",
+      "name": "bbbsearch",
+      "docs": {
+        "bbbsearch--guidelines": {
+          "id": "bbbsearch--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Search/Guidelines.mdx",
+          "title": "Components/Form/BBBSearch",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBSearch guidelines\n\n## When to use\n\nUse BBBSearch to find or filter something as people type, such as a list of participants.\n\nUse something else when:\n\n- The text is saved or sent: use [BBBTextInput](./?path=/docs/bbbtextinput--docs) or [BBBInput](./?path=/docs/bbbinput--docs).\n- People pick from a short list: use [BBBSelect](./?path=/docs/bbbselect--docs).\n\n## Structure\n\n- **Search icon:** at the start.\n- **Field:** one line, with a placeholder.\n- **Clear button:** shows when there is text.\n- **Spinner:** replaces the clear button while results load.\n\n<Canvas of={Stories.Default} />\n\n## Choose a search\n\n- **Placeholder:** say what is searched, such as \"Search participants\".\n- **Delay:** it waits half a second after the last key. Shorten `debounce` when results are already in the app, and keep it when they come from a server.\n- **Loading:** set `isLoading` when results take time.\n- **Controlled:** when the app sets `value`, it must run the search itself, because `onSearch` is not called.\n- **Clearing:** `onClear` replaces what the clear button does. Pass it only when the app sets `value`, and empty the value there. Otherwise the text stays in the field.\n\n## Accessibility\n\n- The placeholder names the field, unless you pass `aria-label`. There is no visible label.\n- Announce how many results were found. The field does not.\n- Known gap: the clear button's name is always \"Clear search\", in English, and cannot be translated.\n",
+          "summary": "# BBBSearch guidelines ## When to use Use BBBSearch to find or filter something as people ..."
+        }
+      }
+    }
+  }
+}
