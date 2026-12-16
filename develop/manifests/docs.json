@@ -37,6 +37,15 @@
       "title": "Foundation/Radius",
       "summary": "# Radius Use a radius token to round the corners of an element, instead of a fixed value. ..."
     },
+    "shadow--docs": {
+      "id": "shadow--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/shadow--docs.json#/components/shadow--docs/docs/shadow--docs"
+      },
+      "title": "Foundation/Shadow",
+      "summary": "# Shadow A shadow shows what sits above the page. The more an element covers, the stronger..."
+    },
     "type--docs": {
       "id": "type--docs",
       "name": "Docs",

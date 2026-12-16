@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">22 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">23 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -6937,10 +6937,74 @@ Unlike colors, a host page cannot override the radius. Pixel values assume the b
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Foundation/Shadow</h2>
+      <div class="badges">
+        
+        <label for="doc-4-shadow-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/Shadow.mdx">shadow--docs · ./src/docs/Shadow.mdx</div>
+    <div># Shadow A shadow shows what sits above the page. The more an element covers, the stronger...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-shadow-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
+
+&lt;Meta title=&quot;Foundation/Shadow&quot; id=&quot;shadow&quot; /&gt;
+
+# Shadow
+
+A shadow shows what sits above the page. The more an element covers, the stronger its shadow. Use a shadow token instead of a fixed value.
+
+```jsx
+import { shadowFloating } from &#39;@bigbluebutton/bbb-ui-components-react&#39;;
+
+const Menu = styled.div`
+  box-shadow: ${shadowFloating};
+`;
+```
+
+- Use one shadow per surface. The strongest belongs to the element on top.
+- Don&#39;t put a shadow on an element that is part of the page, such as a card in a list.
+- Don&#39;t make a shadow stronger on a dark background, where it is barely visible. Let the contrast of the surface separate it, with a border if needed.
+
+A host page can change the color of a shadow, but not its size. The components do not all use these tokens yet.
+
+{/* BEGIN shadow: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;shadow&quot; caption=&quot;Shadow&quot; rows={[
+  { name: &#39;shadowSubtle&#39;, value: &#39;0 2px 4px 0 rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Small raised controls, such as a slider thumb or a send button.&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;shadowFloating&#39;, value: &#39;0 2px 12px 0 rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Menus, open lists and tooltips.&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;shadowHighlight&#39;, value: &#39;0 4px 16px 0 rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Notifications over video.&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;shadowModal&#39;, value: &#39;4px 8px 8px 0 rgba(0, 0, 0, 0.2)&#39;, purpose: &#39;Modals and dialogs.&#39;, cssVars: [&#39;--color-shadow-strong&#39;] },
+  { name: &#39;shadowFocus&#39;, value: &#39;0 0 0 3px rgba(29, 101, 212, 0.15)&#39;, purpose: &#39;Ring around a focused field. Use it together with the colors.border.selected outline, never instead of it.&#39;, cssVars: [&#39;--color-border-focus-ring&#39;] },
+]} /&gt;
+
+{/* END shadow */}
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Foundation/Type</h2>
       <div class="badges">
         
-        <label for="doc-4-type-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-type-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/docs/Type.mdx">type--docs · ./src/docs/Type.mdx</div>
@@ -6949,7 +7013,7 @@ Unlike colors, a host page cannot override the radius. Pixel values assume the b
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-type-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-type-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
