@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbselect": {
+      "id": "bbbselect",
+      "name": "bbbselect",
+      "docs": {
+        "bbbselect--guidelines": {
+          "id": "bbbselect--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Select/Guidelines.mdx",
+          "title": "Components/Form/BBBSelect",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBSelect guidelines\n\n## When to use\n\nUse BBBSelect to let people pick one option from a list that would take too much space if it were always open.\n\nUse something else when:\n\n- There are two options, on and off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).\n- There are a few options, and room to show them all: use [BBBSegmentedControl](./?path=/docs/bbbsegmentedcontrol--docs).\n- People pick any number of options: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs) for each.\n- People look for something in a long list: show the list in the page, with [BBBSearch](./?path=/docs/bbbsearch--docs) above it.\n\n## Structure\n\n- **Title:** optional, above the field.\n- **Icon:** optional, before the field.\n- **Field:** shows the selected option and an arrow.\n- **Options:** a list that opens below the field.\n\n<Canvas of={Stories.Default} />\n\n## Choose the content\n\n- **Title:** name what is being chosen, such as \"Language\". Keep it visible wherever there is room.\n- **Options:** keep them short, and put them in an order people expect, such as alphabetical.\n- **Starting value:** set one when there is a sensible choice. Without one the field is empty. To show a prompt such as \"Choose a language\", add it as an option with an empty value, start with that value and set `displayEmpty`.\n\n## Accessibility\n\n- The title names the field.\n- Known gap: without a title, `ariaLabel` does not name the field. Pass `inputProps={{ 'aria-label': 'Language' }}` instead.\n- Known gap: there is no helper text, so show errors and instructions next to it.\n- Known gap: in right-to-left languages the arrow stays on the right.\n",
+          "summary": "# BBBSelect guidelines ## When to use Use BBBSelect to let people pick one option from a l..."
+        }
+      }
+    }
+  }
+}

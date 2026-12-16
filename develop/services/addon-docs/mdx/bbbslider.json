@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbslider": {
+      "id": "bbbslider",
+      "name": "bbbslider",
+      "docs": {
+        "bbbslider--guidelines": {
+          "id": "bbbslider--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Slider/Guidelines.mdx",
+          "title": "Components/Form/BBBSlider",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBSlider guidelines\n\n## When to use\n\nUse BBBSlider to let people pick a value in a range when seeing the effect matters more than the exact number, such as a volume.\n\nUse something else when:\n\n- The exact value matters: use [BBBTextInput](./?path=/docs/bbbtextinput--docs).\n- The options have no natural order: use [BBBSelect](./?path=/docs/bbbselect--docs).\n- It only turns on or off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).\n\n## Structure\n\n- **Label:** optional, above the track.\n- **Helper text:** optional, below the label.\n- **Track and thumb:** the range and the current value. It is always horizontal, with one thumb.\n- **Icons:** optional, at each end of the track.\n- **Marks:** optional points on the track, with or without dots.\n- **Value label:** the current value, near the thumb.\n\n<Canvas of={Stories.WithMarks} />\n\n## Choose a slider\n\n- **Label:** name the value being changed.\n- **Marks:** use them to name the ends of the range or points in it. They do not limit the value. When only the marked values matter, set `step={null}`, so that the thumb stops only there.\n- **Icons:** use them to show what each end means, such as quiet and loud.\n- **Value label:** it shows while the thumb is in use. Keep it on when people compare values, and format it with its unit.\n- **Saving:** use `onChangeCommitted` for updates that are slow, so they run once at the end.\n\n## Accessibility\n\n- The label names the slider, and the helper text describes it. Without a label, pass `ariaLabel`.\n- The value is announced as a plain number. When the value label is formatted or the marks have names, pass `getAriaValueText`, so that people hear the same thing, such as \"70 percent\".\n- The icons are not announced, so don't let them be the only explanation.\n- The direction follows the page, so it works in right-to-left languages.\n- Known gap: the animations do not follow the person's reduced motion setting. Set `animate={false}` in the app when that setting is on.\n",
+          "summary": "# BBBSlider guidelines ## When to use Use BBBSlider to let people pick a value in a range ..."
+        }
+      }
+    }
+  }
+}

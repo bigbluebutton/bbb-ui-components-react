@@ -64,6 +64,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbcheckbox.json#/components/bbbcheckbox"
+      },
+      "docs": {
+        "bbbcheckbox--guidelines": {
+          "id": "bbbcheckbox--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbcheckbox.json#/components/bbbcheckbox/docs/bbbcheckbox--guidelines"
+          },
+          "summary": "# BBBCheckbox guidelines ## When to use Use BBBCheckbox to let people pick any number of o..."
+        }
       }
     },
     "bbbinput": {
@@ -108,6 +118,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbselect.json#/components/bbbselect"
+      },
+      "docs": {
+        "bbbselect--guidelines": {
+          "id": "bbbselect--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbselect.json#/components/bbbselect/docs/bbbselect--guidelines"
+          },
+          "summary": "# BBBSelect guidelines ## When to use Use BBBSelect to let people pick one option from a l..."
+        }
       }
     },
     "bbbslider": {
@@ -119,6 +139,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbslider.json#/components/bbbslider"
+      },
+      "docs": {
+        "bbbslider--guidelines": {
+          "id": "bbbslider--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbslider.json#/components/bbbslider/docs/bbbslider--guidelines"
+          },
+          "summary": "# BBBSlider guidelines ## When to use Use BBBSlider to let people pick a value in a range ..."
+        }
       }
     },
     "bbbtextareainput": {
@@ -152,6 +182,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbtoggle.json#/components/bbbtoggle"
+      },
+      "docs": {
+        "bbbtoggle--guidelines": {
+          "id": "bbbtoggle--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbtoggle.json#/components/bbbtoggle/docs/bbbtoggle--guidelines"
+          },
+          "summary": "# BBBToggle guidelines ## When to use Use BBBToggle to turn one setting on or off, when th..."
+        }
       }
     },
     "bbbaccordion": {

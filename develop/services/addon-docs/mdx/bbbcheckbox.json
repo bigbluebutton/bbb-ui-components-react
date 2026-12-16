@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbcheckbox": {
+      "id": "bbbcheckbox",
+      "name": "bbbcheckbox",
+      "docs": {
+        "bbbcheckbox--guidelines": {
+          "id": "bbbcheckbox--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Checkbox/Guidelines.mdx",
+          "title": "Components/Form/BBBCheckbox",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBCheckbox guidelines\n\n## When to use\n\nUse BBBCheckbox to let people pick any number of options, or to agree to something in a form. The choice usually applies when the form is sent.\n\nUse something else when:\n\n- A setting takes effect right away: use [BBBToggle](./?path=/docs/bbbtoggle--docs).\n- People pick one option from a list: use [BBBSelect](./?path=/docs/bbbselect--docs).\n\n## Structure\n\n- **Box:** square, or round.\n- **Label:** next to the box. Clicking it changes the box.\n- **Helper text:** optional, below the label.\n- **Tooltip:** optional, on hover and keyboard focus.\n\n<Canvas of={Stories.WithHelperText} />\n\n## Choose a checkbox\n\n- **Label:** say what is true when the box is checked, such as \"Mirror my webcam\". Avoid negatives.\n- **Label position:** keep the label after the box, unless the rows around it do otherwise.\n- **Round:** it looks like a radio button, so people may expect to pick only one. Prefer the square box.\n- **Disabled:** add a `tooltipLabel` that says why. The box then stays reachable by keyboard.\n\n## Accessibility\n\n- The label names the checkbox, and the helper text describes it. Without a label, pass `ariaLabel`.\n- Put what people must know in the helper text rather than the tooltip.\n",
+          "summary": "# BBBCheckbox guidelines ## When to use Use BBBCheckbox to let people pick any number of o..."
+        }
+      }
+    }
+  }
+}

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">14 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">18 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1285,7 +1285,7 @@ import { fn } from 'storybook/test';</code></pre>
         <label for="c-3-bbbcheckbox-props" class="badge ok as-toggle">45 prop types</label>
         
         <label for="c-3-bbbcheckbox-stories" class="badge ok as-toggle">7 stories</label>
-        
+        <label for="c-3-bbbcheckbox-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -1303,7 +1303,7 @@ and clicking the label will toggle the checkbox state.</div>
   
   
   <input id="c-3-bbbcheckbox-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-3-bbbcheckbox-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-3-bbbcheckbox-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -1630,6 +1630,55 @@ value?: unknown</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Checkbox/Guidelines.mdx</div>
+              <div># BBBCheckbox guidelines ## When to use Use BBBCheckbox to let people pick any number of o...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBCheckbox guidelines
+
+## When to use
+
+Use BBBCheckbox to let people pick any number of options, or to agree to something in a form. The choice usually applies when the form is sent.
+
+Use something else when:
+
+- A setting takes effect right away: use [BBBToggle](./?path=/docs/bbbtoggle--docs).
+- People pick one option from a list: use [BBBSelect](./?path=/docs/bbbselect--docs).
+
+## Structure
+
+- **Box:** square, or round.
+- **Label:** next to the box. Clicking it changes the box.
+- **Helper text:** optional, below the label.
+- **Tooltip:** optional, on hover and keyboard focus.
+
+&lt;Canvas of={Stories.WithHelperText} /&gt;
+
+## Choose a checkbox
+
+- **Label:** say what is true when the box is checked, such as &quot;Mirror my webcam&quot;. Avoid negatives.
+- **Label position:** keep the label after the box, unless the rows around it do otherwise.
+- **Round:** it looks like a radio button, so people may expect to pick only one. Prefer the square box.
+- **Disabled:** add a `tooltipLabel` that says why. The box then stays reachable by keyboard.
+
+## Accessibility
+
+- The label names the checkbox, and the helper text describes it. Without a label, pass `ariaLabel`.
+- Put what people must know in the helper text rather than the tooltip.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -3267,7 +3316,7 @@ import { fn } from 'storybook/test';</code></pre>
         <label for="c-12-bbbselect-props" class="badge ok as-toggle">30 prop types</label>
         
         <label for="c-12-bbbselect-stories" class="badge ok as-toggle">1 story</label>
-        
+        <label for="c-12-bbbselect-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -3284,7 +3333,7 @@ such as a title and an optional icon.</div>
   
   
   <input id="c-12-bbbselect-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-12-bbbselect-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-12-bbbselect-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -3502,6 +3551,58 @@ import MenuItem from '@mui/material/MenuItem';</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Select/Guidelines.mdx</div>
+              <div># BBBSelect guidelines ## When to use Use BBBSelect to let people pick one option from a l...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBSelect guidelines
+
+## When to use
+
+Use BBBSelect to let people pick one option from a list that would take too much space if it were always open.
+
+Use something else when:
+
+- There are two options, on and off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).
+- There are a few options, and room to show them all: use [BBBSegmentedControl](./?path=/docs/bbbsegmentedcontrol--docs).
+- People pick any number of options: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs) for each.
+- People look for something in a long list: show the list in the page, with [BBBSearch](./?path=/docs/bbbsearch--docs) above it.
+
+## Structure
+
+- **Title:** optional, above the field.
+- **Icon:** optional, before the field.
+- **Field:** shows the selected option and an arrow.
+- **Options:** a list that opens below the field.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose the content
+
+- **Title:** name what is being chosen, such as &quot;Language&quot;. Keep it visible wherever there is room.
+- **Options:** keep them short, and put them in an order people expect, such as alphabetical.
+- **Starting value:** set one when there is a sensible choice. Without one the field is empty. To show a prompt such as &quot;Choose a language&quot;, add it as an option with an empty value, start with that value and set `displayEmpty`.
+
+## Accessibility
+
+- The title names the field.
+- Known gap: without a title, `ariaLabel` does not name the field. Pass `inputProps={{ &#39;aria-label&#39;: &#39;Language&#39; }}` instead.
+- Known gap: there is no helper text, so show errors and instructions next to it.
+- Known gap: in right-to-left languages the arrow stays on the right.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -3523,7 +3624,7 @@ import MenuItem from '@mui/material/MenuItem';</code></pre>
         <label for="c-13-bbbslider-props" class="badge ok as-toggle">43 prop types</label>
         
         <label for="c-13-bbbslider-stories" class="badge ok as-toggle">11 stories</label>
-        
+        <label for="c-13-bbbslider-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -3540,7 +3641,7 @@ and keeps its accessible name and description on the underlying range input.</di
   
   
   <input id="c-13-bbbslider-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-13-bbbslider-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-13-bbbslider-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -3928,6 +4029,62 @@ import { MdBrightnessHigh, MdBrightnessLow } from 'react-icons/md';</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Slider/Guidelines.mdx</div>
+              <div># BBBSlider guidelines ## When to use Use BBBSlider to let people pick a value in a range ...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBSlider guidelines
+
+## When to use
+
+Use BBBSlider to let people pick a value in a range when seeing the effect matters more than the exact number, such as a volume.
+
+Use something else when:
+
+- The exact value matters: use [BBBTextInput](./?path=/docs/bbbtextinput--docs).
+- The options have no natural order: use [BBBSelect](./?path=/docs/bbbselect--docs).
+- It only turns on or off: use [BBBToggle](./?path=/docs/bbbtoggle--docs).
+
+## Structure
+
+- **Label:** optional, above the track.
+- **Helper text:** optional, below the label.
+- **Track and thumb:** the range and the current value. It is always horizontal, with one thumb.
+- **Icons:** optional, at each end of the track.
+- **Marks:** optional points on the track, with or without dots.
+- **Value label:** the current value, near the thumb.
+
+&lt;Canvas of={Stories.WithMarks} /&gt;
+
+## Choose a slider
+
+- **Label:** name the value being changed.
+- **Marks:** use them to name the ends of the range or points in it. They do not limit the value. When only the marked values matter, set `step={null}`, so that the thumb stops only there.
+- **Icons:** use them to show what each end means, such as quiet and loud.
+- **Value label:** it shows while the thumb is in use. Keep it on when people compare values, and format it with its unit.
+- **Saving:** use `onChangeCommitted` for updates that are slow, so they run once at the end.
+
+## Accessibility
+
+- The label names the slider, and the helper text describes it. Without a label, pass `ariaLabel`.
+- The value is announced as a plain number. When the value label is formatted or the marks have names, pass `getAriaValueText`, so that people hear the same thing, such as &quot;70 percent&quot;.
+- The icons are not announced, so don&#39;t let them be the only explanation.
+- The direction follows the page, so it works in right-to-left languages.
+- Known gap: the animations do not follow the person&#39;s reduced motion setting. Set `animate={false}` in the app when that setting is on.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -4783,7 +4940,7 @@ Every part is optional, but always include a title or content.
         <label for="c-18-bbbtoggle-props" class="badge ok as-toggle">45 prop types</label>
         
         <label for="c-18-bbbtoggle-stories" class="badge ok as-toggle">8 stories</label>
-        
+        <label for="c-18-bbbtoggle-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -4800,7 +4957,7 @@ It supports labels (label and helperText) and various textPosition configuration
   
   
   <input id="c-18-bbbtoggle-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-18-bbbtoggle-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-18-bbbtoggle-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -5135,6 +5292,56 @@ value?: unknown</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Toggle/Guidelines.mdx</div>
+              <div># BBBToggle guidelines ## When to use Use BBBToggle to turn one setting on or off, when th...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBToggle guidelines
+
+## When to use
+
+Use BBBToggle to turn one setting on or off, when the change takes effect right away.
+
+Use something else when:
+
+- The choice applies when a form is sent, or people pick several options: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs).
+- People pick one option from a list: use [BBBSelect](./?path=/docs/bbbselect--docs).
+- The person triggers an action: use [BBButton](./?path=/docs/bbbutton--docs).
+
+## Structure
+
+- **Switch:** shows whether the setting is on or off.
+- **Label:** the name of the setting. Clicking it changes the switch.
+- **Helper text:** optional, below the label.
+- **Tooltip:** optional, on hover and keyboard focus.
+
+&lt;Canvas of={Stories.WithHelper} /&gt;
+
+## Choose a toggle
+
+- **Label:** name the setting, such as &quot;Mute on join&quot;. It should still be true when the switch is on.
+- **Text position:** the same for every toggle in a group.
+- **Full width:** use it in lists of settings, so that the switches line up. It only works with the text on the left or right.
+- **Disabled:** add a `tooltipLabel` that says why. The switch then stays reachable by keyboard.
+
+## Accessibility
+
+- It is announced as a switch. The label names it, and the helper text describes it. Without a label, pass `ariaLabel`.
+- Known gap: in right-to-left languages the switch itself does not mirror.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>

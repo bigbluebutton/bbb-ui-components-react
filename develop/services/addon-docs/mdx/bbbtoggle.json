@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbtoggle": {
+      "id": "bbbtoggle",
+      "name": "bbbtoggle",
+      "docs": {
+        "bbbtoggle--guidelines": {
+          "id": "bbbtoggle--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Toggle/Guidelines.mdx",
+          "title": "Components/Form/BBBToggle",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBToggle guidelines\n\n## When to use\n\nUse BBBToggle to turn one setting on or off, when the change takes effect right away.\n\nUse something else when:\n\n- The choice applies when a form is sent, or people pick several options: use [BBBCheckbox](./?path=/docs/bbbcheckbox--docs).\n- People pick one option from a list: use [BBBSelect](./?path=/docs/bbbselect--docs).\n- The person triggers an action: use [BBButton](./?path=/docs/bbbutton--docs).\n\n## Structure\n\n- **Switch:** shows whether the setting is on or off.\n- **Label:** the name of the setting. Clicking it changes the switch.\n- **Helper text:** optional, below the label.\n- **Tooltip:** optional, on hover and keyboard focus.\n\n<Canvas of={Stories.WithHelper} />\n\n## Choose a toggle\n\n- **Label:** name the setting, such as \"Mute on join\". It should still be true when the switch is on.\n- **Text position:** the same for every toggle in a group.\n- **Full width:** use it in lists of settings, so that the switches line up. It only works with the text on the left or right.\n- **Disabled:** add a `tooltipLabel` that says why. The switch then stays reachable by keyboard.\n\n## Accessibility\n\n- It is announced as a switch. The label names it, and the helper text describes it. Without a label, pass `ariaLabel`.\n- Known gap: in right-to-left languages the switch itself does not mirror.\n",
+          "summary": "# BBBToggle guidelines ## When to use Use BBBToggle to turn one setting on or off, when th..."
+        }
+      }
+    }
+  }
+}
