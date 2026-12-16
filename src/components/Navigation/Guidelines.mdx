@@ -1,0 +1,37 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBNavigation guidelines
+
+## When to use
+
+Use BBBNavigation to move to another view inside the app. The default arrow points back, so it suits returning to the previous view.
+
+Use something else when:
+
+- The person triggers an action, such as saving or sending: use [BBButton](./?path=/docs/bbbutton--docs).
+- The person opens a page or an external address: use a link.
+- The content opens in place: use [BBBAccordion](./?path=/docs/bbbaccordion--docs).
+
+## Structure
+
+- **Icon:** at the start, in the brand color. It is an arrow that points back, and flips in right-to-left languages. It can be replaced, but a replacement does not flip.
+- **Label:** where the person will go.
+- **Extra content:** optional, at the end.
+
+<Canvas of={Stories.Default} />
+
+## Choose the content
+
+- **Label:** name the place, such as "Settings", and keep it short.
+- **Icon:** keep the arrow for going back, also when the label names the place. Replace it in every other case. If the new icon points in a direction, flip it in the app for right-to-left languages.
+- **Extra content:** use it for something to look at, such as an icon or a count. Don't put buttons or links in it, because the whole component is a button.
+
+## Accessibility
+
+- The label names the button, together with any text in the icon or the extra content. A count is read as a bare number, such as "Messages 3".
+- Pass `ariaLabel` only when that is not enough, and start it with the label's words. It replaces all the text in the button, so include what the extra content says, such as "Messages, 3 unread".
+- There is no selected state, so it does not show which view is open.
+- Known gap: inside a form it submits the form, because its type cannot be set.
