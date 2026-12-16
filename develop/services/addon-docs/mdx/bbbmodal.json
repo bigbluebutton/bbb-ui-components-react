@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbmodal": {
+      "id": "bbbmodal",
+      "name": "bbbmodal",
+      "docs": {
+        "bbbmodal--guidelines": {
+          "id": "bbbmodal--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Modal/Guidelines.mdx",
+          "title": "Components/Overlay/BBBModal",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBModal guidelines\n\n## When to use\n\nUse BBBModal when the person must make a decision or finish a short task before going on. It covers the page, so use it sparingly.\n\nUse something else when:\n\n- The message only reports what just happened: use [BBBToast](./?path=/docs/bbbtoast--docs).\n- The message explains something in the page: use [BBBHint](./?path=/docs/bbbhint--docs).\n- The extra content can open in place: use [BBBAccordion](./?path=/docs/bbbaccordion--docs).\n\n## Structure\n\n- **Overlay:** covers the page behind the modal.\n- **Title:** what the modal is about, at the top.\n- **Close button:** on the same line as the title.\n- **Body:** the content. It scrolls when it is too tall.\n- **Footer:** the actions. It stays in view while the body scrolls.\n- **Dividers:** optional lines between the title, body and footer.\n\nOpen the modal below to see each part.\n\n<Canvas of={Stories.Default} />\n\n## Choose a modal\n\n- **Footer:** put the actions here, with one `primary` button. Set `noFooter` when there are none, because an empty footer still takes up space.\n- **Ways to close:** Escape and clicking outside are both off by default. Turn on Escape unless the person must choose an action. Turn on clicking outside only when nothing they entered can be lost. Escape and the close button can discard it too, so when there are unsaved changes, ask for confirmation in `onRequestClose` before closing.\n- **No close button:** remove it only when the person must choose an action, and make sure the footer has a way out.\n- **Dividers:** add them when the body scrolls and its edges are hard to see.\n\n## Accessibility\n\n- Always pass `contentLabel`. The title is not used as the name of the dialog.\n- Pass `appElement`, so that screen readers ignore the page behind the modal.\n- Known gap: the close button's name is always \"close\", in English, and cannot be translated.\n",
+          "summary": "# BBBModal guidelines ## When to use Use BBBModal when the person must make a decision or ..."
+        }
+      }
+    }
+  }
+}

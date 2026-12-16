@@ -270,6 +270,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbmodal.json#/components/bbbmodal"
+      },
+      "docs": {
+        "bbbmodal--guidelines": {
+          "id": "bbbmodal--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbmodal.json#/components/bbbmodal/docs/bbbmodal--guidelines"
+          },
+          "summary": "# BBBModal guidelines ## When to use Use BBBModal when the person must make a decision or ..."
+        }
       }
     }
   },
