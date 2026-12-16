@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbscrollarea": {
+      "id": "bbbscrollarea",
+      "name": "bbbscrollarea",
+      "docs": {
+        "bbbscrollarea--guidelines": {
+          "id": "bbbscrollarea--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/ScrollArea/Guidelines.mdx",
+          "title": "Components/Display/BBBScrollArea",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBScrollArea guidelines\n\n## When to use\n\nUse BBBScrollArea when one part of the page scrolls by itself, such as a chat, a list or a side panel.\n\nUse something else when:\n\n- The whole page can scroll: let it.\n- The content is in a modal: [BBBModal](./?path=/docs/bbbmodal--docs) already scrolls its body.\n\n## Structure\n\n- **Content:** whatever scrolls.\n- **Scrollbar:** thin and rounded. Known gap: this style is not applied in Firefox.\n- **Edge fade:** optional, where there is more content to scroll to. It is drawn behind the content.\n- **Edge padding:** optional space between the content and the edges.\n\n<Canvas of={Stories.Default} />\n\n## Choose a scroll area\n\n- **Direction:** scroll one way only where possible. Vertical is the default.\n- **Limit:** set `maxHeight` or `maxWidth`, unless the container already limits it.\n- **Fade:** keep it when the cut-off content is not obvious. Set `fadeColor` to the background color, because without it there is no fade. Items with their own background cover it, so it only shows in the gaps between them.\n- **Padding:** add it when the first and last items should not touch the edge. It scrolls with the content, so it does not keep the other items clear of the fade.\n\n## Accessibility\n\n- It can be focused, so that people can scroll it with the keyboard. Known gap: this is true even when there is nothing to scroll.\n- Known gap: it has no role or name, and neither can be set. Put a heading before it.\n",
+          "summary": "# BBBScrollArea guidelines ## When to use Use BBBScrollArea when one part of the page scro..."
+        }
+      }
+    }
+  }
+}

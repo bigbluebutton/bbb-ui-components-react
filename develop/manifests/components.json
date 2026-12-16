@@ -163,6 +163,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbaccordion.json#/components/bbbaccordion"
+      },
+      "docs": {
+        "bbbaccordion--guidelines": {
+          "id": "bbbaccordion--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbaccordion.json#/components/bbbaccordion/docs/bbbaccordion--guidelines"
+          },
+          "summary": "# BBBAccordion guidelines ## When to use Use BBBAccordion to hide content that only some p..."
+        }
       }
     },
     "bbbavatar": {
@@ -174,6 +184,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbavatar.json#/components/bbbavatar"
+      },
+      "docs": {
+        "bbbavatar--guidelines": {
+          "id": "bbbavatar--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbavatar.json#/components/bbbavatar/docs/bbbavatar--guidelines"
+          },
+          "summary": "# BBBAvatar guidelines ## When to use Use BBBAvatar to show who a person is, for example i..."
+        }
       }
     },
     "bbbscrollarea": {
@@ -185,6 +205,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbscrollarea.json#/components/bbbscrollarea"
+      },
+      "docs": {
+        "bbbscrollarea--guidelines": {
+          "id": "bbbscrollarea--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbscrollarea.json#/components/bbbscrollarea/docs/bbbscrollarea--guidelines"
+          },
+          "summary": "# BBBScrollArea guidelines ## When to use Use BBBScrollArea when one part of the page scro..."
+        }
       }
     },
     "bbbhint": {

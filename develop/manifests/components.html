@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">11 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">14 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -649,7 +649,7 @@
         <label for="c-0-bbbaccordion-props" class="badge ok as-toggle">9 prop types</label>
         
         <label for="c-0-bbbaccordion-stories" class="badge ok as-toggle">3 stories</label>
-        
+        <label for="c-0-bbbaccordion-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -666,7 +666,7 @@ with a smooth animation. It also supports an optional tooltip on the header.</di
   
   
   <input id="c-0-bbbaccordion-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-0-bbbaccordion-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-0-bbbaccordion-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -782,6 +782,62 @@ import { DEFAULT_TOOLTIP_PLACEMENT, BUTTON_HEADER_POSITIONS } from './constants'
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Accordion/Guidelines.mdx</div>
+              <div># BBBAccordion guidelines ## When to use Use BBBAccordion to hide content that only some p...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBAccordion guidelines
+
+## When to use
+
+Use BBBAccordion to hide content that only some people need, such as advanced options, and let them open it in place.
+
+Use something else when:
+
+- Most people need the content: show it.
+- The person must respond before going on: use [BBBModal](./?path=/docs/bbbmodal--docs).
+- The content is another view: use [BBBNavigation](./?path=/docs/bbbnavigation--docs).
+
+## Structure
+
+- **Header:** a button that opens and closes the content.
+- **Arrow:** at the start of the header. It turns over when the content is open.
+- **Title:** what is inside.
+- **Extra header content:** optional, after the title.
+- **Content:** shown below the header when open.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose the content
+
+- **Title:** name what is inside, such as &quot;Advanced options&quot;, rather than &quot;More&quot;.
+- **Extra header content:** use it for something to look at, such as an icon. Don&#39;t put buttons or links in it, because the whole header is a button.
+- **Position of the extra content:** it sits next to the title. `buttonHeaderPosition=&quot;right&quot;` moves it to the far end only when the header is stretched, as in a grid or a flex column.
+- **Tooltip:** use it to add to the title, not to replace it.
+- **Important content:** keep it out. The accordion always starts closed, and the app cannot open it.
+- **Content that changes:** avoid content that grows while the accordion is open, such as another accordion or text that loads later. Known gap: the height is set on opening, so the part that does not fit is cut off.
+
+## Accessibility
+
+- The title names the header, together with any text in the extra content, including the label of an icon.
+- Pass `ariaLabel` only when that is not enough, and start it with the title. It replaces all the text in the header, so include what the extra content says.
+- Known gap: whether it is open or closed is not announced.
+- Known gap: closed content can still be reached by keyboard and screen readers.
+- Known gap: inside a form the header submits the form.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -803,7 +859,7 @@ import { DEFAULT_TOOLTIP_PLACEMENT, BUTTON_HEADER_POSITIONS } from './constants'
         <label for="c-1-bbbavatar-props" class="badge ok as-toggle">8 prop types</label>
         
         <label for="c-1-bbbavatar-stories" class="badge ok as-toggle">5 stories</label>
-        
+        <label for="c-1-bbbavatar-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -820,7 +876,7 @@ deterministically-colored background when no image is provided or it fails to lo
   
   
   <input id="c-1-bbbavatar-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-1-bbbavatar-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-1-bbbavatar-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -968,6 +1024,63 @@ size?: &quot;large&quot; | &quot;medium&quot; | &quot;small&quot; = &#39;medium&
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Avatar/Guidelines.mdx</div>
+              <div># BBBAvatar guidelines ## When to use Use BBBAvatar to show who a person is, for example i...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBAvatar guidelines
+
+## When to use
+
+Use BBBAvatar to show who a person is, for example in a list of people or next to a message.
+
+Use something else when:
+
+- The picture is not of a person: use an icon or an image.
+- The person can click it: put it inside a button or a link, because the avatar has no action. Give the button or link the person&#39;s name, for example with `aria-label`, because initials alone name it &quot;AK&quot;.
+
+## Structure
+
+- **Picture:** the person&#39;s image, or their initials when there is none or it fails to load.
+- **Shape:** a circle, or a rounded square for moderators.
+- **Color:** behind the initials, or around the image.
+- **Talking ring:** optional, in the same color.
+- **Tooltip:** the full name, on hover.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose an avatar
+
+- **Size:** use `small` in dense lists, `medium` in most places and `large` when the person is the focus.
+- **Color:** leave it out when the app has no color for the person. The avatar then picks one from the name, so it stays the same. Use `isYou` for the current person. It has no effect when `color` is set.
+- **Custom color:** make it dark enough, because the initials are always white.
+- **Shape:** use `isModerator` only for moderators, because the shape is how people recognize them.
+- **Tooltip:** turn it off with `disableTooltip` when the full name is already next to the avatar.
+
+&lt;Canvas of={Stories.Types} /&gt;
+
+## Accessibility
+
+- Show the name next to the avatar whenever there is room. Initials alone may match several people.
+- Say in text that a person is a moderator or is talking. The avatar shows both only visually.
+- An image is announced with the name. Known gap: this cannot be turned off, so a name next to the image is read twice.
+- Known gap: initials are announced as letters only.
+- Known gap: the tooltip appears on hover only, so it cannot be reached by keyboard.
+- Known gap: the talking ring does not follow the person&#39;s reduced motion setting.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -2575,7 +2688,7 @@ Use something else when:
         <label for="c-9-bbbscrollarea-props" class="badge ok as-toggle">11 prop types</label>
         
         <label for="c-9-bbbscrollarea-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
-        
+        <label for="c-9-bbbscrollarea-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -2592,7 +2705,7 @@ scrollbar look, with optional axis control, size capping, and edge fading.</div>
   
   
   <input id="c-9-bbbscrollarea-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-9-bbbscrollarea-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-9-bbbscrollarea-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -2639,22 +2752,22 @@ maxHeight?: string
 maxWidth?: string
 
 /**
- * Space reserved below the content, before the scrollable area&#39;s bottom edge (e.g. &#39;1rem&#39;). Keeps the last item clear of the bottom fade instead of butting against it.
+ * Space reserved below the content, before the scrollable area&#39;s bottom edge (e.g. &#39;1rem&#39;). Scrolls with the content.
  */
 paddingBottom?: string
 
 /**
- * Space reserved to the left of the content, before the scrollable area&#39;s left edge (e.g. &#39;1rem&#39;). Keeps the first item clear of the left fade instead of butting against it.
+ * Space reserved to the left of the content, before the scrollable area&#39;s left edge (e.g. &#39;1rem&#39;). Scrolls with the content.
  */
 paddingLeft?: string
 
 /**
- * Space reserved to the right of the content, before the scrollable area&#39;s right edge (e.g. &#39;1rem&#39;). Keeps the last item clear of the right fade instead of butting against it.
+ * Space reserved to the right of the content, before the scrollable area&#39;s right edge (e.g. &#39;1rem&#39;). Scrolls with the content.
  */
 paddingRight?: string
 
 /**
- * Space reserved above the content, before the scrollable area&#39;s top edge (e.g. &#39;1rem&#39;). Keeps the first item clear of the top fade instead of butting against it.
+ * Space reserved above the content, before the scrollable area&#39;s top edge (e.g. &#39;1rem&#39;). Scrolls with the content.
  */
 paddingTop?: string
 
@@ -2694,7 +2807,7 @@ import { colorWhite } from '../../stylesheets/palette';</code></pre>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Vertical list with top/bottom padding, so the fade blends over empty space instead of the first/last item.</div>
+              <div class="hint">Vertical list with top/bottom padding, so the first and last items do not touch the edges.</div>
               <pre><code>const WithEdgePadding = () =&gt; &lt;BBBScrollArea maxHeight=&quot;250px&quot; fadeColor={colorWhite} paddingTop=&quot;1rem&quot; paddingBottom=&quot;1rem&quot;&gt;&lt;VerticalList /&gt;&lt;/BBBScrollArea&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `VerticalList` could not be resolved statically.</div>
             </div>
@@ -2720,6 +2833,55 @@ import { colorWhite } from '../../stylesheets/palette';</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/ScrollArea/Guidelines.mdx</div>
+              <div># BBBScrollArea guidelines ## When to use Use BBBScrollArea when one part of the page scro...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBScrollArea guidelines
+
+## When to use
+
+Use BBBScrollArea when one part of the page scrolls by itself, such as a chat, a list or a side panel.
+
+Use something else when:
+
+- The whole page can scroll: let it.
+- The content is in a modal: [BBBModal](./?path=/docs/bbbmodal--docs) already scrolls its body.
+
+## Structure
+
+- **Content:** whatever scrolls.
+- **Scrollbar:** thin and rounded. Known gap: this style is not applied in Firefox.
+- **Edge fade:** optional, where there is more content to scroll to. It is drawn behind the content.
+- **Edge padding:** optional space between the content and the edges.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose a scroll area
+
+- **Direction:** scroll one way only where possible. Vertical is the default.
+- **Limit:** set `maxHeight` or `maxWidth`, unless the container already limits it.
+- **Fade:** keep it when the cut-off content is not obvious. Set `fadeColor` to the background color, because without it there is no fade. Items with their own background cover it, so it only shows in the gaps between them.
+- **Padding:** add it when the first and last items should not touch the edge. It scrolls with the content, so it does not keep the other items clear of the fade.
+
+## Accessibility
+
+- It can be focused, so that people can scroll it with the keyboard. Known gap: this is true even when there is nothing to scroll.
+- Known gap: it has no role or name, and neither can be set. Put a heading before it.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>

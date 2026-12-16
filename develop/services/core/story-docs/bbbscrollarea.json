@@ -95,7 +95,7 @@
             },
             "</BBBScrollArea>;"
           ],
-          "description": "Vertical list with top/bottom padding, so the fade blends over empty space instead of the first/last item.",
+          "description": "Vertical list with top/bottom padding, so the first and last items do not touch the edges.",
           "warning": "Incomplete snippet: `VerticalList` could not be resolved statically."
         },
         "bbbscrollarea--no-fade": {

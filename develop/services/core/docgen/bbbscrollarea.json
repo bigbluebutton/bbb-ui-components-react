@@ -158,7 +158,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Keeps the first item clear of the top fade instead of butting against it.",
+            "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Scrolls with the content.",
             "defaultValue": null,
             "parent": {
               "name": "ScrollAreaProps",
@@ -177,7 +177,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Keeps the last item clear of the right fade instead of butting against it.",
+            "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Scrolls with the content.",
             "defaultValue": null,
             "parent": {
               "name": "ScrollAreaProps",
@@ -196,7 +196,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Keeps the last item clear of the bottom fade instead of butting against it.",
+            "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Scrolls with the content.",
             "defaultValue": null,
             "parent": {
               "name": "ScrollAreaProps",
@@ -215,7 +215,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Keeps the first item clear of the left fade instead of butting against it.",
+            "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Scrolls with the content.",
             "defaultValue": null,
             "parent": {
               "name": "ScrollAreaProps",
@@ -334,7 +334,7 @@
         },
         "paddingTop": {
           "name": "paddingTop",
-          "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Keeps the first item clear of the top fade instead of butting against it.",
+          "description": "Space reserved above the content, before the scrollable area's top edge (e.g. '1rem'). Scrolls with the content.",
           "type": {
             "required": false,
             "name": "string"
@@ -347,7 +347,7 @@
         },
         "paddingRight": {
           "name": "paddingRight",
-          "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Keeps the last item clear of the right fade instead of butting against it.",
+          "description": "Space reserved to the right of the content, before the scrollable area's right edge (e.g. '1rem'). Scrolls with the content.",
           "type": {
             "required": false,
             "name": "string"
@@ -360,7 +360,7 @@
         },
         "paddingBottom": {
           "name": "paddingBottom",
-          "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Keeps the last item clear of the bottom fade instead of butting against it.",
+          "description": "Space reserved below the content, before the scrollable area's bottom edge (e.g. '1rem'). Scrolls with the content.",
           "type": {
             "required": false,
             "name": "string"
@@ -373,7 +373,7 @@
         },
         "paddingLeft": {
           "name": "paddingLeft",
-          "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Keeps the first item clear of the left fade instead of butting against it.",
+          "description": "Space reserved to the left of the content, before the scrollable area's left edge (e.g. '1rem'). Scrolls with the content.",
           "type": {
             "required": false,
             "name": "string"

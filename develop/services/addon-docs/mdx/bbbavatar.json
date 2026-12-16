@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbavatar": {
+      "id": "bbbavatar",
+      "name": "bbbavatar",
+      "docs": {
+        "bbbavatar--guidelines": {
+          "id": "bbbavatar--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Avatar/Guidelines.mdx",
+          "title": "Components/Display/BBBAvatar",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBAvatar guidelines\n\n## When to use\n\nUse BBBAvatar to show who a person is, for example in a list of people or next to a message.\n\nUse something else when:\n\n- The picture is not of a person: use an icon or an image.\n- The person can click it: put it inside a button or a link, because the avatar has no action. Give the button or link the person's name, for example with `aria-label`, because initials alone name it \"AK\".\n\n## Structure\n\n- **Picture:** the person's image, or their initials when there is none or it fails to load.\n- **Shape:** a circle, or a rounded square for moderators.\n- **Color:** behind the initials, or around the image.\n- **Talking ring:** optional, in the same color.\n- **Tooltip:** the full name, on hover.\n\n<Canvas of={Stories.Default} />\n\n## Choose an avatar\n\n- **Size:** use `small` in dense lists, `medium` in most places and `large` when the person is the focus.\n- **Color:** leave it out when the app has no color for the person. The avatar then picks one from the name, so it stays the same. Use `isYou` for the current person. It has no effect when `color` is set.\n- **Custom color:** make it dark enough, because the initials are always white.\n- **Shape:** use `isModerator` only for moderators, because the shape is how people recognize them.\n- **Tooltip:** turn it off with `disableTooltip` when the full name is already next to the avatar.\n\n<Canvas of={Stories.Types} />\n\n## Accessibility\n\n- Show the name next to the avatar whenever there is room. Initials alone may match several people.\n- Say in text that a person is a moderator or is talking. The avatar shows both only visually.\n- An image is announced with the name. Known gap: this cannot be turned off, so a name next to the image is read twice.\n- Known gap: initials are announced as letters only.\n- Known gap: the tooltip appears on hover only, so it cannot be reached by keyboard.\n- Known gap: the talking ring does not follow the person's reduced motion setting.\n",
+          "summary": "# BBBAvatar guidelines ## When to use Use BBBAvatar to show who a person is, for example i..."
+        }
+      }
+    }
+  }
+}
