@@ -6659,29 +6659,31 @@ const Card = styled.div`
 
 To change a color in a host page, set one of its CSS variables. The samples below show the colors in use now. The default value applies when none of the variables is set.
 
+Choose a color by what it is for, not by how it looks. A color with no purpose listed has no agreed use yet, so don&#39;t choose it for new work.
+
 {/* BEGIN colors: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 ## Background
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Background colors&quot; rows={[
-  { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
-  { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
-  { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, purpose: &#39;Light highlight, such as a selected item.&#39;, cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Secondary areas, such as action bars and fields.&#39;, cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
+  { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Panels, cards and modals.&#39;, cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
 ]} /&gt;
 
 ## Border
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Border colors&quot; rows={[
-  { name: &#39;colors.border.default&#39;, value: &#39;#B0BDC9&#39;, cssVars: [&#39;--default-border&#39;, &#39;--color-border-default&#39;, &#39;--color-neutral-3&#39;] },
-  { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
-  { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, cssVars: [&#39;--color-border-focus-ring&#39;] },
-  { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.border.default&#39;, value: &#39;#B0BDC9&#39;, purpose: &#39;Outline of fields and controls.&#39;, cssVars: [&#39;--default-border&#39;, &#39;--color-border-default&#39;, &#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, purpose: &#39;Outline of a field with an error.&#39;, cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, purpose: &#39;Ring around a focused field. Use it together with colors.border.selected, never instead of it.&#39;, cssVars: [&#39;--color-border-focus-ring&#39;] },
+  { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Outline of a focused or selected item.&#39;, cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
 ]} /&gt;
 
 ## Brand
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Brand colors&quot; rows={[
-  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Main actions, links and highlighted text.&#39;, cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
   { name: &#39;colors.brand.brand2&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-2&#39;, &#39;--color-brand-1&#39;] },
   { name: &#39;colors.brand.brand3&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-3&#39;, &#39;--color-brand-1&#39;] },
   { name: &#39;colors.brand.aux&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-brand-aux&#39;, &#39;--color-hover-light&#39;, &#39;--color-brand-light&#39;] },
@@ -6691,66 +6693,66 @@ To change a color in a host page, set one of its CSS variables. The samples belo
 ## Neutral
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Neutral colors&quot; rows={[
-  { name: &#39;colors.neutral.darkGray&#39;, value: &#39;#393C48&#39;, cssVars: [&#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.neutral.darkGray&#39;, value: &#39;#393C48&#39;, purpose: &#39;Base value. Prefer colors.text.default for text.&#39;, cssVars: [&#39;--color-dark-gray&#39;] },
   { name: &#39;colors.neutral.gray&#39;, value: &#39;#4E5A66&#39;, cssVars: [&#39;--color-gray&#39;] },
-  { name: &#39;colors.neutral.lightGray&#39;, value: &#39;#F4F6FA&#39;, cssVars: [&#39;--color-light-gray&#39;] },
-  { name: &#39;colors.neutral.neutral1&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-neutral-1&#39;] },
-  { name: &#39;colors.neutral.neutral2&#39;, value: &#39;#717C91&#39;, cssVars: [&#39;--color-neutral-2&#39;] },
-  { name: &#39;colors.neutral.neutral3&#39;, value: &#39;#B0BDC9&#39;, cssVars: [&#39;--color-neutral-3&#39;] },
-  { name: &#39;colors.neutral.neutral4&#39;, value: &#39;#DCE4EC&#39;, cssVars: [&#39;--color-neutral-4&#39;] },
-  { name: &#39;colors.neutral.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.neutral.lightGray&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Base value. Prefer colors.background.light for backgrounds.&#39;, cssVars: [&#39;--color-light-gray&#39;] },
+  { name: &#39;colors.neutral.neutral1&#39;, value: &#39;#616C80&#39;, purpose: &#39;Base value. Prefer colors.text.secondary for text.&#39;, cssVars: [&#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.neutral.neutral2&#39;, value: &#39;#717C91&#39;, purpose: &#39;Base value. Prefer colors.icon.default for icons.&#39;, cssVars: [&#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.neutral.neutral3&#39;, value: &#39;#B0BDC9&#39;, purpose: &#39;Base value. Prefer colors.border.default for outlines.&#39;, cssVars: [&#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.neutral.neutral4&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Base value. Prefer colors.hover.neutral for hover.&#39;, cssVars: [&#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.neutral.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Base value. Prefer colors.background.white for backgrounds and colors.icon.white for icons.&#39;, cssVars: [&#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
 ]} /&gt;
 
 ## Semantic
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Semantic colors&quot; rows={[
-  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
-  { name: &#39;colors.semantic.errorDark&#39;, value: &#39;#AE1010&#39;, cssVars: [&#39;--color-danger-dark&#39;, &#39;--color-error-dark&#39;] },
-  { name: &#39;colors.semantic.success&#39;, value: &#39;#2DD36F&#39;, cssVars: [&#39;--color-success&#39;] },
-  { name: &#39;colors.semantic.warning&#39;, value: &#39;#F59240&#39;, cssVars: [&#39;--color-warning&#39;] },
+  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, purpose: &#39;Errors and destructive actions, such as leaving or ending.&#39;, cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.semantic.errorDark&#39;, value: &#39;#AE1010&#39;, purpose: &#39;Hover on a destructive action.&#39;, cssVars: [&#39;--color-danger-dark&#39;, &#39;--color-error-dark&#39;] },
+  { name: &#39;colors.semantic.success&#39;, value: &#39;#2DD36F&#39;, purpose: &#39;Success, such as a good connection.&#39;, cssVars: [&#39;--color-success&#39;] },
+  { name: &#39;colors.semantic.warning&#39;, value: &#39;#F59240&#39;, purpose: &#39;Warnings.&#39;, cssVars: [&#39;--color-warning&#39;] },
 ]} /&gt;
 
 ## Hover
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Hover colors&quot; rows={[
-  { name: &#39;colors.hover.dark&#39;, value: &#39;#0C57A7&#39;, cssVars: [&#39;--color-hover-dark&#39;] },
-  { name: &#39;colors.hover.light&#39;, value: &#39;#D4E5FA&#39;, cssVars: [&#39;--color-hover-light&#39;] },
-  { name: &#39;colors.hover.neutral&#39;, value: &#39;#DCE4EC&#39;, cssVars: [&#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.hover.dark&#39;, value: &#39;#0C57A7&#39;, purpose: &#39;Hover on a main action filled with the brand color.&#39;, cssVars: [&#39;--color-hover-dark&#39;] },
+  { name: &#39;colors.hover.light&#39;, value: &#39;#D4E5FA&#39;, purpose: &#39;Hover on an item with a light brand background.&#39;, cssVars: [&#39;--color-hover-light&#39;] },
+  { name: &#39;colors.hover.neutral&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Neutral hover on a surface.&#39;, cssVars: [&#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
 ]} /&gt;
 
 ## Icon
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Icon colors&quot; rows={[
-  { name: &#39;colors.icon.blue&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-icon-blue&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.icon.default&#39;, value: &#39;#717C91&#39;, cssVars: [&#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
-  { name: &#39;colors.icon.defaultDark&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, cssVars: [&#39;--color-icon-default-dark&#39;] },
-  { name: &#39;colors.icon.white&#39;, value: &#39;#FFFFFF&#39;, cssVars: [&#39;--color-icon-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.icon.blue&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Icons in the brand color.&#39;, cssVars: [&#39;--color-icon-blue&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.icon.default&#39;, value: &#39;#717C91&#39;, purpose: &#39;Icons on a light background.&#39;, cssVars: [&#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.icon.defaultDark&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, purpose: &#39;Icons on a dark background.&#39;, cssVars: [&#39;--color-icon-default-dark&#39;] },
+  { name: &#39;colors.icon.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Icons on the brand color.&#39;, cssVars: [&#39;--color-icon-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
 ]} /&gt;
 
 ## Overlay
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Overlay colors&quot; rows={[
-  { name: &#39;colors.overlay.default&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, cssVars: [&#39;--color-overlay&#39;] },
+  { name: &#39;colors.overlay.default&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, purpose: &#39;Layer behind a modal.&#39;, cssVars: [&#39;--color-overlay&#39;] },
 ]} /&gt;
 
 ## Shadow
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Shadow colors&quot; rows={[
-  { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Shadow of elements that sit above the page, such as menus.&#39;, cssVars: [&#39;--color-shadow-default&#39;] },
 ]} /&gt;
 
 ## Text
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Text colors&quot; rows={[
-  { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
-  { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
-  { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
+  { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, purpose: &#39;Main text.&#39;, cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
 ]} /&gt;
 
 ## User
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;User colors&quot; rows={[
-  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, cssVars: [&#39;--color-user-you&#39;] },
+  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, purpose: &#39;Avatar of the person using the app.&#39;, cssVars: [&#39;--color-user-you&#39;] },
 ]} /&gt;
 
 {/* END colors */}
@@ -6762,8 +6764,8 @@ These colors are not in the `colors` object. Import them by name from `@bigblueb
 {/* BEGIN other: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;Other colors&quot; rows={[
-  { name: &#39;colorSuccessDark&#39;, value: &#39;#209B51&#39;, cssVars: [&#39;--color-success-dark&#39;] },
-  { name: &#39;colorWarningDark&#39;, value: &#39;#D8680B&#39;, cssVars: [&#39;--color-warning-dark&#39;] },
+  { name: &#39;colorSuccessDark&#39;, value: &#39;#209B51&#39;, purpose: &#39;Fill behind a white icon that reports success.&#39;, cssVars: [&#39;--color-success-dark&#39;] },
+  { name: &#39;colorWarningDark&#39;, value: &#39;#D8680B&#39;, purpose: &#39;Fill behind a white icon that reports a warning.&#39;, cssVars: [&#39;--color-warning-dark&#39;] },
 ]} /&gt;
 
 {/* END other */}
@@ -6819,14 +6821,14 @@ Unlike colors, a host page cannot override spacing. Pixel values assume the brow
 {/* BEGIN spacing: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;spacing&quot; caption=&quot;Spacing&quot; rows={[
-  { name: &#39;spacingXSmall&#39;, value: &#39;0.25rem (4px)&#39; },
-  { name: &#39;spacingSmall&#39;, value: &#39;0.5rem (8px)&#39; },
-  { name: &#39;spacingSmallMedium&#39;, value: &#39;0.75rem (12px)&#39; },
-  { name: &#39;spacingMedium&#39;, value: &#39;1rem (16px)&#39; },
-  { name: &#39;spacingMediumLarge&#39;, value: &#39;1.25rem (20px)&#39; },
-  { name: &#39;spacingLarge&#39;, value: &#39;1.5rem (24px)&#39; },
-  { name: &#39;spacingXLarge&#39;, value: &#39;2rem (32px)&#39; },
-  { name: &#39;spacingXXLarge&#39;, value: &#39;3rem (48px)&#39; },
+  { name: &#39;spacingXSmall&#39;, value: &#39;0.25rem (4px)&#39;, purpose: &#39;Minimum space, such as between a short icon and its text, or the vertical padding of pills and tooltips.&#39; },
+  { name: &#39;spacingSmall&#39;, value: &#39;0.5rem (8px)&#39;, purpose: &#39;Between related items, such as list items, menu items and icons in a group.&#39; },
+  { name: &#39;spacingSmallMedium&#39;, value: &#39;0.75rem (12px)&#39;, purpose: &#39;Between a title and its content inside a section.&#39; },
+  { name: &#39;spacingMedium&#39;, value: &#39;1rem (16px)&#39;, purpose: &#39;Padding of medium components, such as fields and cards, and the default space between elements.&#39; },
+  { name: &#39;spacingMediumLarge&#39;, value: &#39;1.25rem (20px)&#39;, purpose: &#39;Occasional use. Prefer spacingMedium or spacingLarge.&#39; },
+  { name: &#39;spacingLarge&#39;, value: &#39;1.5rem (24px)&#39;, purpose: &#39;Padding of panels and modals, and the space between sections.&#39; },
+  { name: &#39;spacingXLarge&#39;, value: &#39;2rem (32px)&#39;, purpose: &#39;Between large groups.&#39; },
+  { name: &#39;spacingXXLarge&#39;, value: &#39;3rem (48px)&#39;, purpose: &#39;Between page blocks.&#39; },
 ]} /&gt;
 
 {/* END spacing */}
@@ -6882,8 +6884,8 @@ Unlike colors, a host page cannot override the radius. Pixel values assume the b
 {/* BEGIN radius: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;radius&quot; caption=&quot;Border radius&quot; rows={[
-  { name: &#39;borderRadiusSmall&#39;, value: &#39;0.5rem (8px)&#39; },
-  { name: &#39;borderRadiusDefault&#39;, value: &#39;1rem (16px)&#39; },
+  { name: &#39;borderRadiusSmall&#39;, value: &#39;0.5rem (8px)&#39;, purpose: &#39;Elements up to about 40px, such as list items, tooltips and square icon buttons.&#39; },
+  { name: &#39;borderRadiusDefault&#39;, value: &#39;1rem (16px)&#39;, purpose: &#39;Medium controls and containers, about 40 to 600px, such as buttons, fields, cards and modals.&#39; },
 ]} /&gt;
 
 {/* END radius */}
@@ -6931,10 +6933,10 @@ Use these tokens inside the library to size and weigh text. They are not exporte
 {/* BEGIN font size: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;fontSize&quot; caption=&quot;Font size&quot; rows={[
-  { name: &#39;fontSizeXSmall&#39;, value: &#39;0.75rem (12px)&#39; },
-  { name: &#39;fontSizeSmall&#39;, value: &#39;0.875rem (14px)&#39; },
-  { name: &#39;fontSizeDefault&#39;, value: &#39;1rem (16px)&#39; },
-  { name: &#39;fontSizeBig&#39;, value: &#39;1.125rem (18px)&#39; },
+  { name: &#39;fontSizeXSmall&#39;, value: &#39;0.75rem (12px)&#39;, purpose: &#39;Minimum supporting text and small labels. Nothing smaller.&#39; },
+  { name: &#39;fontSizeSmall&#39;, value: &#39;0.875rem (14px)&#39;, purpose: &#39;Labels, descriptions and secondary text.&#39; },
+  { name: &#39;fontSizeDefault&#39;, value: &#39;1rem (16px)&#39;, purpose: &#39;Default text, panel titles and buttons.&#39; },
+  { name: &#39;fontSizeBig&#39;, value: &#39;1.125rem (18px)&#39;, purpose: &#39;Used by BBBToggle, BBBSlider and BBBToast. Elsewhere prefer fontSizeDefault.&#39; },
 ]} /&gt;
 
 {/* END font size */}
@@ -6944,9 +6946,9 @@ Use these tokens inside the library to size and weigh text. They are not exporte
 {/* BEGIN font weight: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;fontWeight&quot; caption=&quot;Font weight&quot; rows={[
-  { name: &#39;fontWeightLight&#39;, value: &#39;400&#39; },
-  { name: &#39;fontWeightDefault&#39;, value: &#39;600&#39; },
-  { name: &#39;fontWeightHard&#39;, value: &#39;700&#39; },
+  { name: &#39;fontWeightLight&#39;, value: &#39;400&#39;, purpose: &#39;Running text.&#39; },
+  { name: &#39;fontWeightDefault&#39;, value: &#39;600&#39;, purpose: &#39;Buttons, section titles and labels.&#39; },
+  { name: &#39;fontWeightHard&#39;, value: &#39;700&#39;, purpose: &#39;Panel titles and selected items. Not for emphasis inside running text.&#39; },
 ]} /&gt;
 
 {/* END font weight */}
