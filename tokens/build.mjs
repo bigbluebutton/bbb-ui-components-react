@@ -155,15 +155,19 @@ const fallbackOf = (value) => {
 const withPx = (value) => (value.endsWith('rem') ? `${value} (${parseFloat(value) * 16}px)` : value);
 const bySize = (a, b) => parseFloat(a.$value) - parseFloat(b.$value);
 
+// When to use the token. Left out when that has not been decided.
+const purpose = (t) => (t.$description ? { purpose: t.$description } : {});
+
 const colorTokens = allTokens.filter((t) => t.path[0] === 'color' && !ext(t).internal);
 const exportedName = (t) => (ext(t).colorsKey ? `colors.${ext(t).colorsKey}` : t.name);
 const colorRow = (t) => ({
   name: exportedName(t),
   value: fallbackOf(t.$value),
+  ...purpose(t),
   cssVars: t.$value.match(/--[\w-]+/g) ?? [],
   ...(t.$deprecated && { deprecation: `Deprecated.${deprecationReason(t, colorTokens, exportedName)}` }),
 });
-const sizeRow = (t) => ({ name: t.name, value: withPx(t.$value) });
+const sizeRow = (t) => ({ name: t.name, value: withPx(t.$value), ...purpose(t) });
 const sized = (prefix) => allTokens.filter((t) => t.name.startsWith(prefix)).sort(bySize).map(sizeRow);
 
 const grouped = colorTokens.filter((t) => ext(t).colorsKey);
