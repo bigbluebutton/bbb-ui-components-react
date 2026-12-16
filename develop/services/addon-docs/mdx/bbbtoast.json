@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbtoast": {
+      "id": "bbbtoast",
+      "name": "bbbtoast",
+      "docs": {
+        "bbbtoast--guidelines": {
+          "id": "bbbtoast--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Toast/Guidelines.mdx",
+          "title": "Components/Feedback/BBBToast",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBToast guidelines\n\n## When to use\n\nUse BBBToast for a short message about something that just happened, such as a recording starting or a screen share failing. It appears on top of the page and is usually temporary.\n\nUse something else when:\n\n- The message belongs next to the content it explains: use [BBBHint](./?path=/docs/bbbhint--docs).\n- The person must respond before going on: use [BBBModal](./?path=/docs/bbbmodal--docs).\n- The message is about a single field: show it with that field, for example with the error state of [BBBTextInput](./?path=/docs/bbbtextinput--docs).\n\n## Structure\n\n- **Icon:** a round badge that shows the kind of message.\n- **Title:** what happened, in a few words.\n- **Close button:** on the same line as the title.\n- **Separator:** a line between the title and the content.\n- **Content:** details, links or buttons below the title.\n- **Action button:** one button below the content.\n- **Progress bar:** the time left, along the bottom edge.\n\nEvery part is optional, but always include a title or content.\n\n<Canvas of={Stories.WithAction} />\n\n## Choose a toast\n\n- **Variant:** choose it by what the message reports. `default` and `info` share a color, so only their icons differ.\n- **How long it stays:** use `autoClose` when missing the message does no harm. Turn it off when the person needs to see the message or act on it, and keep the close button unless the app decides when the toast goes away.\n- **Removing it:** the toast never removes itself. The close button and `autoClose` only call `onRequestClose`, so the app has to remove the toast there.\n- **Size:** use `small` where space is limited, such as chat alerts.\n\n## Accessibility\n\n- `warning` and `error` are announced right away, which can interrupt what is being read. The other variants wait.\n- The icon is not announced, so say what happened in the text, such as \"Screenshare failed\".\n- The default label of the close button is in English, so always pass a translated one.\n- When the toast is shown inside a container that is already announced, as in the BigBlueButton client, pass `role=\"none\"` and `aria-live=\"off\"`, so the message is not announced twice.\n",
+          "summary": "# BBBToast guidelines ## When to use Use BBBToast for a short message about something that..."
+        }
+      }
+    }
+  }
+}

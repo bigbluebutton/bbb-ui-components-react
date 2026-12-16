@@ -196,6 +196,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbhint.json#/components/bbbhint"
+      },
+      "docs": {
+        "bbbhint--guidelines": {
+          "id": "bbbhint--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbhint.json#/components/bbbhint/docs/bbbhint--guidelines"
+          },
+          "summary": "# BBBHint guidelines ## When to use Use BBBHint for a tip or short explanation that sits i..."
+        }
       }
     },
     "bbbspinner": {
@@ -207,6 +217,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbspinner.json#/components/bbbspinner"
+      },
+      "docs": {
+        "bbbspinner--guidelines": {
+          "id": "bbbspinner--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbspinner.json#/components/bbbspinner/docs/bbbspinner--guidelines"
+          },
+          "summary": "# BBBSpinner guidelines ## When to use Use BBBSpinner while something is loading or being ..."
+        }
       }
     },
     "bbbtoast": {
@@ -218,6 +238,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/bbbtoast.json#/components/bbbtoast"
+      },
+      "docs": {
+        "bbbtoast--guidelines": {
+          "id": "bbbtoast--guidelines",
+          "name": "Guidelines",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/bbbtoast.json#/components/bbbtoast/docs/bbbtoast--guidelines"
+          },
+          "summary": "# BBBToast guidelines ## When to use Use BBBToast for a short message about something that..."
+        }
       }
     },
     "bbbnavigation": {

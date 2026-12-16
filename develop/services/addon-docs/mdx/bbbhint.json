@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bbbhint": {
+      "id": "bbbhint",
+      "name": "bbbhint",
+      "docs": {
+        "bbbhint--guidelines": {
+          "id": "bbbhint--guidelines",
+          "name": "Guidelines",
+          "path": "./src/components/Hint/Guidelines.mdx",
+          "title": "Components/Feedback/BBBHint",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as Stories from './component.stories';\n\n<Meta of={Stories} name=\"Guidelines\" />\n\n# BBBHint guidelines\n\n## When to use\n\nUse BBBHint for a tip or short explanation that sits in the page, next to the content it is about.\n\nUse something else when:\n\n- Something just happened and the message is temporary: use [BBBToast](./?path=/docs/bbbtoast--docs).\n- The person must respond before going on: use [BBBModal](./?path=/docs/bbbmodal--docs).\n- The message reports a problem or a warning: use [BBBToast](./?path=/docs/bbbtoast--docs) with the `warning` or `error` variant. BBBHint has a single style, so it does not look more urgent.\n\n## Structure\n\n- **Icon:** an information icon at the start. It can be replaced.\n- **Title:** optional, in bold.\n- **Label:** the hint itself, and the only required part. It sits next to the icon, or below the title when there is one.\n- **Extra content:** optional, after the label.\n- **Close button:** at the end of the first line.\n\n<Canvas of={Stories.Uncontrolled} />\n\n## Choose a hint\n\n- **Title:** leave it out when the label is one short line. Add it when the label needs a heading.\n- **Closing:** keep the close button when the hint is only useful once. Remove it when the hint must stay in view.\n- **Showing it again:** once closed, the hint stays hidden until it is mounted again, even if its text changes. To remember that it was closed or to show it again, set `open` and update it in `onRequestClose`.\n\n## Accessibility\n\n- The hint is a polite status message, so it does not interrupt what is being read.\n- Put everything important in the title and label. The icon is not announced.\n- Known gap: the close button's name is always \"Close\", in English, and cannot be translated.\n",
+          "summary": "# BBBHint guidelines ## When to use Use BBBHint for a tip or short explanation that sits i..."
+        }
+      }
+    }
+  }
+}

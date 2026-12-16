@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1608,7 +1608,7 @@ This component provides a styled divider that supports horizontal/vertical orien
         <label for="c-5-bbbhint-props" class="badge ok as-toggle">7 prop types</label>
         
         <label for="c-5-bbbhint-stories" class="badge ok as-toggle">4 stories</label>
-        
+        <label for="c-5-bbbhint-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -1627,7 +1627,7 @@ Visibility is uncontrolled by default (the hint closes itself when its close but
   
   
   <input id="c-5-bbbhint-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-5-bbbhint-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-5-bbbhint-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -1734,6 +1734,57 @@ title?: string</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Hint/Guidelines.mdx</div>
+              <div># BBBHint guidelines ## When to use Use BBBHint for a tip or short explanation that sits i...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBHint guidelines
+
+## When to use
+
+Use BBBHint for a tip or short explanation that sits in the page, next to the content it is about.
+
+Use something else when:
+
+- Something just happened and the message is temporary: use [BBBToast](./?path=/docs/bbbtoast--docs).
+- The person must respond before going on: use [BBBModal](./?path=/docs/bbbmodal--docs).
+- The message reports a problem or a warning: use [BBBToast](./?path=/docs/bbbtoast--docs) with the `warning` or `error` variant. BBBHint has a single style, so it does not look more urgent.
+
+## Structure
+
+- **Icon:** an information icon at the start. It can be replaced.
+- **Title:** optional, in bold.
+- **Label:** the hint itself, and the only required part. It sits next to the icon, or below the title when there is one.
+- **Extra content:** optional, after the label.
+- **Close button:** at the end of the first line.
+
+&lt;Canvas of={Stories.Uncontrolled} /&gt;
+
+## Choose a hint
+
+- **Title:** leave it out when the label is one short line. Add it when the label needs a heading.
+- **Closing:** keep the close button when the hint is only useful once. Remove it when the hint must stay in view.
+- **Showing it again:** once closed, the hint stays hidden until it is mounted again, even if its text changes. To remember that it was closed or to show it again, set `open` and update it in `onRequestClose`.
+
+## Accessibility
+
+- The hint is a polite status message, so it does not interrupt what is being read.
+- Put everything important in the title and label. The icon is not announced.
+- Known gap: the close button&#39;s name is always &quot;Close&quot;, in English, and cannot be translated.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -3631,7 +3682,7 @@ import { MdBrightnessHigh, MdBrightnessLow } from 'react-icons/md';</code></pre>
         <label for="c-14-bbbspinner-props" class="badge ok as-toggle">3 prop types</label>
         
         <label for="c-14-bbbspinner-stories" class="badge ok as-toggle">2 stories</label>
-        
+        <label for="c-14-bbbspinner-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -3647,7 +3698,7 @@ This component provides a small, configurable loading indicator for background a
   
   
   <input id="c-14-bbbspinner-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-14-bbbspinner-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-14-bbbspinner-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -3714,6 +3765,53 @@ strokeWidth?: number = 4</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Spinner/Guidelines.mdx</div>
+              <div># BBBSpinner guidelines ## When to use Use BBBSpinner while something is loading or being ...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBSpinner guidelines
+
+## When to use
+
+Use BBBSpinner while something is loading or being processed and there is no way to show how far along it is.
+
+Use something else when:
+
+- The result is ready or has failed: use [BBBToast](./?path=/docs/bbbtoast--docs), or show a message in place.
+- A button needs to confirm a click: use the click feedback of [BBButton](./?path=/docs/bbbutton--docs).
+- A search is loading: [BBBSearch](./?path=/docs/bbbsearch--docs) has its own loading state.
+
+## Structure
+
+A single part: an arc that rotates, in the brand color. It has no label.
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Choose a spinner
+
+- **Size:** keep the default for a page or panel that is loading, and use a smaller one next to text or a button.
+- **Label:** add visible text next to it when the wait is long or the reason is not clear.
+- **Place:** put it where the result will appear, and remove it when the work ends.
+
+## Accessibility
+
+- It is exposed as a progress bar named &quot;Loading&quot;, with no value.
+- Known gap: the name is always in English and cannot be translated.
+- Known gap: the animation does not follow the person&#39;s reduced motion setting. Set `animate={false}` in the app when that setting is on. That also sets `aria-busy` to `false`, so add visible text that says what is loading.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -3998,7 +4096,7 @@ style?: CSSProperties</code></pre>
         <label for="c-17-bbbtoast-props" class="badge ok as-toggle">22 prop types</label>
         
         <label for="c-17-bbbtoast-stories" class="badge ok as-toggle">15 stories</label>
-        
+        <label for="c-17-bbbtoast-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -4019,7 +4117,7 @@ toast engine without leaving an empty slot behind.</div>
   
   
   <input id="c-17-bbbtoast-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-17-bbbtoast-docs" class="tg tg-docs" type="checkbox" hidden />
   
   <input id="c-17-bbbtoast-props" class="tg tg-props" type="checkbox" hidden />
 
@@ -4340,6 +4438,63 @@ import { BBButton } from '../Button';</code></pre>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guidelines</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Toast/Guidelines.mdx</div>
+              <div># BBBToast guidelines ## When to use Use BBBToast for a short message about something that...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import * as Stories from &#39;./component.stories&#39;;
+
+&lt;Meta of={Stories} name=&quot;Guidelines&quot; /&gt;
+
+# BBBToast guidelines
+
+## When to use
+
+Use BBBToast for a short message about something that just happened, such as a recording starting or a screen share failing. It appears on top of the page and is usually temporary.
+
+Use something else when:
+
+- The message belongs next to the content it explains: use [BBBHint](./?path=/docs/bbbhint--docs).
+- The person must respond before going on: use [BBBModal](./?path=/docs/bbbmodal--docs).
+- The message is about a single field: show it with that field, for example with the error state of [BBBTextInput](./?path=/docs/bbbtextinput--docs).
+
+## Structure
+
+- **Icon:** a round badge that shows the kind of message.
+- **Title:** what happened, in a few words.
+- **Close button:** on the same line as the title.
+- **Separator:** a line between the title and the content.
+- **Content:** details, links or buttons below the title.
+- **Action button:** one button below the content.
+- **Progress bar:** the time left, along the bottom edge.
+
+Every part is optional, but always include a title or content.
+
+&lt;Canvas of={Stories.WithAction} /&gt;
+
+## Choose a toast
+
+- **Variant:** choose it by what the message reports. `default` and `info` share a color, so only their icons differ.
+- **How long it stays:** use `autoClose` when missing the message does no harm. Turn it off when the person needs to see the message or act on it, and keep the close button unless the app decides when the toast goes away.
+- **Removing it:** the toast never removes itself. The close button and `autoClose` only call `onRequestClose`, so the app has to remove the toast there.
+- **Size:** use `small` where space is limited, such as chat alerts.
+
+## Accessibility
+
+- `warning` and `error` are announced right away, which can interrupt what is being read. The other variants wait.
+- The icon is not announced, so say what happened in the text, such as &quot;Screenshare failed&quot;.
+- The default label of the close button is in English, so always pass a translated one.
+- When the toast is shown inside a container that is already announced, as in the BigBlueButton client, pass `role=&quot;none&quot;` and `aria-live=&quot;off&quot;`, so the message is not announced twice.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
