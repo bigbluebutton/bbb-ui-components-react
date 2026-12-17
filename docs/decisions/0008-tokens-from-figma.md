@@ -23,3 +23,4 @@ The Figma file has more tokens than this library, so people and agents cannot te
 - Dark values are not included. The client sets them today (issue 87).
 - Figma's secondary text color arrives with pull request 137, so `colors.text.light` keeps its value here.
 - A change of name in Figma has to be made here by hand.
+- `shadowWhiteboard` reads `--shadow-whiteboard`, which the client sets to the shadow of its whiteboard engine, so that the library does not depend on one. Its default value is tldraw's light shadow, the one in Figma.
