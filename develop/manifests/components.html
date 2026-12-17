@@ -6979,7 +6979,7 @@ const Menu = styled.div`
 - Don&#39;t put a shadow on an element that is part of the page, such as a card in a list.
 - Don&#39;t make a shadow stronger on a dark background, where it is barely visible. Let the contrast of the surface separate it, with a border if needed.
 
-A host page can change the color of a shadow, but not its size. The components do not all use these tokens yet.
+A host page can change the color of a shadow, but not its size. `shadowWhiteboard` is different: a host page sets the whole shadow with `--shadow-whiteboard`, so that it matches the whiteboard engine in use. The components do not all use these tokens yet.
 
 {/* BEGIN shadow: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -6988,6 +6988,7 @@ A host page can change the color of a shadow, but not its size. The components d
   { name: &#39;shadowFloating&#39;, value: &#39;0 2px 12px 0 rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Menus, open lists and tooltips.&#39;, figma: [&#39;Shadow/2 · Floating&#39;], cssVars: [&#39;--color-shadow-default&#39;] },
   { name: &#39;shadowHighlight&#39;, value: &#39;0 4px 16px 0 rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Notifications over video.&#39;, figma: [&#39;Shadow/3 · Highlight&#39;], cssVars: [&#39;--color-shadow-default&#39;] },
   { name: &#39;shadowModal&#39;, value: &#39;4px 8px 8px 0 rgba(0, 0, 0, 0.2)&#39;, purpose: &#39;Modals and dialogs.&#39;, figma: [&#39;Shadow/4 · Modal&#39;], cssVars: [&#39;--color-shadow-strong&#39;] },
+  { name: &#39;shadowWhiteboard&#39;, value: &#39;0 0 2px 0 rgba(0, 0, 0, 0.16), 0 2px 3px 0 rgba(0, 0, 0, 0.24), 0 2px 6px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 1px #FFFFFF&#39;, purpose: &#39;Panels and buttons on the whiteboard, so that they match the whiteboard\&#39;s own controls.&#39;, figma: [&#39;Shadow/Whiteboard (tldraw)&#39;], cssVars: [&#39;--shadow-whiteboard&#39;] },
   { name: &#39;shadowFocus&#39;, value: &#39;0 0 0 3px rgba(29, 101, 212, 0.15)&#39;, purpose: &#39;Ring around a focused field. Use it together with the colors.border.selected outline, never instead of it.&#39;, figma: [&#39;Focus/Ring&#39;], cssVars: [&#39;--color-border-focus-ring&#39;] },
 ]} /&gt;
 
