@@ -53,7 +53,7 @@
         "$ref": "../services/addon-docs/mdx/type--docs.json#/components/type--docs/docs/type--docs"
       },
       "title": "Foundation/Type",
-      "summary": "# Type Use these tokens inside the library to size and weigh text. They are not exported f..."
+      "summary": "# Type Use [BBBTypography](./?path=/docs/bbbtypography--docs) for text, instead of setting..."
     }
   }
 }

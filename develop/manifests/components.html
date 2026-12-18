@@ -7038,7 +7038,7 @@ The library has no dark values. The BigBlueButton client sets its own.
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { SpacingExample, SpacingRules, TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Spacing&quot; id=&quot;spacing&quot; /&gt;
 
@@ -7054,7 +7054,29 @@ const Card = styled.div`
 `;
 ```
 
-Unlike colors, a host page cannot override spacing. Pixel values assume the browser&#39;s default text size.
+## How spacing works
+
+1. **The scale** is one set of sizes, as tokens. Spacing has no semantic or component tokens, as color has.
+2. **The rules** give each size its role: the padding inside an element, and the gap between two.
+
+In this panel, the more closely two parts are related, the smaller the gap between them.
+
+&lt;SpacingExample padding=&quot;spacingLarge&quot; steps={[
+  { part: &#39;Section title&#39;, gap: &#39;spacingSmallMedium&#39; },
+  { part: &#39;Option&#39;, gap: &#39;spacingSmall&#39; },
+  { part: &#39;Another option&#39;, gap: &#39;spacingLarge&#39; },
+  { part: &#39;Next section title&#39; },
+]} /&gt;
+
+Choose a size by where it goes, not by how it looks:
+
+- **Space inside an element:** see [Padding](#padding).
+- **Space between elements:** see [Gaps](#gaps).
+- **Nothing there fits:** use `spacingMedium`. When two sizes fit, prefer a multiple of 8px.
+
+## Scale
+
+Look a size up here after you have found it in the rules. The names are as in code, with the one in Figma beside each.
 
 {/* BEGIN spacing: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -7076,12 +7098,15 @@ Unlike colors, a host page cannot override spacing. Pixel values assume the brow
 
 Use these for what you build yourself. The library&#39;s components set their own padding, so don&#39;t change it.
 
-- **Panel:** `spacingLarge` on all sides.
-- **Card:** `spacingMedium`.
-- **Actions bar:** `spacingMedium`.
-- **Menu item:** no vertical padding, and `spacingMedium` (compact) or `spacingLarge` (large) at the sides.
-- **Tooltip:** `spacingXSmall` vertical, `spacingSmall` at the sides.
-- **Badge:** no vertical padding, `spacingSmallMedium` at the sides.
+&lt;SpacingRules kind=&quot;padding&quot; caption=&quot;Padding&quot; rows={[
+  { use: &#39;Panel&#39;, token: &#39;spacingLarge&#39; },
+  { use: &#39;Card&#39;, token: &#39;spacingMedium&#39; },
+  { use: &#39;Actions bar&#39;, token: &#39;spacingMedium&#39; },
+  { use: &#39;Menu item, compact&#39;, vertical: &#39;spacingNone&#39;, sides: &#39;spacingMedium&#39; },
+  { use: &#39;Menu item, large&#39;, vertical: &#39;spacingNone&#39;, sides: &#39;spacingLarge&#39; },
+  { use: &#39;Tooltip&#39;, vertical: &#39;spacingXSmall&#39;, sides: &#39;spacingSmall&#39; },
+  { use: &#39;Badge&#39;, vertical: &#39;spacingNone&#39;, sides: &#39;spacingSmallMedium&#39; },
+]} /&gt;
 
 The larger the surface, the larger its padding. Use the same padding on all sides unless the element is listed above with different ones, and the same padding every time an element is repeated.
 
@@ -7089,16 +7114,21 @@ The larger the surface, the larger its padding. Use the same padding on all side
 
 The gap shows how closely things are related: the less related, the larger the gap. Don&#39;t use one gap for items and for the groups they belong to, because people can no longer see the groups.
 
-- **Short icon and its text:** `spacingXSmall`.
-- **Items of one list or group, such as options:** `spacingSmall`.
-- **Section title and its content:** `spacingSmallMedium`.
-- **Buttons in an actions bar or a modal footer:** `spacingMedium`.
-- **Buttons in a side panel&#39;s footer:** use [BBBButtonGroup](./?path=/docs/bbbbuttongroup--docs) with the `footer` prop. It sets its own gaps and adds the divider above the buttons.
-- **Groups, and panels side by side:** `spacingMedium`.
-- **Sections inside a panel or modal:** `spacingLarge`.
-- **Page blocks:** `spacingXXLarge`.
+&lt;SpacingRules kind=&quot;gap&quot; caption=&quot;Gaps&quot; rows={[
+  { use: &#39;Short icon and its text&#39;, token: &#39;spacingXSmall&#39; },
+  { use: &#39;Items of one list or group, such as options&#39;, token: &#39;spacingSmall&#39; },
+  { use: &#39;Section title and its content&#39;, token: &#39;spacingSmallMedium&#39; },
+  { use: &#39;Buttons in an actions bar or a modal footer&#39;, token: &#39;spacingMedium&#39; },
+  { use: &#39;Groups, and panels side by side&#39;, token: &#39;spacingMedium&#39; },
+  { use: &#39;Sections inside a panel or modal&#39;, token: &#39;spacingLarge&#39; },
+  { use: &#39;Page blocks&#39;, token: &#39;spacingXXLarge&#39; },
+]} /&gt;
 
-When nothing here fits, use `spacingMedium`. When two values fit, prefer a multiple of 8px.
+For buttons in a side panel&#39;s footer, use [BBBButtonGroup](./?path=/docs/bbbbuttongroup--docs) with the `footer` prop. It sets its own gaps and adds the divider above the buttons.
+
+## Theming
+
+Unlike colors, a host page cannot override spacing. Pixel values assume the browser&#39;s default text size.
 </code></pre>
           </div>
         </div>
@@ -7257,7 +7287,7 @@ A host page can change the color of a shadow, but not its size. `shadowWhiteboar
       </div>
     </div>
     <div class="meta" title="./src/docs/Type.mdx">type--docs · ./src/docs/Type.mdx</div>
-    <div># Type Use these tokens inside the library to size and weigh text. They are not exported f...</div>
+    <div># Type Use [BBBTypography](./?path=/docs/bbbtypography--docs) for text, instead of setting...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
@@ -7270,15 +7300,39 @@ A host page can change the color of a shadow, but not its size. `shadowWhiteboar
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { TextStyles, TokenTable, TypeChain } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Type&quot; id=&quot;type&quot; /&gt;
 
 # Type
 
-Use these tokens inside the library to size and weigh text. They are not exported from the package. In a product screen, use [BBBTypography](./?path=/docs/bbbtypography--docs), which applies them for you. Pixel values assume the browser&#39;s default text size.
+Use [BBBTypography](./?path=/docs/bbbtypography--docs) for text, instead of setting its size and weight.
 
-## Family
+```jsx
+import { BBBTypography } from &#39;@bigbluebutton/bbb-ui-components-react&#39;;
+
+&lt;BBBTypography variant=&quot;header&quot;&gt;Participants&lt;/BBBTypography&gt;
+```
+
+## How type works
+
+1. **Tokens** are single values: a family, a size or a weight. They are for code inside the library, and are not exported.
+2. **Text styles** combine a size and a weight, and give them a role, such as panel titles.
+3. **Components** apply a style for you. BBBTypography has a variant for each style it supports, and other components, such as BBButton, style their own text.
+
+In this example, two tokens make the style for panel titles.
+
+&lt;TypeChain tokens={[&#39;fontSizeDefault&#39;, &#39;fontWeightHard&#39;]} style=&quot;Heading/Panel, in uppercase&quot; variant=&quot;header&quot; /&gt;
+
+Choose a style by what the text is for, not by its size:
+
+- Start with the `default` variant.
+- Use a variant as it is. Don&#39;t adjust its size or weight.
+- Never use a token, or copy its value, in a product screen.
+
+## Tokens
+
+### Family
 
 {/* BEGIN font family: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -7290,7 +7344,7 @@ Use these tokens inside the library to size and weigh text. They are not exporte
 
 The components do not set the font. They take it from the app, except for some fields.
 
-## Size
+### Size
 
 {/* BEGIN font size: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -7306,7 +7360,7 @@ The components do not set the font. They take it from the app, except for some f
 
 {/* END font size */}
 
-## Weight
+### Weight
 
 {/* BEGIN font weight: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -7318,23 +7372,36 @@ The components do not set the font. They take it from the app, except for some f
 
 {/* END font weight */}
 
-## Text styles in Figma
+## Text styles
 
-A style sets the size and weight together. Use the BBBTypography variant where there is one, and don&#39;t adjust its size or weight.
+The line height is automatic.
 
-- **Heading/Panel:** 16px, bold, uppercase. Panel and modal headers. BBBTypography `header`.
-- **Heading/Section:** 16px, semibold. Groups inside panels and modals. No variant yet.
-- **Body/Default:** 16px, regular. Default text, list and navigation items. BBBTypography `default`.
-- **Body/Selected:** 16px, bold. Active items and card titles. BBBTypography `selected`.
-- **Body/Text 2:** 14px, regular, secondary text color. Labels, descriptions and chat messages. BBBTypography `text2`.
-- **Body/Text 3:** 12px, regular, secondary text color. Times and marks. BBBTypography `text3`.
-- **Label/Button:** 16px, semibold. Buttons and tabs. BBBTypography `button`.
-- **Label/Small:** 12px, semibold. Names on video tiles, small badges and counters. No variant yet.
-- **Heading/Display:** 32px, semibold. Timers and durations, numbers only. Live only, no variant.
-- **Heading/Highlight:** 24px, bold. Empty states and highlight titles, one per screen. Live only, no variant.
-- **Body/Large:** 20px, regular. Large menus and captions over video. Live only, no variant.
+### In BBBTypography
 
-The line height is automatic. When in doubt, start with Body/Default.
+&lt;TextStyles caption=&quot;Text styles in BBBTypography&quot; rows={[
+  { variant: &#39;default&#39;, size: &#39;fontSizeDefault&#39;, weight: &#39;fontWeightLight&#39;, use: &#39;Default text, list and navigation items.&#39;, name: &#39;Body/Default&#39; },
+  { variant: &#39;selected&#39;, size: &#39;fontSizeDefault&#39;, weight: &#39;fontWeightHard&#39;, use: &#39;Active items and card titles.&#39;, name: &#39;Body/Selected&#39; },
+  { variant: &#39;text2&#39;, size: &#39;fontSizeSmall&#39;, weight: &#39;fontWeightLight&#39;, use: &#39;Labels, descriptions and chat messages. In the secondary text color.&#39;, name: &#39;Body/Text 2&#39; },
+  { variant: &#39;text3&#39;, size: &#39;fontSizeXSmall&#39;, weight: &#39;fontWeightLight&#39;, use: &#39;Times and marks. In the secondary text color.&#39;, name: &#39;Body/Text 3&#39; },
+  { variant: &#39;header&#39;, size: &#39;fontSizeDefault&#39;, weight: &#39;fontWeightHard&#39;, use: &#39;Panel and modal headers. In uppercase.&#39;, name: &#39;Heading/Panel&#39; },
+  { variant: &#39;button&#39;, size: &#39;fontSizeDefault&#39;, weight: &#39;fontWeightDefault&#39;, use: &#39;Buttons and tabs.&#39;, name: &#39;Label/Button&#39; },
+]} /&gt;
+
+### Only in Figma
+
+These have no variant yet, so don&#39;t choose them for a product screen.
+
+&lt;TextStyles caption=&quot;Text styles only in Figma&quot; rows={[
+  { size: &#39;fontSizeDefault&#39;, weight: &#39;fontWeightDefault&#39;, use: &#39;Groups inside panels and modals.&#39;, name: &#39;Heading/Section&#39; },
+  { size: &#39;fontSizeXSmall&#39;, weight: &#39;fontWeightDefault&#39;, use: &#39;Names on video tiles, small badges and counters.&#39;, name: &#39;Label/Small&#39; },
+  { size: &#39;fontSizeDisplay&#39;, weight: &#39;fontWeightDefault&#39;, use: &#39;Live only. Timers and durations, numbers only.&#39;, name: &#39;Heading/Display&#39; },
+  { size: &#39;fontSizeXLarge&#39;, weight: &#39;fontWeightHard&#39;, use: &#39;Live only. Empty states and highlight titles, one per screen.&#39;, name: &#39;Heading/Highlight&#39; },
+  { size: &#39;fontSizeLarge&#39;, weight: &#39;fontWeightLight&#39;, use: &#39;Live only. Large menus and captions over video.&#39;, name: &#39;Body/Large&#39; },
+]} /&gt;
+
+## Theming
+
+A host page sets the font, and cannot override sizes or weights. Pixel values assume the browser&#39;s default text size.
 </code></pre>
           </div>
         </div>
