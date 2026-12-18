@@ -6896,6 +6896,7 @@ Unlike colors, a host page cannot override spacing. Pixel values assume the brow
 {/* BEGIN spacing: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;spacing&quot; caption=&quot;Spacing&quot; rows={[
+  { name: &#39;spacingNone&#39;, value: &#39;0px&#39;, purpose: &#39;No space.&#39;, figma: [&#39;spacing/0&#39;] },
   { name: &#39;spacingXSmall&#39;, value: &#39;0.25rem (4px)&#39;, purpose: &#39;Minimum space, such as between a short icon and its text, or the vertical padding of pills and tooltips.&#39;, figma: [&#39;spacing/xsmall&#39;] },
   { name: &#39;spacingSmall&#39;, value: &#39;0.5rem (8px)&#39;, purpose: &#39;Between related items, such as list items, menu items and icons in a group.&#39;, figma: [&#39;spacing/small&#39;] },
   { name: &#39;spacingSmallMedium&#39;, value: &#39;0.75rem (12px)&#39;, purpose: &#39;Between a title and its content inside a section.&#39;, figma: [&#39;spacing/small-medium&#39;] },
@@ -6987,13 +6988,29 @@ Unlike colors, a host page cannot override the radius. Pixel values assume the b
 {/* BEGIN radius: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
 &lt;TokenTable kind=&quot;radius&quot; caption=&quot;Border radius&quot; rows={[
+  { name: &#39;borderRadiusNone&#39;, value: &#39;0px&#39;, purpose: &#39;No rounding, for items that fill the full width of a rounded container, such as menu items.&#39;, figma: [&#39;radius/none&#39;] },
   { name: &#39;borderRadiusSmall&#39;, value: &#39;0.5rem (8px)&#39;, purpose: &#39;Elements up to about 40px, such as list items, tooltips and square icon buttons.&#39;, figma: [&#39;radius/small&#39;] },
   { name: &#39;borderRadiusDefault&#39;, value: &#39;1rem (16px)&#39;, purpose: &#39;Medium controls and containers, about 40 to 600px, such as buttons, fields, cards and modals.&#39;, figma: [&#39;radius/default&#39;] },
+  { name: &#39;borderRadiusLarge&#39;, value: &#39;1.5rem (24px)&#39;, purpose: &#39;Live only in Figma. Large containers where borderRadiusDefault feels small. Use sparingly.&#39;, figma: [&#39;radius/large&#39;] },
   { name: &#39;borderRadiusXLarge&#39;, value: &#39;3rem (48px)&#39;, purpose: &#39;Containers as tall as the screen, such as a sidebar.&#39;, figma: [&#39;radius/xlarge&#39;] },
   { name: &#39;borderRadiusFull&#39;, value: &#39;9999px&#39;, purpose: &#39;Circles and pills, such as avatars, badges and circular buttons. Use it instead of half the size.&#39;, figma: [&#39;radius/full&#39;] },
 ]} /&gt;
 
 {/* END radius */}
+
+## Choose a radius
+
+The larger the surface, the larger its radius.
+
+- **Up to about 40px tall:** `borderRadiusSmall`, or `borderRadiusFull` if it is circular.
+- **About 40 to 600px:** `borderRadiusDefault`.
+- **As tall as the screen:** `borderRadiusXLarge`.
+- **One element inside another:** the inner radius is the outer one minus the padding between them. For example, a menu with `borderRadiusSmall` has items with `borderRadiusNone`.
+- **A ring around an element:** the radius of the element plus the thickness of the ring.
+
+Don&#39;t use values outside the scale, such as 4, 10 or 12px, or a radius meant for a larger surface.
+
+Some components do not follow these rules yet.
 </code></pre>
           </div>
         </div>
@@ -7098,6 +7115,18 @@ import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 Use these tokens inside the library to size and weigh text. They are not exported from the package. In a product screen, use [BBBTypography](./?path=/docs/bbbtypography--docs), which applies them for you. Pixel values assume the browser&#39;s default text size.
 
+## Family
+
+{/* BEGIN font family: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;fontFamily&quot; caption=&quot;Font family&quot; rows={[
+  { name: &#39;fontFamily&#39;, value: &#39;&quot;Nunito Sans&quot;, sans-serif&#39;, purpose: &#39;All interface text.&#39;, figma: [&#39;font/family&#39;] },
+]} /&gt;
+
+{/* END font family */}
+
+The components do not set the font. They take it from the app, except for some fields.
+
 ## Size
 
 {/* BEGIN font size: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
@@ -7107,6 +7136,9 @@ Use these tokens inside the library to size and weigh text. They are not exporte
   { name: &#39;fontSizeSmall&#39;, value: &#39;0.875rem (14px)&#39;, purpose: &#39;Labels, descriptions and secondary text.&#39;, figma: [&#39;font/size/small&#39;] },
   { name: &#39;fontSizeDefault&#39;, value: &#39;1rem (16px)&#39;, purpose: &#39;Default text, panel titles and buttons.&#39;, figma: [&#39;font/size/default&#39;] },
   { name: &#39;fontSizeBig&#39;, value: &#39;1.125rem (18px)&#39;, purpose: &#39;Used by BBBToggle, BBBSlider and BBBToast. Elsewhere prefer fontSizeDefault.&#39;, figma: [&#39;font/size/big&#39;] },
+  { name: &#39;fontSizeLarge&#39;, value: &#39;1.25rem (20px)&#39;, purpose: &#39;Live only in Figma. Large menus and captions over video.&#39;, figma: [&#39;font/size/large&#39;] },
+  { name: &#39;fontSizeXLarge&#39;, value: &#39;1.5rem (24px)&#39;, purpose: &#39;Live only in Figma. Highlight titles, such as in empty states.&#39;, figma: [&#39;font/size/xlarge&#39;] },
+  { name: &#39;fontSizeDisplay&#39;, value: &#39;2rem (32px)&#39;, purpose: &#39;Live only in Figma. Large numbers, such as timers. Not for text.&#39;, figma: [&#39;font/size/display&#39;] },
 ]} /&gt;
 
 {/* END font size */}
@@ -7122,6 +7154,24 @@ Use these tokens inside the library to size and weigh text. They are not exporte
 ]} /&gt;
 
 {/* END font weight */}
+
+## Text styles in Figma
+
+A style sets the size and weight together. Use the BBBTypography variant where there is one, and don&#39;t adjust its size or weight.
+
+- **Heading/Panel:** 16px, bold, uppercase. Panel and modal headers. BBBTypography `header`.
+- **Heading/Section:** 16px, semibold. Groups inside panels and modals. No variant yet.
+- **Body/Default:** 16px, regular. Default text, list and navigation items. BBBTypography `default`.
+- **Body/Selected:** 16px, bold. Active items and card titles. BBBTypography `selected`.
+- **Body/Text 2:** 14px, regular, secondary text color. Labels, descriptions and chat messages. BBBTypography `text2`.
+- **Body/Text 3:** 12px, regular, secondary text color. Times and marks. BBBTypography `text3`.
+- **Label/Button:** 16px, semibold. Buttons and tabs. BBBTypography `button`.
+- **Label/Small:** 12px, semibold. Names on video tiles, small badges and counters. No variant yet.
+- **Heading/Display:** 32px, semibold. Timers and durations, numbers only. Live only, no variant.
+- **Heading/Highlight:** 24px, bold. Empty states and highlight titles, one per screen. Live only, no variant.
+- **Body/Large:** 20px, regular. Large menus and captions over video. Live only, no variant.
+
+The line height is automatic. When in doubt, start with Body/Default.
 </code></pre>
           </div>
         </div>
