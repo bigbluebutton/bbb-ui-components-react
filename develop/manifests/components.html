@@ -6725,7 +6725,7 @@ const Card = styled.div`
 
 To change a color in a host page, set one of its CSS variables. The samples below show the colors in use now. The default value applies when none of the variables is set.
 
-Choose a color by what it is for, not by how it looks. A color with no purpose listed has no agreed use yet, so don&#39;t choose it for new work.
+Choose a color by what it is for, not by how it looks. A color with no purpose listed has no agreed use yet, so don&#39;t choose it for new work. Use the Avatar, Notification, Sidebar, User, Video and Whiteboard colors only for those parts of the app.
 
 {/* BEGIN colors: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
@@ -6827,7 +6827,45 @@ Choose a color by what it is for, not by how it looks. A color with no purpose l
 ## User
 
 &lt;TokenTable kind=&quot;color&quot; caption=&quot;User colors&quot; rows={[
-  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, purpose: &#39;Avatar of the person using the app.&#39;, figma: [&#39;user/you&#39;], cssVars: [&#39;--color-user-you&#39;] },
+  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, purpose: &#39;Avatar of the person using the app.&#39;, figma: [&#39;component/user/you&#39;], cssVars: [&#39;--color-user-you&#39;] },
+  { name: &#39;colors.user.others&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Avatar of other people.&#39;, figma: [&#39;component/user/others&#39;], cssVars: [&#39;--color-user-others&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+## Avatar
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Avatar colors&quot; rows={[
+  { name: &#39;colors.avatar.background&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Background of an avatar.&#39;, figma: [&#39;component/avatar/background&#39;], cssVars: [&#39;--color-avatar-background&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+## Notification
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Notification colors&quot; rows={[
+  { name: &#39;colors.notification.dot&#39;, value: &#39;#FF3939&#39;, purpose: &#39;Dot that shows there is something new.&#39;, figma: [&#39;component/notification/dot&#39;], cssVars: [&#39;--color-notification-dot&#39;] },
+  { name: &#39;colors.notification.dotBorder&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Border of the notification dot.&#39;, figma: [&#39;component/notification/dot-border&#39;], cssVars: [&#39;--color-notification-dot-border&#39;] },
+]} /&gt;
+
+## Sidebar
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Sidebar colors&quot; rows={[
+  { name: &#39;colors.sidebar.background&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Background of the sidebar.&#39;, figma: [&#39;component/sidebar/background&#39;], cssVars: [&#39;--color-sidebar-background&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.sidebar.icon&#39;, value: &#39;#717C91&#39;, purpose: &#39;Icons in the sidebar.&#39;, figma: [&#39;component/sidebar/icon&#39;], cssVars: [&#39;--color-sidebar-icon&#39;, &#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.sidebar.divider&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Dividers in the sidebar.&#39;, figma: [&#39;component/sidebar/divider&#39;], cssVars: [&#39;--color-sidebar-divider&#39;, &#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.sidebar.hover&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Hover on a sidebar item.&#39;, figma: [&#39;component/sidebar/hover&#39;], cssVars: [&#39;--color-sidebar-hover&#39;, &#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.sidebar.counter&#39;, value: &#39;#393C48&#39;, purpose: &#39;Counter in the sidebar.&#39;, figma: [&#39;component/sidebar/counter&#39;], cssVars: [&#39;--color-sidebar-counter&#39;, &#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.sidebar.notificationBorder&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Border of a notification in the sidebar.&#39;, figma: [&#39;component/sidebar/notification-border&#39;], cssVars: [&#39;--color-sidebar-notification-border&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+## Video
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Video colors&quot; rows={[
+  { name: &#39;colors.video.surface&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Light surface of a video. For the area behind a video, use colors.background.video.&#39;, figma: [&#39;component/video/surface&#39;], cssVars: [&#39;--color-video-surface&#39;] },
+  { name: &#39;colors.video.overlay&#39;, value: &#39;#000000&#39;, purpose: &#39;Layer over a video.&#39;, figma: [&#39;component/video/overlay&#39;], cssVars: [&#39;--color-video-overlay&#39;] },
+]} /&gt;
+
+## Whiteboard
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Whiteboard colors&quot; rows={[
+  { name: &#39;colors.whiteboard.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Selected item in the whiteboard.&#39;, figma: [&#39;component/whiteboard/selected&#39;], cssVars: [&#39;--color-whiteboard-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
 ]} /&gt;
 
 {/* END colors */}
@@ -6844,6 +6882,65 @@ These colors are not in the `colors` object. Import them by name from `@bigblueb
 ]} /&gt;
 
 {/* END other */}
+
+## Primitives
+
+The values behind the colors above. They are not exported and do not follow a host page&#39;s theme, so don&#39;t use them directly: choose a color from the lists above. The steps are the same as in Figma.
+
+{/* BEGIN palette: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Primitives&quot; rows={[
+  { name: &#39;palette.white&#39;, value: &#39;#FFFFFF&#39;, figma: [&#39;white&#39;] },
+  { name: &#39;palette.black&#39;, value: &#39;#000000&#39;, figma: [&#39;black&#39;] },
+  { name: &#39;palette.gray.25&#39;, value: &#39;#F4F6FA&#39;, figma: [&#39;gray/25&#39;] },
+  { name: &#39;palette.gray.50&#39;, value: &#39;#DCE4EC&#39;, figma: [&#39;gray/50&#39;] },
+  { name: &#39;palette.gray.100&#39;, value: &#39;#B0BDC9&#39;, figma: [&#39;gray/100&#39;] },
+  { name: &#39;palette.gray.150&#39;, value: &#39;#909CAF&#39;, figma: [&#39;gray/150&#39;] },
+  { name: &#39;palette.gray.200&#39;, value: &#39;#717C91&#39;, figma: [&#39;gray/200&#39;] },
+  { name: &#39;palette.gray.300&#39;, value: &#39;#616C80&#39;, figma: [&#39;gray/300&#39;] },
+  { name: &#39;palette.gray.350&#39;, value: &#39;#4E5A66&#39;, figma: [&#39;gray/350&#39;] },
+  { name: &#39;palette.gray.400&#39;, value: &#39;#3E495E&#39;, figma: [&#39;gray/400&#39;] },
+  { name: &#39;palette.gray.500&#39;, value: &#39;#393C48&#39;, figma: [&#39;gray/500&#39;] },
+  { name: &#39;palette.gray.600&#39;, value: &#39;#242731&#39;, figma: [&#39;gray/600&#39;] },
+  { name: &#39;palette.gray.700&#39;, value: &#39;#14161D&#39;, figma: [&#39;gray/700&#39;] },
+  { name: &#39;palette.night.500&#39;, value: &#39;#384B5B&#39;, figma: [&#39;night/500&#39;] },
+  { name: &#39;palette.night.600&#39;, value: &#39;#334150&#39;, figma: [&#39;night/600&#39;] },
+  { name: &#39;palette.night.700&#39;, value: &#39;#2D2F38&#39;, figma: [&#39;night/700&#39;] },
+  { name: &#39;palette.night.800&#39;, value: &#39;#181A23&#39;, figma: [&#39;night/800&#39;] },
+  { name: &#39;palette.night.900&#39;, value: &#39;#001428&#39;, figma: [&#39;night/900&#39;] },
+  { name: &#39;palette.blue.25&#39;, value: &#39;#E5EFFB&#39;, figma: [&#39;blue/25&#39;] },
+  { name: &#39;palette.blue.50&#39;, value: &#39;#D4E5FA&#39;, figma: [&#39;blue/50&#39;] },
+  { name: &#39;palette.blue.100&#39;, value: &#39;#C5E0FF&#39;, figma: [&#39;blue/100&#39;] },
+  { name: &#39;palette.blue.200&#39;, value: &#39;#A4C5F9&#39;, figma: [&#39;blue/200&#39;] },
+  { name: &#39;palette.blue.300&#39;, value: &#39;#7AA9F2&#39;, figma: [&#39;blue/300&#39;] },
+  { name: &#39;palette.blue.400&#39;, value: &#39;#4C89E6&#39;, figma: [&#39;blue/400&#39;] },
+  { name: &#39;palette.blue.500&#39;, value: &#39;#0F70D7&#39;, figma: [&#39;blue/500&#39;] },
+  { name: &#39;palette.blue.600&#39;, value: &#39;#0C57A7&#39;, figma: [&#39;blue/600&#39;] },
+  { name: &#39;palette.blue.700&#39;, value: &#39;#0B316E&#39;, figma: [&#39;blue/700&#39;] },
+  { name: &#39;palette.green.400&#39;, value: &#39;#2DD36F&#39;, figma: [&#39;green/400&#39;] },
+  { name: &#39;palette.green.600&#39;, value: &#39;#209B51&#39;, figma: [&#39;green/600&#39;] },
+  { name: &#39;palette.orange.400&#39;, value: &#39;#F59240&#39;, figma: [&#39;orange/400&#39;] },
+  { name: &#39;palette.orange.600&#39;, value: &#39;#D8680B&#39;, figma: [&#39;orange/600&#39;] },
+  { name: &#39;palette.indigo.700&#39;, value: &#39;#19237C&#39;, figma: [&#39;indigo/700&#39;] },
+  { name: &#39;palette.red.400&#39;, value: &#39;#FF3939&#39;, figma: [&#39;red/400&#39;] },
+  { name: &#39;palette.red.500&#39;, value: &#39;#DF2721&#39;, figma: [&#39;red/500&#39;] },
+  { name: &#39;palette.red.600&#39;, value: &#39;#AE1010&#39;, figma: [&#39;red/600&#39;] },
+  { name: &#39;palette.red.700&#39;, value: &#39;#B91C25&#39;, figma: [&#39;red/700&#39;] },
+  { name: &#39;palette.alpha.white-8&#39;, value: &#39;rgba(255, 255, 255, 0.08)&#39;, figma: [&#39;white/alpha-8&#39;] },
+  { name: &#39;palette.alpha.white-15&#39;, value: &#39;rgba(255, 255, 255, 0.15)&#39;, figma: [&#39;white/alpha-15&#39;] },
+  { name: &#39;palette.alpha.white-35&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, figma: [&#39;white/alpha-35&#39;] },
+  { name: &#39;palette.alpha.black-10&#39;, value: &#39;rgba(0, 0, 0, 0.1)&#39; },
+  { name: &#39;palette.alpha.black-16&#39;, value: &#39;rgba(0, 0, 0, 0.16)&#39;, figma: [&#39;black/alpha-16&#39;] },
+  { name: &#39;palette.alpha.black-20&#39;, value: &#39;rgba(0, 0, 0, 0.2)&#39;, figma: [&#39;black/alpha-20&#39;] },
+  { name: &#39;palette.alpha.black-24&#39;, value: &#39;rgba(0, 0, 0, 0.24)&#39; },
+  { name: &#39;palette.alpha.black-30&#39;, value: &#39;rgba(0, 0, 0, 0.3)&#39;, figma: [&#39;black/alpha-30&#39;] },
+  { name: &#39;palette.alpha.black-50&#39;, value: &#39;rgba(0, 0, 0, 0.5)&#39;, figma: [&#39;black/alpha-50&#39;] },
+  { name: &#39;palette.alpha.black-75&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, figma: [&#39;black/alpha-75&#39;] },
+  { name: &#39;palette.alpha.shadow-20&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, figma: [&#39;shadow/base&#39;] },
+  { name: &#39;palette.alpha.blue-15&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39; },
+]} /&gt;
+
+{/* END palette */}
 </code></pre>
           </div>
         </div>
