@@ -2,6 +2,7 @@ import { Slider } from '@mui/material';
 import { styled as materialStyled } from '@mui/material/styles';
 import styled from 'styled-components';
 import {
+  colorBackgroundWhite,
   colorBrand1,
   colorNeutral3,
   colorWhite,
@@ -148,7 +149,7 @@ export const MaterialSlider = materialStyled(Slider)({
   },
   '& .MuiSlider-valueLabel': {
     backgroundColor: colorTextDefault,
-    color: colorWhite,
+    color: colorBackgroundWhite,
     fontSize: fontSizeXSmall,
     fontWeight: fontWeightDefault,
     borderRadius: borderRadiusSmall,

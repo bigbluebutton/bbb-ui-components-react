@@ -1,12 +1,12 @@
 import styled from 'styled-components';
 import {
-  colorBorderDefault, colorBrand1, colorBrand2, colorTextDefault, colorTextSecondary, colorWhite,
+  colorBackgroundWhite, colorBorderDefault, colorBrand1, colorBrand2, colorTextDefault, colorTextSecondary,
 } from '../../stylesheets/palette';
 import { borderRadiusDefault } from '../../stylesheets/sizing';
 
 export const TextAreaInput = styled.textarea`
   flex: 1;
-  background: ${colorWhite};
+  background: ${colorBackgroundWhite};
   background-clip: padding-box;
   margin: 0;
   color: ${colorTextDefault};
