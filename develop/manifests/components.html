@@ -6706,7 +6706,7 @@ Every change enters through a pull request, from designers and developers alike.
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
+import { ColorChain, Swatches, TokenTable } from &#39;../../.storybook/docs/tokens&#39;;
 
 &lt;Meta title=&quot;Foundation/Color&quot; id=&quot;color&quot; /&gt;
 
@@ -6723,175 +6723,46 @@ const Card = styled.div`
 `;
 ```
 
-To change a color in a host page, set one of its CSS variables. The samples below show the colors in use now. The default value applies when none of the variables is set.
+## How color works
 
-Choose a color by what it is for, not by how it looks. A color with no purpose listed has no agreed use yet, so don&#39;t choose it for new work. Use the Avatar, Notification, Sidebar, User, Video and Whiteboard colors only for those parts of the app.
+Colors come in three layers, and a color points to one in an earlier layer.
 
-{/* BEGIN colors: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+1. **Primitives** are the values, such as a blue. They have no role, and are not exported.
+2. **Semantic colors** give a value a role, such as main actions. These are the colors to use.
+3. **Component colors** give one part of the app its own color, such as the sidebar.
 
-## Background
+In this example, a change to the semantic color also changes the component color.
 
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Background colors&quot; rows={[
-  { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, purpose: &#39;Light highlight, such as a selected item.&#39;, figma: [&#39;surface/brand-subtle&#39;], cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
-  { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Secondary areas, such as action bars and fields.&#39;, figma: [&#39;surface/subtle&#39;], cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
-  { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Panels, cards and modals.&#39;, figma: [&#39;surface/default&#39;], cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-  { name: &#39;colors.background.inverse&#39;, value: &#39;#393C48&#39;, purpose: &#39;Tooltips and labels over video.&#39;, figma: [&#39;surface/inverse&#39;], cssVars: [&#39;--color-background-inverse&#39;] },
-  { name: &#39;colors.background.room&#39;, value: &#39;#181A23&#39;, purpose: &#39;The dark background of the meeting room.&#39;, figma: [&#39;surface/room&#39;], cssVars: [&#39;--color-background-room&#39;] },
-  { name: &#39;colors.background.roomOverlay&#39;, value: &#39;rgba(255, 255, 255, 0.15)&#39;, purpose: &#39;Translucent layer on the room background.&#39;, figma: [&#39;surface/overlay&#39;], cssVars: [&#39;--color-background-room-overlay&#39;] },
-  { name: &#39;colors.background.roomOverlayStrong&#39;, value: &#39;#334150&#39;, purpose: &#39;Solid, stronger layer on the room background.&#39;, figma: [&#39;surface/overlay-strong&#39;], cssVars: [&#39;--color-background-room-overlay-strong&#39;] },
-  { name: &#39;colors.background.video&#39;, value: &#39;#001428&#39;, purpose: &#39;Behind a video.&#39;, figma: [&#39;surface/video&#39;], cssVars: [&#39;--color-background-video&#39;] },
+{/* BEGIN chain: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;ColorChain steps={[
+  { name: &#39;palette.blue.500&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;&#39; },
+  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Main actions, links and highlighted text.&#39; },
+  { name: &#39;colors.whiteboard.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Selected item in the whiteboard.&#39; },
 ]} /&gt;
 
-## Border
+{/* END chain */}
 
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Border colors&quot; rows={[
-  { name: &#39;colors.border.default&#39;, value: &#39;#B0BDC9&#39;, purpose: &#39;Outline of fields and controls.&#39;, figma: [&#39;border/default&#39;], cssVars: [&#39;--default-border&#39;, &#39;--color-border-default&#39;, &#39;--color-neutral-3&#39;] },
-  { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, purpose: &#39;Outline of a field with an error.&#39;, figma: [&#39;border/danger&#39;], cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
-  { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, purpose: &#39;Ring around a focused field. Use it together with colors.border.selected, never instead of it.&#39;, figma: [&#39;shadow/focus&#39;], cssVars: [&#39;--color-border-focus-ring&#39;] },
-  { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Outline of a focused or selected item.&#39;, figma: [&#39;border/focus&#39;], cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.border.subtle&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Dividers.&#39;, figma: [&#39;border/subtle&#39;], cssVars: [&#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
-]} /&gt;
+Choose a color by what it is for, not by how it looks:
 
-## Brand
+- Start with a semantic color.
+- Use a component color only for the part of the app it is named after.
+- Never use a primitive, or copy its value.
 
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Brand colors&quot; rows={[
-  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Main actions, links and highlighted text.&#39;, figma: [&#39;action/primary&#39;, &#39;text/brand&#39;], cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.brand.brand2&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-2&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.brand.brand3&#39;, value: &#39;#0F70D7&#39;, cssVars: [&#39;--color-brand-3&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.brand.aux&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-brand-aux&#39;, &#39;--color-hover-light&#39;, &#39;--color-brand-light&#39;] },
-  { name: &#39;colors.brand.light&#39;, value: &#39;#E5EFFB&#39;, cssVars: [&#39;--color-blue-aux&#39;, &#39;--color-brand-light&#39;] },
-]} /&gt;
-
-## Neutral
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Neutral colors&quot; rows={[
-  { name: &#39;colors.neutral.darkGray&#39;, value: &#39;#393C48&#39;, purpose: &#39;Base value. Prefer colors.text.default for text.&#39;, cssVars: [&#39;--color-dark-gray&#39;] },
-  { name: &#39;colors.neutral.gray&#39;, value: &#39;#4E5A66&#39;, cssVars: [&#39;--color-gray&#39;] },
-  { name: &#39;colors.neutral.lightGray&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Base value. Prefer colors.background.light for backgrounds.&#39;, cssVars: [&#39;--color-light-gray&#39;] },
-  { name: &#39;colors.neutral.neutral1&#39;, value: &#39;#616C80&#39;, purpose: &#39;Base value. Prefer colors.text.secondary for text.&#39;, cssVars: [&#39;--color-neutral-1&#39;] },
-  { name: &#39;colors.neutral.neutral2&#39;, value: &#39;#717C91&#39;, purpose: &#39;Base value. Prefer colors.icon.default for icons.&#39;, cssVars: [&#39;--color-neutral-2&#39;] },
-  { name: &#39;colors.neutral.neutral3&#39;, value: &#39;#B0BDC9&#39;, purpose: &#39;Base value. Prefer colors.border.default for outlines.&#39;, cssVars: [&#39;--color-neutral-3&#39;] },
-  { name: &#39;colors.neutral.neutral4&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Base value. Prefer colors.hover.neutral for hover.&#39;, cssVars: [&#39;--color-neutral-4&#39;] },
-  { name: &#39;colors.neutral.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Base value. Prefer colors.background.white for backgrounds and colors.icon.white for icons.&#39;, cssVars: [&#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-]} /&gt;
-
-## Semantic
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Semantic colors&quot; rows={[
-  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, purpose: &#39;Errors and destructive actions, such as leaving or ending.&#39;, figma: [&#39;action/danger&#39;, &#39;feedback/danger&#39;, &#39;text/danger&#39;], cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
-  { name: &#39;colors.semantic.errorDark&#39;, value: &#39;#AE1010&#39;, purpose: &#39;Hover on a destructive action.&#39;, figma: [&#39;action/danger-hover&#39;], cssVars: [&#39;--color-danger-dark&#39;, &#39;--color-error-dark&#39;] },
-  { name: &#39;colors.semantic.success&#39;, value: &#39;#2DD36F&#39;, purpose: &#39;Success, such as a good connection.&#39;, figma: [&#39;feedback/success&#39;], cssVars: [&#39;--color-success&#39;] },
-  { name: &#39;colors.semantic.warning&#39;, value: &#39;#F59240&#39;, purpose: &#39;Warnings.&#39;, figma: [&#39;feedback/warning&#39;], cssVars: [&#39;--color-warning&#39;] },
-]} /&gt;
-
-## Hover
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Hover colors&quot; rows={[
-  { name: &#39;colors.hover.dark&#39;, value: &#39;#0C57A7&#39;, purpose: &#39;Hover on a main action filled with the brand color.&#39;, figma: [&#39;action/primary-hover&#39;], cssVars: [&#39;--color-hover-dark&#39;] },
-  { name: &#39;colors.hover.light&#39;, value: &#39;#D4E5FA&#39;, purpose: &#39;Hover on an item with a light brand background.&#39;, figma: [&#39;surface/brand-hover&#39;], cssVars: [&#39;--color-hover-light&#39;] },
-  { name: &#39;colors.hover.neutral&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Neutral hover on a surface.&#39;, figma: [&#39;surface/hover&#39;], cssVars: [&#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
-]} /&gt;
-
-## Icon
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Icon colors&quot; rows={[
-  { name: &#39;colors.icon.blue&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Icons in the brand color.&#39;, figma: [&#39;icon/brand&#39;], cssVars: [&#39;--color-icon-blue&#39;, &#39;--color-brand-1&#39;] },
-  { name: &#39;colors.icon.default&#39;, value: &#39;#717C91&#39;, purpose: &#39;Icons on a light background.&#39;, figma: [&#39;icon/default&#39;], cssVars: [&#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
-  { name: &#39;colors.icon.defaultDark&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, purpose: &#39;Icons on a dark background.&#39;, cssVars: [&#39;--color-icon-default-dark&#39;] },
-  { name: &#39;colors.icon.white&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Icons on the brand color.&#39;, figma: [&#39;icon/on-brand&#39;], cssVars: [&#39;--color-icon-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-]} /&gt;
-
-## Overlay
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Overlay colors&quot; rows={[
-  { name: &#39;colors.overlay.default&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, purpose: &#39;Layer behind a modal.&#39;, figma: [&#39;surface/modal-overlay&#39;], cssVars: [&#39;--color-overlay&#39;] },
-]} /&gt;
-
-## Shadow
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Shadow colors&quot; rows={[
-  { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, purpose: &#39;Shadow of elements that sit above the page, such as menus.&#39;, figma: [&#39;shadow/default&#39;], cssVars: [&#39;--color-shadow-default&#39;] },
-  { name: &#39;colors.shadow.strong&#39;, value: &#39;rgba(0, 0, 0, 0.2)&#39;, purpose: &#39;Shadow of toolbars and modals.&#39;, figma: [&#39;shadow/strong&#39;], cssVars: [&#39;--color-shadow-strong&#39;] },
-]} /&gt;
-
-## Text
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Text colors&quot; rows={[
-  { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, purpose: &#39;Main text.&#39;, figma: [&#39;text/primary&#39;], cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
-  { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, figma: [&#39;text/secondary&#39;], cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
-  { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
-  { name: &#39;colors.text.onBrand&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Text on the brand color.&#39;, figma: [&#39;text/on-brand&#39;], cssVars: [&#39;--color-text-on-brand&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-  { name: &#39;colors.text.onDark&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Text on the dark room background.&#39;, figma: [&#39;text/on-dark&#39;], cssVars: [&#39;--color-text-on-dark&#39;] },
-]} /&gt;
-
-## User
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;User colors&quot; rows={[
-  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, purpose: &#39;Avatar of the person using the app.&#39;, figma: [&#39;component/user/you&#39;], cssVars: [&#39;--color-user-you&#39;] },
-  { name: &#39;colors.user.others&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Avatar of other people.&#39;, figma: [&#39;component/user/others&#39;], cssVars: [&#39;--color-user-others&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
-]} /&gt;
-
-## Avatar
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Avatar colors&quot; rows={[
-  { name: &#39;colors.avatar.background&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Background of an avatar.&#39;, figma: [&#39;component/avatar/background&#39;], cssVars: [&#39;--color-avatar-background&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
-]} /&gt;
-
-## Notification
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Notification colors&quot; rows={[
-  { name: &#39;colors.notification.dot&#39;, value: &#39;#FF3939&#39;, purpose: &#39;Dot that shows there is something new.&#39;, figma: [&#39;component/notification/dot&#39;], cssVars: [&#39;--color-notification-dot&#39;] },
-  { name: &#39;colors.notification.dotBorder&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Border of the notification dot.&#39;, figma: [&#39;component/notification/dot-border&#39;], cssVars: [&#39;--color-notification-dot-border&#39;] },
-]} /&gt;
-
-## Sidebar
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Sidebar colors&quot; rows={[
-  { name: &#39;colors.sidebar.background&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Background of the sidebar.&#39;, figma: [&#39;component/sidebar/background&#39;], cssVars: [&#39;--color-sidebar-background&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-  { name: &#39;colors.sidebar.icon&#39;, value: &#39;#717C91&#39;, purpose: &#39;Icons in the sidebar.&#39;, figma: [&#39;component/sidebar/icon&#39;], cssVars: [&#39;--color-sidebar-icon&#39;, &#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
-  { name: &#39;colors.sidebar.divider&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Dividers in the sidebar.&#39;, figma: [&#39;component/sidebar/divider&#39;], cssVars: [&#39;--color-sidebar-divider&#39;, &#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
-  { name: &#39;colors.sidebar.hover&#39;, value: &#39;#DCE4EC&#39;, purpose: &#39;Hover on a sidebar item.&#39;, figma: [&#39;component/sidebar/hover&#39;], cssVars: [&#39;--color-sidebar-hover&#39;, &#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
-  { name: &#39;colors.sidebar.counter&#39;, value: &#39;#393C48&#39;, purpose: &#39;Counter in the sidebar.&#39;, figma: [&#39;component/sidebar/counter&#39;], cssVars: [&#39;--color-sidebar-counter&#39;, &#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
-  { name: &#39;colors.sidebar.notificationBorder&#39;, value: &#39;#FFFFFF&#39;, purpose: &#39;Border of a notification in the sidebar.&#39;, figma: [&#39;component/sidebar/notification-border&#39;], cssVars: [&#39;--color-sidebar-notification-border&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
-]} /&gt;
-
-## Video
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Video colors&quot; rows={[
-  { name: &#39;colors.video.surface&#39;, value: &#39;#F4F6FA&#39;, purpose: &#39;Light surface of a video. For the area behind a video, use colors.background.video.&#39;, figma: [&#39;component/video/surface&#39;], cssVars: [&#39;--color-video-surface&#39;] },
-  { name: &#39;colors.video.overlay&#39;, value: &#39;#000000&#39;, purpose: &#39;Layer over a video.&#39;, figma: [&#39;component/video/overlay&#39;], cssVars: [&#39;--color-video-overlay&#39;] },
-]} /&gt;
-
-## Whiteboard
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Whiteboard colors&quot; rows={[
-  { name: &#39;colors.whiteboard.selected&#39;, value: &#39;#0F70D7&#39;, purpose: &#39;Selected item in the whiteboard.&#39;, figma: [&#39;component/whiteboard/selected&#39;], cssVars: [&#39;--color-whiteboard-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
-]} /&gt;
-
-{/* END colors */}
-
-## Other
-
-These colors are not in the `colors` object. Import them by name from `@bigbluebutton/bbb-ui-components-react`.
-
-{/* BEGIN other: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
-
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Other colors&quot; rows={[
-  { name: &#39;colorSuccessDark&#39;, value: &#39;#209B51&#39;, purpose: &#39;Fill behind a white icon that reports success.&#39;, figma: [&#39;feedback/success-dark&#39;], cssVars: [&#39;--color-success-dark&#39;] },
-  { name: &#39;colorWarningDark&#39;, value: &#39;#D8680B&#39;, purpose: &#39;Fill behind a white icon that reports a warning.&#39;, figma: [&#39;feedback/warning-dark&#39;], cssVars: [&#39;--color-warning-dark&#39;] },
-]} /&gt;
-
-{/* END other */}
+Some semantic colors reach their primitive through one of the colors kept for existing apps, such as `colors.neutral.neutral3`. Use the semantic color, not the one in between.
 
 ## Primitives
 
-The values behind the colors above. They are not exported and do not follow a host page&#39;s theme, so don&#39;t use them directly: choose a color from the lists above. The steps are the same as in Figma.
+Don&#39;t use these directly. They are listed to show where the other colors come from, and they do not follow a host page&#39;s theme. The steps are the same as in Figma, where `palette.gray.25` is `gray/25`.
 
-{/* BEGIN palette: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+{/* BEGIN primitives: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
 
-&lt;TokenTable kind=&quot;color&quot; caption=&quot;Primitives&quot; rows={[
+&lt;Swatches caption=&quot;White and black&quot; rows={[
   { name: &#39;palette.white&#39;, value: &#39;#FFFFFF&#39;, figma: [&#39;white&#39;] },
   { name: &#39;palette.black&#39;, value: &#39;#000000&#39;, figma: [&#39;black&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Gray&quot; rows={[
   { name: &#39;palette.gray.25&#39;, value: &#39;#F4F6FA&#39;, figma: [&#39;gray/25&#39;] },
   { name: &#39;palette.gray.50&#39;, value: &#39;#DCE4EC&#39;, figma: [&#39;gray/50&#39;] },
   { name: &#39;palette.gray.100&#39;, value: &#39;#B0BDC9&#39;, figma: [&#39;gray/100&#39;] },
@@ -6903,11 +6774,17 @@ The values behind the colors above. They are not exported and do not follow a ho
   { name: &#39;palette.gray.500&#39;, value: &#39;#393C48&#39;, figma: [&#39;gray/500&#39;] },
   { name: &#39;palette.gray.600&#39;, value: &#39;#242731&#39;, figma: [&#39;gray/600&#39;] },
   { name: &#39;palette.gray.700&#39;, value: &#39;#14161D&#39;, figma: [&#39;gray/700&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Night&quot; rows={[
   { name: &#39;palette.night.500&#39;, value: &#39;#384B5B&#39;, figma: [&#39;night/500&#39;] },
   { name: &#39;palette.night.600&#39;, value: &#39;#334150&#39;, figma: [&#39;night/600&#39;] },
   { name: &#39;palette.night.700&#39;, value: &#39;#2D2F38&#39;, figma: [&#39;night/700&#39;] },
   { name: &#39;palette.night.800&#39;, value: &#39;#181A23&#39;, figma: [&#39;night/800&#39;] },
   { name: &#39;palette.night.900&#39;, value: &#39;#001428&#39;, figma: [&#39;night/900&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Blue&quot; rows={[
   { name: &#39;palette.blue.25&#39;, value: &#39;#E5EFFB&#39;, figma: [&#39;blue/25&#39;] },
   { name: &#39;palette.blue.50&#39;, value: &#39;#D4E5FA&#39;, figma: [&#39;blue/50&#39;] },
   { name: &#39;palette.blue.100&#39;, value: &#39;#C5E0FF&#39;, figma: [&#39;blue/100&#39;] },
@@ -6917,15 +6794,30 @@ The values behind the colors above. They are not exported and do not follow a ho
   { name: &#39;palette.blue.500&#39;, value: &#39;#0F70D7&#39;, figma: [&#39;blue/500&#39;] },
   { name: &#39;palette.blue.600&#39;, value: &#39;#0C57A7&#39;, figma: [&#39;blue/600&#39;] },
   { name: &#39;palette.blue.700&#39;, value: &#39;#0B316E&#39;, figma: [&#39;blue/700&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Green&quot; rows={[
   { name: &#39;palette.green.400&#39;, value: &#39;#2DD36F&#39;, figma: [&#39;green/400&#39;] },
   { name: &#39;palette.green.600&#39;, value: &#39;#209B51&#39;, figma: [&#39;green/600&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Orange&quot; rows={[
   { name: &#39;palette.orange.400&#39;, value: &#39;#F59240&#39;, figma: [&#39;orange/400&#39;] },
   { name: &#39;palette.orange.600&#39;, value: &#39;#D8680B&#39;, figma: [&#39;orange/600&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Indigo&quot; rows={[
   { name: &#39;palette.indigo.700&#39;, value: &#39;#19237C&#39;, figma: [&#39;indigo/700&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Red&quot; rows={[
   { name: &#39;palette.red.400&#39;, value: &#39;#FF3939&#39;, figma: [&#39;red/400&#39;] },
   { name: &#39;palette.red.500&#39;, value: &#39;#DF2721&#39;, figma: [&#39;red/500&#39;] },
   { name: &#39;palette.red.600&#39;, value: &#39;#AE1010&#39;, figma: [&#39;red/600&#39;] },
   { name: &#39;palette.red.700&#39;, value: &#39;#B91C25&#39;, figma: [&#39;red/700&#39;] },
+]} /&gt;
+
+&lt;Swatches caption=&quot;Alpha&quot; rows={[
   { name: &#39;palette.alpha.white-8&#39;, value: &#39;rgba(255, 255, 255, 0.08)&#39;, figma: [&#39;white/alpha-8&#39;] },
   { name: &#39;palette.alpha.white-15&#39;, value: &#39;rgba(255, 255, 255, 0.15)&#39;, figma: [&#39;white/alpha-15&#39;] },
   { name: &#39;palette.alpha.white-35&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, figma: [&#39;white/alpha-35&#39;] },
@@ -6940,7 +6832,181 @@ The values behind the colors above. They are not exported and do not follow a ho
   { name: &#39;palette.alpha.blue-15&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39; },
 ]} /&gt;
 
-{/* END palette */}
+{/* END primitives */}
+
+## Semantic colors
+
+What are you coloring?
+
+- **Text:** see [Text](#text).
+- **An icon:** see [Icon](#icon).
+- **A page, panel, field or other area, or its hover:** see [Background](#background).
+- **An outline or a divider:** see [Border](#border).
+- **A button or other control that does something:** see [Action](#action).
+- **A message or status, such as success or an error:** see [Feedback](#feedback).
+- **A shadow:** see [Shadow](#shadow). For a complete shadow, use a token from the Shadow page.
+
+The lists are by role, so a color with two roles is in both, and a name can start with another word than its list. Import a name that starts with `colors.` from the `colors` object, and any other by itself from `@bigbluebutton/bbb-ui-components-react`.
+
+{/* BEGIN semantic: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+### Text
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Text colors&quot; rows={[
+  { name: &#39;colors.text.default&#39;, value: &#39;#393C48&#39;, pointsTo: &#39;colors.neutral.darkGray&#39;, purpose: &#39;Main text.&#39;, figma: [&#39;text/primary&#39;], cssVars: [&#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.text.secondary&#39;, value: &#39;#616C80&#39;, pointsTo: &#39;colors.neutral.neutral1&#39;, purpose: &#39;Supporting text and captions.&#39;, figma: [&#39;text/secondary&#39;], cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.text.light&#39;, value: &#39;#616C80&#39;, pointsTo: &#39;colors.text.secondary&#39;, purpose: &#39;Supporting text and captions.&#39;, cssVars: [&#39;--color-text-secondary&#39;, &#39;--color-neutral-1&#39;], deprecation: &#39;Deprecated. Use colors.text.secondary.&#39; },
+  { name: &#39;colors.text.onBrand&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;colors.neutral.white&#39;, purpose: &#39;Text on the brand color.&#39;, figma: [&#39;text/on-brand&#39;], cssVars: [&#39;--color-text-on-brand&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.text.onDark&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;palette.white&#39;, purpose: &#39;Text on the dark room background.&#39;, figma: [&#39;text/on-dark&#39;], cssVars: [&#39;--color-text-on-dark&#39;] },
+  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;palette.blue.500&#39;, purpose: &#39;Main actions, links and highlighted text.&#39;, figma: [&#39;text/brand&#39;], cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, pointsTo: &#39;palette.red.500&#39;, purpose: &#39;Errors and destructive actions, such as leaving or ending.&#39;, figma: [&#39;text/danger&#39;], cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
+]} /&gt;
+
+### Icon
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Icon colors&quot; rows={[
+  { name: &#39;colors.icon.blue&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;palette.blue.500&#39;, purpose: &#39;Icons in the brand color.&#39;, figma: [&#39;icon/brand&#39;], cssVars: [&#39;--color-icon-blue&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.icon.default&#39;, value: &#39;#717C91&#39;, pointsTo: &#39;colors.neutral.neutral2&#39;, purpose: &#39;Icons on a light background.&#39;, figma: [&#39;icon/default&#39;], cssVars: [&#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.icon.defaultDark&#39;, value: &#39;rgba(255, 255, 255, 0.35)&#39;, pointsTo: &#39;palette.alpha.white-35&#39;, purpose: &#39;Icons on a dark background.&#39;, cssVars: [&#39;--color-icon-default-dark&#39;] },
+  { name: &#39;colors.icon.white&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;colors.neutral.white&#39;, purpose: &#39;Icons on the brand color.&#39;, figma: [&#39;icon/on-brand&#39;], cssVars: [&#39;--color-icon-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+### Background
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Background colors&quot; rows={[
+  { name: &#39;colors.background.blue&#39;, value: &#39;#E5EFFB&#39;, pointsTo: &#39;palette.blue.25&#39;, purpose: &#39;Light highlight, such as a selected item.&#39;, figma: [&#39;surface/brand-subtle&#39;], cssVars: [&#39;--color-background-blue&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.background.light&#39;, value: &#39;#F4F6FA&#39;, pointsTo: &#39;colors.neutral.lightGray&#39;, purpose: &#39;Secondary areas, such as action bars and fields.&#39;, figma: [&#39;surface/subtle&#39;], cssVars: [&#39;--color-background-light&#39;, &#39;--color-light-gray&#39;] },
+  { name: &#39;colors.background.white&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;colors.neutral.white&#39;, purpose: &#39;Panels, cards and modals.&#39;, figma: [&#39;surface/default&#39;], cssVars: [&#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.background.inverse&#39;, value: &#39;#393C48&#39;, pointsTo: &#39;palette.gray.500&#39;, purpose: &#39;Tooltips and labels over video.&#39;, figma: [&#39;surface/inverse&#39;], cssVars: [&#39;--color-background-inverse&#39;] },
+  { name: &#39;colors.background.room&#39;, value: &#39;#181A23&#39;, pointsTo: &#39;palette.night.800&#39;, purpose: &#39;The dark background of the meeting room.&#39;, figma: [&#39;surface/room&#39;], cssVars: [&#39;--color-background-room&#39;] },
+  { name: &#39;colors.background.roomOverlay&#39;, value: &#39;rgba(255, 255, 255, 0.15)&#39;, pointsTo: &#39;palette.alpha.white-15&#39;, purpose: &#39;Translucent layer on the room background.&#39;, figma: [&#39;surface/overlay&#39;], cssVars: [&#39;--color-background-room-overlay&#39;] },
+  { name: &#39;colors.background.roomOverlayStrong&#39;, value: &#39;#334150&#39;, pointsTo: &#39;palette.night.600&#39;, purpose: &#39;Solid, stronger layer on the room background.&#39;, figma: [&#39;surface/overlay-strong&#39;], cssVars: [&#39;--color-background-room-overlay-strong&#39;] },
+  { name: &#39;colors.background.video&#39;, value: &#39;#001428&#39;, pointsTo: &#39;palette.night.900&#39;, purpose: &#39;Behind a video.&#39;, figma: [&#39;surface/video&#39;], cssVars: [&#39;--color-background-video&#39;] },
+  { name: &#39;colors.hover.light&#39;, value: &#39;#D4E5FA&#39;, pointsTo: &#39;palette.blue.50&#39;, purpose: &#39;Hover on an item with a light brand background.&#39;, figma: [&#39;surface/brand-hover&#39;], cssVars: [&#39;--color-hover-light&#39;] },
+  { name: &#39;colors.hover.neutral&#39;, value: &#39;#DCE4EC&#39;, pointsTo: &#39;colors.neutral.neutral4&#39;, purpose: &#39;Neutral hover on a surface.&#39;, figma: [&#39;surface/hover&#39;], cssVars: [&#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.overlay.default&#39;, value: &#39;rgba(0, 0, 0, 0.75)&#39;, pointsTo: &#39;palette.alpha.black-75&#39;, purpose: &#39;Layer behind a modal.&#39;, figma: [&#39;surface/modal-overlay&#39;], cssVars: [&#39;--color-overlay&#39;] },
+]} /&gt;
+
+### Border
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Border colors&quot; rows={[
+  { name: &#39;colors.border.default&#39;, value: &#39;#B0BDC9&#39;, pointsTo: &#39;colors.neutral.neutral3&#39;, purpose: &#39;Outline of fields and controls.&#39;, figma: [&#39;border/default&#39;], cssVars: [&#39;--default-border&#39;, &#39;--color-border-default&#39;, &#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.border.error&#39;, value: &#39;#DF2721&#39;, pointsTo: &#39;palette.red.500&#39;, purpose: &#39;Outline of a field with an error.&#39;, figma: [&#39;border/danger&#39;], cssVars: [&#39;--color-border-error&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.border.selected&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;colors.brand.brand1&#39;, purpose: &#39;Outline of a focused or selected item.&#39;, figma: [&#39;border/focus&#39;], cssVars: [&#39;--color-border-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.border.subtle&#39;, value: &#39;#DCE4EC&#39;, pointsTo: &#39;colors.neutral.neutral4&#39;, purpose: &#39;Dividers.&#39;, figma: [&#39;border/subtle&#39;], cssVars: [&#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
+]} /&gt;
+
+### Action
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Action colors&quot; rows={[
+  { name: &#39;colors.brand.brand1&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;palette.blue.500&#39;, purpose: &#39;Main actions, links and highlighted text.&#39;, figma: [&#39;action/primary&#39;], cssVars: [&#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, pointsTo: &#39;palette.red.500&#39;, purpose: &#39;Errors and destructive actions, such as leaving or ending.&#39;, figma: [&#39;action/danger&#39;], cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.semantic.errorDark&#39;, value: &#39;#AE1010&#39;, pointsTo: &#39;palette.red.600&#39;, purpose: &#39;Hover on a destructive action.&#39;, figma: [&#39;action/danger-hover&#39;], cssVars: [&#39;--color-danger-dark&#39;, &#39;--color-error-dark&#39;] },
+  { name: &#39;colors.hover.dark&#39;, value: &#39;#0C57A7&#39;, pointsTo: &#39;palette.blue.600&#39;, purpose: &#39;Hover on a main action filled with the brand color.&#39;, figma: [&#39;action/primary-hover&#39;], cssVars: [&#39;--color-hover-dark&#39;] },
+]} /&gt;
+
+### Feedback
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Feedback colors&quot; rows={[
+  { name: &#39;colors.semantic.error&#39;, value: &#39;#DF2721&#39;, pointsTo: &#39;palette.red.500&#39;, purpose: &#39;Errors and destructive actions, such as leaving or ending.&#39;, figma: [&#39;feedback/danger&#39;], cssVars: [&#39;--color-danger&#39;, &#39;--color-error&#39;] },
+  { name: &#39;colors.semantic.success&#39;, value: &#39;#2DD36F&#39;, pointsTo: &#39;palette.green.400&#39;, purpose: &#39;Success, such as a good connection.&#39;, figma: [&#39;feedback/success&#39;], cssVars: [&#39;--color-success&#39;] },
+  { name: &#39;colorSuccessDark&#39;, value: &#39;#209B51&#39;, pointsTo: &#39;palette.green.600&#39;, purpose: &#39;Fill behind a white icon that reports success.&#39;, figma: [&#39;feedback/success-dark&#39;], cssVars: [&#39;--color-success-dark&#39;] },
+  { name: &#39;colors.semantic.warning&#39;, value: &#39;#F59240&#39;, pointsTo: &#39;palette.orange.400&#39;, purpose: &#39;Warnings.&#39;, figma: [&#39;feedback/warning&#39;], cssVars: [&#39;--color-warning&#39;] },
+  { name: &#39;colorWarningDark&#39;, value: &#39;#D8680B&#39;, pointsTo: &#39;palette.orange.600&#39;, purpose: &#39;Fill behind a white icon that reports a warning.&#39;, figma: [&#39;feedback/warning-dark&#39;], cssVars: [&#39;--color-warning-dark&#39;] },
+]} /&gt;
+
+### Shadow
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Shadow colors&quot; rows={[
+  { name: &#39;colors.shadow.default&#39;, value: &#39;rgba(0, 35, 11, 0.2)&#39;, pointsTo: &#39;palette.alpha.shadow-20&#39;, purpose: &#39;Shadow of elements that sit above the page, such as menus.&#39;, figma: [&#39;shadow/default&#39;], cssVars: [&#39;--color-shadow-default&#39;] },
+  { name: &#39;colors.shadow.strong&#39;, value: &#39;rgba(0, 0, 0, 0.2)&#39;, pointsTo: &#39;palette.alpha.black-20&#39;, purpose: &#39;Shadow of toolbars and modals.&#39;, figma: [&#39;shadow/strong&#39;], cssVars: [&#39;--color-shadow-strong&#39;] },
+  { name: &#39;colors.border.focusRing&#39;, value: &#39;rgba(29, 101, 212, 0.15)&#39;, pointsTo: &#39;palette.alpha.blue-15&#39;, purpose: &#39;Ring around a focused field. Use it together with colors.border.selected, never instead of it.&#39;, figma: [&#39;shadow/focus&#39;], cssVars: [&#39;--color-border-focus-ring&#39;] },
+]} /&gt;
+
+{/* END semantic */}
+
+## Component colors
+
+Each one is for a single part of the app. For anything else, use a semantic color.
+
+{/* BEGIN component: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+### Avatar
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Avatar colors&quot; rows={[
+  { name: &#39;colors.avatar.background&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;colors.brand.brand1&#39;, purpose: &#39;Background of an avatar.&#39;, figma: [&#39;component/avatar/background&#39;], cssVars: [&#39;--color-avatar-background&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+### Notification
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Notification colors&quot; rows={[
+  { name: &#39;colors.notification.dot&#39;, value: &#39;#FF3939&#39;, pointsTo: &#39;palette.red.400&#39;, purpose: &#39;Dot that shows there is something new.&#39;, figma: [&#39;component/notification/dot&#39;], cssVars: [&#39;--color-notification-dot&#39;] },
+  { name: &#39;colors.notification.dotBorder&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;palette.white&#39;, purpose: &#39;Border of the notification dot.&#39;, figma: [&#39;component/notification/dot-border&#39;], cssVars: [&#39;--color-notification-dot-border&#39;] },
+]} /&gt;
+
+### Sidebar
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Sidebar colors&quot; rows={[
+  { name: &#39;colors.sidebar.background&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;colors.background.white&#39;, purpose: &#39;Background of the sidebar.&#39;, figma: [&#39;component/sidebar/background&#39;], cssVars: [&#39;--color-sidebar-background&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+  { name: &#39;colors.sidebar.icon&#39;, value: &#39;#717C91&#39;, pointsTo: &#39;colors.icon.default&#39;, purpose: &#39;Icons in the sidebar.&#39;, figma: [&#39;component/sidebar/icon&#39;], cssVars: [&#39;--color-sidebar-icon&#39;, &#39;--color-icon-default&#39;, &#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.sidebar.divider&#39;, value: &#39;#DCE4EC&#39;, pointsTo: &#39;colors.border.subtle&#39;, purpose: &#39;Dividers in the sidebar.&#39;, figma: [&#39;component/sidebar/divider&#39;], cssVars: [&#39;--color-sidebar-divider&#39;, &#39;--color-border-subtle&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.sidebar.hover&#39;, value: &#39;#DCE4EC&#39;, pointsTo: &#39;colors.hover.neutral&#39;, purpose: &#39;Hover on a sidebar item.&#39;, figma: [&#39;component/sidebar/hover&#39;], cssVars: [&#39;--color-sidebar-hover&#39;, &#39;--color-hover-neutral&#39;, &#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.sidebar.counter&#39;, value: &#39;#393C48&#39;, pointsTo: &#39;colors.text.default&#39;, purpose: &#39;Counter in the sidebar.&#39;, figma: [&#39;component/sidebar/counter&#39;], cssVars: [&#39;--color-sidebar-counter&#39;, &#39;--color-text-default&#39;, &#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.sidebar.notificationBorder&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;colors.background.white&#39;, purpose: &#39;Border of a notification in the sidebar.&#39;, figma: [&#39;component/sidebar/notification-border&#39;], cssVars: [&#39;--color-sidebar-notification-border&#39;, &#39;--color-background-white&#39;, &#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+### User
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;User colors&quot; rows={[
+  { name: &#39;colors.user.you&#39;, value: &#39;#19237C&#39;, pointsTo: &#39;palette.indigo.700&#39;, purpose: &#39;Avatar of the person using the app.&#39;, figma: [&#39;component/user/you&#39;], cssVars: [&#39;--color-user-you&#39;] },
+  { name: &#39;colors.user.others&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;colors.brand.brand1&#39;, purpose: &#39;Avatar of other people.&#39;, figma: [&#39;component/user/others&#39;], cssVars: [&#39;--color-user-others&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+### Video
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Video colors&quot; rows={[
+  { name: &#39;colors.video.surface&#39;, value: &#39;#F4F6FA&#39;, pointsTo: &#39;palette.gray.25&#39;, purpose: &#39;Light surface of a video. For the area behind a video, use colors.background.video.&#39;, figma: [&#39;component/video/surface&#39;], cssVars: [&#39;--color-video-surface&#39;] },
+  { name: &#39;colors.video.overlay&#39;, value: &#39;#000000&#39;, pointsTo: &#39;palette.black&#39;, purpose: &#39;Layer over a video.&#39;, figma: [&#39;component/video/overlay&#39;], cssVars: [&#39;--color-video-overlay&#39;] },
+]} /&gt;
+
+### Whiteboard
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Whiteboard colors&quot; rows={[
+  { name: &#39;colors.whiteboard.selected&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;colors.brand.brand1&#39;, purpose: &#39;Selected item in the whiteboard.&#39;, figma: [&#39;component/whiteboard/selected&#39;], cssVars: [&#39;--color-whiteboard-selected&#39;, &#39;--color-primary&#39;, &#39;--color-brand-1&#39;] },
+]} /&gt;
+
+{/* END component */}
+
+## Kept for existing apps
+
+Don&#39;t choose these for new work. They stay so that apps that use them keep working. Where a purpose names another color, use that one. The others have no agreed role yet.
+
+{/* BEGIN kept: generated from tokens/tokens.json by npm run tokens. Do not edit. */}
+
+&lt;TokenTable kind=&quot;color&quot; caption=&quot;Kept for existing apps&quot; rows={[
+  { name: &#39;colors.brand.brand2&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;palette.blue.500&#39;, cssVars: [&#39;--color-brand-2&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.brand3&#39;, value: &#39;#0F70D7&#39;, pointsTo: &#39;palette.blue.500&#39;, cssVars: [&#39;--color-brand-3&#39;, &#39;--color-brand-1&#39;] },
+  { name: &#39;colors.brand.aux&#39;, value: &#39;#E5EFFB&#39;, pointsTo: &#39;palette.blue.25&#39;, cssVars: [&#39;--color-brand-aux&#39;, &#39;--color-hover-light&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.brand.light&#39;, value: &#39;#E5EFFB&#39;, pointsTo: &#39;palette.blue.25&#39;, cssVars: [&#39;--color-blue-aux&#39;, &#39;--color-brand-light&#39;] },
+  { name: &#39;colors.neutral.darkGray&#39;, value: &#39;#393C48&#39;, pointsTo: &#39;palette.gray.500&#39;, purpose: &#39;Base value. Prefer colors.text.default for text.&#39;, cssVars: [&#39;--color-dark-gray&#39;] },
+  { name: &#39;colors.neutral.gray&#39;, value: &#39;#4E5A66&#39;, pointsTo: &#39;palette.gray.350&#39;, cssVars: [&#39;--color-gray&#39;] },
+  { name: &#39;colors.neutral.lightGray&#39;, value: &#39;#F4F6FA&#39;, pointsTo: &#39;palette.gray.25&#39;, purpose: &#39;Base value. Prefer colors.background.light for backgrounds.&#39;, cssVars: [&#39;--color-light-gray&#39;] },
+  { name: &#39;colors.neutral.neutral1&#39;, value: &#39;#616C80&#39;, pointsTo: &#39;palette.gray.300&#39;, purpose: &#39;Base value. Prefer colors.text.secondary for text.&#39;, cssVars: [&#39;--color-neutral-1&#39;] },
+  { name: &#39;colors.neutral.neutral2&#39;, value: &#39;#717C91&#39;, pointsTo: &#39;palette.gray.200&#39;, purpose: &#39;Base value. Prefer colors.icon.default for icons.&#39;, cssVars: [&#39;--color-neutral-2&#39;] },
+  { name: &#39;colors.neutral.neutral3&#39;, value: &#39;#B0BDC9&#39;, pointsTo: &#39;palette.gray.100&#39;, purpose: &#39;Base value. Prefer colors.border.default for outlines.&#39;, cssVars: [&#39;--color-neutral-3&#39;] },
+  { name: &#39;colors.neutral.neutral4&#39;, value: &#39;#DCE4EC&#39;, pointsTo: &#39;palette.gray.50&#39;, purpose: &#39;Base value. Prefer colors.hover.neutral for hover.&#39;, cssVars: [&#39;--color-neutral-4&#39;] },
+  { name: &#39;colors.neutral.white&#39;, value: &#39;#FFFFFF&#39;, pointsTo: &#39;palette.white&#39;, purpose: &#39;Base value. Prefer colors.background.white for backgrounds and colors.icon.white for icons.&#39;, cssVars: [&#39;--color-white&#39;, &#39;--color-neutral-white&#39;] },
+]} /&gt;
+
+{/* END kept */}
+
+## Theming
+
+To change a color in a host page, set one of its CSS variables. The first one that is set wins, and the default value applies when none is. A color that points to another follows it, unless its own variable is set.
+
+The samples in the semantic and component lists show the colors in use now. The primitives always show their fixed value.
+
+The library has no dark values. The BigBlueButton client sets its own.
 </code></pre>
           </div>
         </div>
