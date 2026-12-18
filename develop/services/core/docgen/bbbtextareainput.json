@@ -13,6 +13,103 @@
         "description": "A customizable text area input component.\n\nThis component provides a styled, multi-line text input field that automatically\nfocuses on render and supports all standard textarea attributes.",
         "jsDocTags": {},
         "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | number | readonly string[] | undefined"
+            },
+            "description": "The text in the field, when the app controls it. Use it together with `onChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | number | readonly string[] | undefined"
+            },
+            "description": "The text in the field at first, when the app does not control it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, the field cannot be used.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the textarea element, to connect a label to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaInputProps",
+              "fileName": "src/components/TextAreaInput/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaInputProps",
+                "fileName": "src/components/TextAreaInput/types.ts"
+              }
+            ]
+          },
           "rows": {
             "name": "rows",
             "required": false,
@@ -159,6 +256,76 @@
         }
       },
       "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The text in the field, when the app controls it. Use it together with `onChange`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | readonly string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | readonly string[] | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The text in the field at first, when the app does not control it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | readonly string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | readonly string[] | undefined"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "When true, the field cannot be used.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id of the textarea element, to connect a label to it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
         "rows": {
           "name": "rows",
           "description": "Initial number of visible text lines.",

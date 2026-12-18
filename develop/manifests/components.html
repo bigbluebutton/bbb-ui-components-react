@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/121 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">23 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">123 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/123 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">23 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -4359,7 +4359,7 @@ A single part: an arc that rotates, in the brand color. It has no label.
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> BBBTextAreaInput</h2>
       <div class="badges">
-        <label for="c-15-bbbtextareainput-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-15-bbbtextareainput-props" class="badge ok as-toggle">12 prop types</label>
         
         <label for="c-15-bbbtextareainput-stories" class="badge ok as-toggle">2 stories</label>
         <label for="c-15-bbbtextareainput-docs" class="badge ok as-toggle">1 doc</label>
@@ -4391,7 +4391,7 @@ focuses on render and supports all standard textarea attributes.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">12 prop types</span>
             </div>
             <pre><code>Component: src/components/TextAreaInput/component.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
@@ -4399,6 +4399,21 @@ focuses on render and supports all standard textarea attributes.</div>
  * When true, the textarea is focused automatically on mount.
  */
 autoFocus?: boolean = true
+
+/**
+ * The text in the field at first, when the app does not control it.
+ */
+defaultValue?: string | number | readonly string[] | undefined
+
+/**
+ * When true, the field cannot be used.
+ */
+disabled?: boolean = false
+
+/**
+ * Id of the textarea element, to connect a label to it.
+ */
+id?: string
 
 /**
  * Ref to the underlying textarea element; accepts either a mutable ref object or a callback ref.
@@ -4409,6 +4424,11 @@ inputRef?: MutableRefObject&lt;HTMLTextAreaElement | null&gt; | ((ref: HTMLTextA
  * Maximum number of characters allowed.
  */
 maxLength?: number = 250
+
+/**
+ * Name of the field when a form is submitted.
+ */
+name?: string
 
 /**
  * Change event handler for the textarea.
@@ -4428,7 +4448,12 @@ placeholder?: string = &#39;&#39;
 /**
  * Initial number of visible text lines.
  */
-rows?: number = 1</code></pre>
+rows?: number = 1
+
+/**
+ * The text in the field, when the app controls it. Use it together with `onChange`.
+ */
+value?: string | number | readonly string[] | undefined</code></pre>
           </div>
         </div>
     
@@ -4531,7 +4556,7 @@ A single part: the field, with an optional placeholder. It has no label, helper 
       <div class="badges">
         <label for="c-16-bbbtextinput-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-16-bbbtextinput-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-16-bbbtextinput-stories" class="badge ok as-toggle">4 stories</label>
         <label for="c-16-bbbtextinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -4647,6 +4672,37 @@ style?: CSSProperties</code></pre>
               <pre><code>const WithError = () =&gt; &lt;BBBTextInput label=&quot;Email&quot; placeholder=&quot;you@example.com&quot; error helperText=&quot;Invalid email&quot; /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The app keeps the text with `value` and `onChange`, and `event.target.value` is the new text.</div>
+              <pre><code>const Controlled = function ControlledTextInput() {
+  const [name, setName] = useState(&#39;&#39;);
+  return (
+    &lt;BBBTextInput
+      label=&quot;Name&quot;
+      placeholder=&quot;Your name&quot;
+      value={name}
+      onChange={(event) =&gt; setName(event.target.value)}
+      slotProps={{ htmlInput: { &#39;aria-label&#39;: &#39;Name&#39; } }}
+    /&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The field cannot be used.</div>
+              <pre><code>const Disabled = () =&gt; &lt;BBBTextInput label=&quot;Name&quot; value=&quot;Ada&quot; disabled slotProps={{ htmlInput: { &#39;aria-label&#39;: &#39;Name&#39; } }} /&gt;;</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -4690,6 +4746,16 @@ Use something else when:
 - **Label:** always add one, and name what to enter.
 - **Placeholder:** use it for an example only. It disappears when people type.
 - **Errors:** set `error`, and say how to fix the problem in `helperText`.
+
+## Set and read the text
+
+These work too, although the props list leaves them out:
+
+- `value` and `onChange`: for text that the app keeps. The new text is in `event.target.value`.
+- `defaultValue`: the text at first, when the app does not keep it.
+- `placeholder`, `disabled`, `type` (such as `email`), `id`, `name` and `inputRef`.
+
+&lt;Canvas of={Stories.Controlled} /&gt;
 
 ## Accessibility
 

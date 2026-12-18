@@ -81,6 +81,60 @@
             " />;"
           ],
           "description": "Renders the input in an error state with helper text explaining the validation failure."
+        },
+        "bbbtextinput--controlled": {
+          "id": "bbbtextinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function ControlledTextInput() {\n  const [name, setName] = useState('');\n  return (\n    <BBBTextInput\n      label=\"Name\"\n      placeholder=\"Your name\"\n      value={name}\n      onChange={(event) => setName(event.target.value)}\n      slotProps={{ htmlInput: { 'aria-label': 'Name' } }}\n    />\n  );\n};",
+          "template": [
+            "const Controlled = function ControlledTextInput() {\n  const [name, setName] = useState('');\n  return (\n    <BBBTextInput\n      label=\"Name\"\n      placeholder=\"Your name\"\n      value={name}\n      onChange={(event) => setName(event.target.value)}\n      slotProps={{ htmlInput: { 'aria-label': 'Name' } }}\n    />\n  );\n};"
+          ],
+          "description": "The app keeps the text with `value` and `onChange`, and `event.target.value` is the new text."
+        },
+        "bbbtextinput--disabled": {
+          "id": "bbbtextinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <BBBTextInput label=\"Name\" value=\"Ada\" disabled slotProps={{ htmlInput: { 'aria-label': 'Name' } }} />;",
+          "template": [
+            "const Disabled = () => <BBBTextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Name\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"Ada\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "slotProps",
+              "text": " slotProps={{ htmlInput: { 'aria-label': 'Name' } }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "disabled",
+                "slotProps"
+              ],
+              "text": ""
+            },
+            " />;"
+          ],
+          "description": "The field cannot be used."
         }
       }
     }
